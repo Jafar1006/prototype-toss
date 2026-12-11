@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOSS – Prototipe Redesain</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='9' y='12' width='6' height='15' rx='3' fill='%23e21b22'/%3E%3Crect x='16.5' y='8.5' width='6' height='18.5' rx='3' fill='%23d3171f'/%3E%3Crect x='24' y='5' width='6' height='22' rx='3' fill='%23bc131b'/%3E%3Crect x='31.5' y='9' width='6' height='18' rx='3' fill='%23a81018'/%3E%3Cpath d='M12 30.5 A11.5 11.5 0 0 0 34.5 31.5 L38.5 28.5' fill='none' stroke='%236b7076' stroke-width='4.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<style>
+:root{--red:#e2001a;--red-d:#b70015;--red-l:#fdecee;--navy:#22336b;--ink:#262a35;--muted:#6b7280;--bg:#f3f4f8;--line:#e6e8ef;--side:252px;}
+html{font-size:15px;}
+body{font-family:'Poppins',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);}
+a{color:var(--red-d);}
+h1,h2,h3,h4,h5,h6{font-weight:700;}
+.top{position:fixed;top:0;left:var(--side);right:0;height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 20px;z-index:1030;}
+.top .ttl{font-weight:600;font-size:16px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.side{position:fixed;top:0;left:0;bottom:0;width:var(--side);background:var(--red);color:#fff;z-index:1040;display:flex;flex-direction:column;transition:transform .25s;}
+.side .brand{height:64px;display:flex;align-items:center;gap:12px;padding:0 20px;background:var(--red-d);color:#fff;text-decoration:none;}
+.side .brand .logo{font-weight:800;font-size:24px;letter-spacing:1px;line-height:1;}
+.side .brand small{display:block;font-size:11px;font-weight:500;opacity:.85;margin-top:3px;}
+.side nav{padding:14px 10px;overflow-y:auto;flex:1;}
+.side .sec{font-size:11px;letter-spacing:1px;opacity:.75;padding:10px 12px 6px;font-weight:600;}
+.side a.item{display:flex;align-items:center;gap:12px;color:#fff;padding:10px 12px;border-radius:10px;font-size:14px;font-weight:500;text-decoration:none;min-height:44px;}
+.side a.item i{width:20px;text-align:center;}
+.side a.item:hover{background:rgba(255,255,255,.14);}
+.side a.item.active{background:#fff;color:var(--red-d);}
+.side a.item .cnt{margin-left:auto;background:#fff;color:var(--red-d);border-radius:20px;font-size:11px;padding:1px 8px;font-weight:700;}
+.side a.item.active .cnt{background:var(--red);color:#fff;}
+.side .side-foot{padding:14px 20px;font-size:12px;opacity:.9;border-top:1px solid rgba(255,255,255,.2);}
+.main{margin-left:var(--side);padding:88px 28px 100px;min-height:100vh;}
+.backdrop{display:none;}
+@media (max-width:991.98px){
+  .side{transform:translateX(-100%);}
+  body.nav-open .side{transform:none;}
+  body.nav-open .backdrop{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:1035;}
+  .top{left:0;padding:0 12px;}
+  .main{margin-left:0;padding:80px 14px 96px;}
+}
+.card-x{background:#fff;border:1px solid var(--line);border-radius:14px;}
+.hero{background:linear-gradient(135deg,var(--red) 0%,#ff4458 100%);color:#fff;border-radius:16px;padding:26px 28px;}
+.hero p{opacity:.95;}
+.btn-red{background:var(--red);color:#fff;border:none;font-weight:600;border-radius:10px;padding:.6rem 1.1rem;min-height:44px;}
+.btn-red:hover,.btn-red:focus{background:var(--red-d);color:#fff;}
+.btn-red:disabled{background:#e98a95;color:#fff;}
+.btn-white{background:#fff;color:var(--red-d);font-weight:700;border:none;border-radius:10px;padding:.7rem 1.2rem;min-height:48px;}
+.btn-white:hover{background:#ffeef0;color:var(--red-d);}
+.btn-soft{background:#fff;border:1px solid #d9dce5;border-radius:10px;font-weight:500;min-height:42px;color:var(--ink);}
+.btn-soft:hover{background:#f6f7fa;}
+.stat{padding:18px;display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;height:100%;}
+.stat:hover{color:inherit;border-color:#cfd3dd;}
+.stat .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex:none;}
+.stat .n{font-size:26px;font-weight:700;line-height:1;}
+.stat .l{color:var(--muted);font-size:13px;margin-top:4px;}
+.svc{padding:18px;height:100%;display:flex;flex-direction:column;gap:8px;transition:.15s;text-decoration:none;color:inherit;}
+.svc:hover{border-color:var(--red);box-shadow:0 6px 18px rgba(226,0,26,.08);color:inherit;}
+.svc .ic{width:42px;height:42px;border-radius:11px;background:var(--red-l);color:var(--red);display:grid;place-items:center;font-size:18px;flex:none;}
+.svc .nm{font-weight:600;font-size:15px;}
+.svc .ds{color:var(--muted);font-size:13px;}
+.pill{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:12px;border-radius:20px;padding:3px 10px;font-weight:600;white-space:nowrap;}
+.st-process{background:#fff4d6;color:#8a6200;}
+.st-approved{background:#dcf5e3;color:#16703a;}
+.st-rejected{background:#fde2e4;color:#b4232b;}
+.pill-grey{background:#eef0f4;color:#4b5563;}
+.muted{color:var(--muted);}
+.section-title{font-weight:700;font-size:17px;margin:0;}
+.table-x{margin:0;}
+.table-x th{font-size:12.5px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);white-space:nowrap;background:#fafbfc;}
+.table-x td{font-size:14px;vertical-align:middle;border-color:var(--line);}
+.mcard{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;display:block;color:inherit;text-decoration:none;}
+.mcard+.mcard{margin-top:10px;}
+.stepper{display:flex;overflow-x:auto;padding:6px 0;}
+.stp{flex:1;min-width:104px;text-align:center;position:relative;}
+.stp .dot{width:34px;height:34px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;background:#e9ebf1;color:#9aa1ad;font-size:13px;font-weight:700;position:relative;z-index:1;}
+.stp::before{content:"";position:absolute;top:16px;left:-50%;width:100%;height:3px;background:#e9ebf1;}
+.stp:first-child::before{display:none;}
+.stp.done .dot{background:#22a559;color:#fff;}
+.stp.done::before,.stp.cur::before,.stp.fail::before{background:#22a559;}
+.stp.cur .dot{background:var(--red);color:#fff;box-shadow:0 0 0 5px var(--red-l);}
+.stp.fail .dot{background:#b4232b;color:#fff;box-shadow:0 0 0 5px #fde2e4;}
+.stp .lbl{font-size:12.5px;font-weight:600;line-height:1.3;}
+.stp .sub{font-size:11.5px;color:var(--muted);}
+@media (max-width:575.98px){
+  .stepper.vert-sm{flex-direction:column;gap:16px;}
+  .stepper.vert-sm .stp{display:flex;align-items:center;gap:12px;text-align:left;min-width:0;}
+  .stepper.vert-sm .stp .dot{margin:0;flex:none;}
+  .stepper.vert-sm .stp::before{top:-16px;left:15px;width:3px;height:16px;}
+}
+.req{color:var(--red);}
+.opt{color:var(--muted);font-weight:400;font-size:12px;}
+.help-ic{color:#9aa1ad;cursor:help;margin-left:3px;}
+.form-control,.form-select{border-radius:10px;min-height:44px;border-color:#d9dce5;}
+.form-control:focus,.form-select:focus{border-color:var(--red);box-shadow:0 0 0 .2rem rgba(226,0,26,.12);}
+.form-check-input:checked{background-color:var(--red);border-color:var(--red);}
+.ro{background:#f3f4f8!important;color:#4b5563;}
+.form-text{font-size:12.5px;}
+.reqbox{background:#fff8e6;border:1px solid #f6dd9c;border-radius:12px;padding:16px 18px;}
+.infobox{background:#eef4ff;border:1px solid #cfe0ff;border-radius:12px;padding:14px 16px;}
+.warnbox{background:#fff1f2;border:1px solid #fecdd3;border-radius:12px;padding:12px 16px;color:#9f1239;}
+.icon-btn{position:relative;border:none;background:#f3f4f8;width:42px;height:42px;border-radius:12px;color:#444;flex:none;}
+.icon-btn:hover{background:#e9ebf1;}
+.icon-btn .dotc{position:absolute;top:-5px;right:-5px;background:var(--red);color:#fff;font-size:10.5px;border-radius:20px;padding:1px 6px;font-weight:700;}
+.lang-sw{display:inline-flex;align-items:center;background:#f3f4f8;border-radius:10px;padding:3px;flex:none;}
+.lang-sw button{border:none;background:none;padding:6px 10px;border-radius:8px;font-size:13px;font-weight:600;color:#666;}
+.lang-sw button.on{background:#fff;color:var(--red-d);box-shadow:0 1px 3px rgba(0,0,0,.12);}
+.prof{display:flex;align-items:center;gap:8px;border:none;background:none;padding:4px;border-radius:12px;}
+.prof .av{width:38px;height:38px;border-radius:50%;background:var(--red-l);color:var(--red);display:grid;place-items:center;font-weight:700;}
+.notif-panel{position:fixed;top:62px;right:14px;width:min(390px,calc(100vw - 24px));background:#fff;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.16);z-index:1050;display:none;max-height:72vh;overflow:auto;}
+.notif-panel.open{display:block;}
+.nitem{display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13.5px;cursor:pointer;}
+.nitem:hover{background:#fafbfc;}
+.nitem.unread{background:#fff6f7;}
+.nitem .nic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;font-size:14px;}
+.nitem .tm{font-size:12px;color:var(--muted);margin-top:2px;}
+.fab{position:fixed;right:20px;bottom:20px;z-index:1020;border-radius:40px;padding:12px 18px;box-shadow:0 8px 22px rgba(226,0,26,.35);}
+@media (max-width:575.98px){.fab{right:14px;bottom:14px;width:54px;height:54px;padding:0;border-radius:50%;}.fab .fab-t{display:none;}.fab i{margin:0!important;font-size:20px;}}
+.tl{list-style:none;padding:0;margin:0;position:relative;}
+.tl li{position:relative;padding:0 0 16px 26px;font-size:13.5px;}
+.tl li::before{content:"";position:absolute;left:6px;top:6px;bottom:-6px;width:2px;background:var(--line);}
+.tl li:last-child::before{display:none;}
+.tl li .b{position:absolute;left:0;top:4px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #22a559;}
+.tl li.r .b{border-color:#b4232b;}
+.tl li .tm{color:var(--muted);font-size:12px;}
+.letter-paper{background:#fff;padding:44px 48px;border:1px solid var(--line);font-family:'Times New Roman',Times,serif;color:#111;line-height:1.6;position:relative;overflow:hidden;}
+.letter-paper .wm{position:absolute;inset:0;display:grid;place-items:center;font-size:56px;font-weight:700;color:rgba(226,0,26,.07);transform:rotate(-25deg);pointer-events:none;font-family:Poppins,sans-serif;}
+.letter-paper table td{padding:2px 8px 2px 0;vertical-align:top;}
+.search-wrap{position:relative;}
+.search-pop{position:absolute;left:0;right:0;top:100%;margin-top:6px;background:#fff;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.14);z-index:20;overflow:hidden;color:var(--ink);}
+.search-pop a{display:flex;gap:12px;align-items:center;padding:12px 16px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);}
+.search-pop a:hover{background:#fff6f7;}
+.chip{border:1px solid #d9dce5;background:#fff;border-radius:20px;padding:6px 14px;font-size:13px;font-weight:500;min-height:36px;}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff;}
+.toc button{display:block;width:100%;text-align:left;border:none;background:none;padding:8px 10px;border-radius:8px;font-size:14px;color:var(--ink);}
+.toc button:hover{background:#fff6f7;color:var(--red-d);}
+.gstep{display:flex;gap:14px;}
+.gstep .num{width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;flex:none;}
+.accordion-button:not(.collapsed){background:#fff6f7;color:var(--red-d);box-shadow:none;}
+.accordion-button:focus{box-shadow:none;}
+.foot{color:var(--muted);font-size:12.5px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:32px;padding-top:16px;border-top:1px solid var(--line);}
+.member-row{display:grid;grid-template-columns:1fr 1.4fr auto;gap:10px;align-items:start;}
+@media (max-width:575.98px){.member-row{grid-template-columns:1fr;}.hero{padding:22px 20px;}.letter-paper{padding:26px 22px;}}
+@media print{
+  body *{visibility:hidden!important;}
+  #printArea,#printArea *{visibility:visible!important;}
+  #printArea{position:absolute;left:0;top:0;width:100%;}
+}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px;}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3" id="toasts" style="z-index:2000" aria-live="polite" aria-atomic="true"></div>
+<div class="modal fade" id="successModal" tabindex="-1" aria-modal="true" role="dialog"><div class="modal-dialog modal-dialog-centered"><div class="modal-content" id="successBody"></div></div></div>
+<div class="modal fade" id="letterModal" tabindex="-1" aria-modal="true" role="dialog"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content" id="letterBody"></div></div></div>
+<div class="modal fade" id="sessionModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" aria-modal="true" role="dialog"><div class="modal-dialog modal-dialog-centered"><div class="modal-content" id="sessionBody"></div></div></div>
+<div class="offcanvas offcanvas-end" tabindex="-1" id="helpPanel"><div id="helpBody" class="h-100 d-flex flex-column"></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const I18N={
+id:{
+  tagline:"Layanan Surat Mahasiswa",
+  menu:"MENU",
+  nav_home:"Beranda",nav_apply:"Ajukan Surat",nav_letters:"Pengajuan Saya",nav_archive:"Arsip Surat",nav_notif:"Notifikasi",nav_guide:"Panduan & FAQ",nav_about:"Info Prototipe",
+  side_hours:"Jam layanan: Senin–Jumat, 08.00–16.00 WIB",
+    hello:"Halo, {name}!",
+  home_sub:"Mau mengurus surat apa hari ini? Mulai pengajuan baru atau pantau surat yang sedang diproses, semuanya dari halaman ini.",
+  btn_new:"Ajukan Surat Baru",
+  search_ph:"Cari jenis surat, misalnya: dispensasi, magang, aktif",
+  no_type:"Jenis surat tidak ditemukan. Coba kata lain atau buka daftar lengkap.",
+  stat_approved:"Disetujui",stat_process:"Sedang Diproses",stat_rejected:"Perlu Revisi",stat_total:"Total Pengajuan",
+  popular:"Layanan Populer",see_all_types:"Semua jenis surat",
+  recent:"Pengajuan Terkini",see_all:"Lihat semua",
+  empty_letters:"Belum ada pengajuan. Klik \"Ajukan Surat Baru\" untuk memulai.",
+  action_needed:"Perlu tindakanmu",action_needed_text:"{n} pengajuan ditolak dan perlu direvisi.",btn_view:"Lihat",
+  quick_guide:"Cara Mengajukan Surat",
+  qg1:"Pilih jenis surat",qg1d:"Baca deskripsi dan berkas yang perlu disiapkan.",
+  qg2:"Isi formulir",qg2d:"Data dirimu terisi otomatis, tinggal lengkapi detail surat.",
+  qg3:"Periksa & kirim",qg3d:"Cek pratinjau, lalu simpan nomor pengajuan.",
+  qg4:"Pantau & unduh",qg4d:"Terima notifikasi, lalu unduh surat dari Arsip.",
+  full_guide:"Panduan lengkap",
+  hours_title:"Jam Layanan",
+  hours_text:"Senin–Jumat, 08.00–16.00 WIB. Pengajuan di luar jam ini (termasuk akhir pekan) diproses mulai hari kerja berikutnya.",
+  sla:"{min}–{max} hari kerja",sla_one:"{max} hari kerja",
+  col_date:"Tanggal",col_no:"No. Pengajuan",col_type:"Jenis Surat",col_purpose:"Keperluan",col_status:"Status",col_stage:"Tahap Saat Ini",col_eta:"Perkiraan Selesai",col_action:"Aksi",
+  btn_detail:"Detail",
+  st_process:"Sedang Diproses",st_approved:"Disetujui",st_rejected:"Ditolak – Perlu Revisi",
+  step_submitted:"Diajukan",step_verify:"Verifikasi Admin",step_sign1:"TTD Kaprodi",step_sign2:"TTD Wakil Dekan",step_issued:"Surat Terbit",
+  apply_title:"Ajukan Surat",
+  apply_sub:"Pilih jenis surat sesuai kebutuhanmu. Setiap kartu menjelaskan kegunaan surat, berkas yang perlu disiapkan, dan perkiraan lama proses.",
+  docs_needed:"Siapkan",btn_apply:"Ajukan",team_badge:"Bisa untuk tim",all:"Semua",
+  back_apply:"Kembali ke daftar surat",
+  form_step1:"Isi Data",form_step2:"Pratinjau",form_step3:"Terkirim",
+  req_box_title:"Sebelum mulai, siapkan:",
+  file_rule:"Berkas: format .pdf, .jpg, atau .jpeg, maksimal 5 MB.",
+  legend:"Tanda * berarti wajib diisi. Kolom bertanda (opsional) boleh dikosongkan. Arahkan kursor/ketuk ikon ? untuk penjelasan.",
+  optional:"opsional",choose:"Pilih...",
+  identity:"Data Diri",identity_note:"Terisi otomatis dari akun SSO. Hubungi Bantuan jika ada data yang salah.",
+  f_name:"Nama",f_nim:"NIM",f_prodi:"Program Studi",f_faculty:"Fakultas",
+  details:"Detail Surat",
+  team_title:"Anggota Tim",team_note:"Tambahkan anggota agar satu pengajuan berlaku untuk seluruh tim (maks. 10 orang). Kamu otomatis tercatat sebagai ketua.",
+  add_member:"Tambah Anggota",member_nim:"NIM anggota",member_name:"Nama anggota",no_members:"Belum ada anggota. Pengajuan ini hanya untukmu.",remove:"Hapus",
+  eta_title:"Perkiraan Waktu",
+  eta_now:"Jika dikirim sekarang, perkiraan surat selesai pada <b>{date}</b> ({sla}).",
+  eta_outside:"Sekarang di luar jam layanan, jadi proses baru dimulai {date}.",
+  warn_start:"Tanggal mulai kegiatan lebih awal dari perkiraan surat selesai. Ajukan lebih awal, atau hubungi Bantuan jika mendesak.",
+  warn_deadline:"Perkiraan surat selesai melewati batas pendaftaran beasiswa. Hubungi Bantuan jika mendesak.",
+  draft_restored:"Draf terakhirmu dipulihkan, jadi isian sebelumnya tidak hilang.",draft_clear:"Mulai dari kosong",
+  btn_cancel:"Batal",btn_review:"Lanjut ke Pratinjau",btn_back_edit:"Kembali Ubah Data",btn_submit:"Kirim Pengajuan",sending:"Mengirim...",
+  review_title:"Periksa kembali pengajuanmu",
+  review_note:"Pastikan semua data benar. Setelah dikirim, data hanya bisa diubah jika admin meminta revisi.",
+  leader:"Ketua",
+  err_required:"Kolom ini wajib diisi.",err_file_type:"Format berkas harus .pdf, .jpg, atau .jpeg.",err_file_size:"Ukuran berkas melebihi 5 MB.",
+  err_dates:"Tanggal selesai tidak boleh sebelum tanggal mulai.",err_url:"Masukkan tautan lengkap yang diawali https://",
+  err_nim:"NIM harus berupa angka 8–12 digit.",err_member_name:"Nama anggota wajib diisi.",err_fix:"Ada {n} kolom yang perlu diperbaiki.",err_dup_member:"NIM ini sudah ada di daftar.",
+  success_title:"Pengajuan berhasil dikirim",success_no:"Nomor pengajuan",
+  success_text:"Simpan nomor ini. Kamu akan mendapat notifikasi setiap kali status pengajuan berubah.",
+  success_eta:"Perkiraan selesai: {date}",
+  btn_track:"Lacak Pengajuan",btn_home:"Ke Beranda",copy:"Salin",copied:"Nomor disalin",
+  resubmit_banner:"Kamu sedang merevisi pengajuan {no}. Perbaiki data sesuai catatan admin, lalu kirim ulang. Nomor pengajuan tetap sama.",
+  detail_title:"Detail Pengajuan",
+  progress:"Progres Persetujuan",stage_of:"Tahap {i} dari {n}",signs:"Tanda tangan: {d} dari {n} selesai",
+  in_progress_now:"Sedang berjalan",pending:"Menunggu",needs_fix:"Perlu revisi",
+  eta_label:"Perkiraan selesai",eta_done:"Terbit pada",
+  eta_note_weekend:"Diajukan di luar jam layanan, jadi proses dimulai pada hari kerja berikutnya.",
+  reason_title:"Alasan penolakan dari admin",
+  revise_steps:"Langkah revisi: perbaiki data sesuai catatan di atas, lalu ajukan ulang. Nomor pengajuan tetap sama dan kamu tidak perlu mengisi dari awal.",
+  btn_revise:"Perbaiki & Ajukan Ulang",
+  submitted_data:"Data yang Diajukan",history:"Riwayat",attachment:"Lampiran",members:"Anggota",none:"—",
+  download_title:"Surat sudah terbit",btn_download:"Unduh PDF",btn_preview_letter:"Lihat Surat",btn_print:"Cetak",
+  download_safe:"Mengunduh tidak menghapus surat. Salinannya tetap tersimpan di Arsip Surat dan bisa diunduh ulang kapan saja.",
+  next_steps:"Langkah selanjutnya",downloaded_n:"Diunduh {n} kali",downloaded_ok:"PDF diunduh. Salinannya tetap ada di Arsip Surat.",
+  admin_sim:"Simulasi Admin (khusus demo prototipe)",
+  admin_sim_note:"Di sistem asli tombol ini milik admin. Di sini dipakai untuk mencoba notifikasi, stepper, dan alur revisi.",
+  btn_approve_stage:"Setujui tahap \"{stage}\"",btn_reject:"Tolak dengan alasan",reason_ph:"Tulis alasan penolakan yang spesifik, misalnya kolom mana yang salah...",
+  not_found:"Pengajuan tidak ditemukan.",
+  hist_submitted:"Pengajuan dikirim",hist_stage:"Tahap \"{stage}\" disetujui",hist_rejected:"Ditolak: {reason}",hist_resubmitted:"Diajukan ulang setelah revisi",hist_issued:"Surat terbit dan siap diunduh",
+  letters_sub:"Semua pengajuanmu dalam satu halaman, lengkap dengan tahap dan perkiraan selesai.",
+  search_req:"Cari nomor, jenis surat, atau keperluan",all_types:"Semua jenis surat",no_result:"Tidak ada pengajuan yang cocok.",
+  archive_sub:"Semua surat yang sudah terbit tersimpan permanen di sini dan bisa diunduh ulang kapan saja.",
+  archive_empty:"Belum ada surat yang terbit.",issued_on:"Terbit",
+  notif_empty:"Belum ada notifikasi.",mark_read:"Tandai semua dibaca",
+  email_toggle:"Kirim juga notifikasi ke email student ({email})",email_sent:"Juga dikirim ke email",view_all_notif:"Lihat semua notifikasi",
+  n_submitted:"Pengajuan {no} ({type}) berhasil dikirim dan menunggu verifikasi admin.",
+  n_stage:"Pengajuan {no} ({type}) lanjut ke tahap \"{stage}\".",
+  n_approved:"{type} ({no}) sudah terbit dan siap diunduh.",
+  n_rejected:"Pengajuan {no} ({type}) perlu revisi. Buka untuk melihat alasannya.",
+  n_resubmitted:"Revisi pengajuan {no} ({type}) sudah dikirim.",
+  n_cs:"Pertanyaanmu ke Helpdesk diterima dengan nomor tiket {no}.",
+  just_now:"baru saja",min_ago:"{n} menit lalu",hour_ago:"{n} jam lalu",
+  guide_title:"Panduan & FAQ",guide_sub:"Ringkasan cara memakai TOSS. Tidak perlu membuka PDF panjang.",
+  toc:"Daftar Isi",g_steps:"Alur Pengajuan",g_types:"Jenis Surat",g_fields:"Arti Kolom Formulir",g_faq:"Pertanyaan Umum",g_contact:"Hubungi Bantuan",
+  gs1:"Masuk dengan akun SSO",gs1d:"Gunakan akun SSO Telkom University, sama dengan akun iGracias.",
+  gs2:"Pilih jenis surat",gs2d:"Klik \"Ajukan Surat Baru\" di Beranda atau pilih layanan populer. Setiap jenis surat punya deskripsi dan daftar berkas.",
+  gs3:"Isi formulir",gs3d:"Data diri terisi otomatis. Isi kolom bertanda * dan unggah berkas bila diminta. Ikon ? menjelaskan setiap kolom.",
+  gs4:"Periksa pratinjau, lalu kirim",gs4d:"Setelah dikirim kamu mendapat nomor pengajuan dan perkiraan selesai.",
+  gs5:"Pantau status",gs5d:"Notifikasi muncul di ikon lonceng (dan email) setiap status berubah. Detail pengajuan menunjukkan tahap persetujuan.",
+  gs6:"Unduh surat",gs6d:"Surat yang terbit bisa diunduh dari halaman detail atau menu Arsip Surat, kapan saja.",
+  field_col:"Kolom",meaning_col:"Artinya",
+  contact_text:"Masih bingung? Buka tombol Bantuan di pojok kanan bawah untuk mengirim pertanyaan ke Helpdesk.",
+  help_title:"Bantuan",help_sub:"Ada yang membingungkan? Kirim pertanyaan dan tim Helpdesk akan membalas di jam layanan.",
+  help_faq:"Baca Panduan & FAQ",help_ask:"Kirim pertanyaan ke Helpdesk",help_topic:"Topik",help_msg:"Pertanyaan",help_send:"Kirim",
+  help_msg_ph:"Contoh: Kolom topik di surat magang diisi apa?",
+  help_topics:["Pengisian formulir","Status pengajuan","Unduh surat","Akun & login","Lainnya"],
+  help_channels:"Kanal lain",help_email:"Email Helpdesk: helpdesk@contoh.ac.id (contoh)",
+  help_sent:"Terkirim! Nomor tiket {no}. Balasan akan masuk ke Notifikasi.",
+                      about_title:"Info Prototipe",
+  about_sub:"Prototipe ini disusun dari Laporan Analisis Wawancara Pengguna dan Laporan User Key, User Journey & User Story Portal TOSS.",
+  prio_title:"Urutan prioritas perbaikan (Bagian 7 laporan)",
+  map_title:"Peta user story ke fitur",map_feat:"Fitur",map_src:"Dasar temuan",map_where:"Lokasi",
+  demo_title:"Pengaturan demo",demo_auto:"Proses otomatis: admin menyetujui satu tahap setiap 15 detik (untuk mencoba notifikasi)",
+  reset_demo:"Reset data demo",reset_done:"Data demo dikembalikan.",
+  footer_left:"© 2026 TOSS · Prototipe redesain untuk tugas besar",footer_help:"Butuh bantuan?",
+  pdf_head:"CONTOH SURAT – PROTOTIPE",pdf_intro:"Yang bertanda tangan di bawah ini menerangkan bahwa mahasiswa berikut:",
+  pdf_details:"telah mengajukan surat dengan rincian sebagai berikut:",pdf_members:"Anggota tim:",
+  pdf_close:"Demikian surat ini dibuat untuk dipergunakan sebagaimana mestinya.",
+  pdf_sign:"Ditandatangani secara elektronik",pdf_note:"Dokumen contoh dari prototipe TOSS, bukan surat resmi.",
+  pdf_no:"Nomor",pdf_date:"Tanggal",
+  stage_label:"Tahap",
+  login_title:"Masuk ke TOSS",
+  login_sub:"Gunakan akun SSO Telkom University.",
+  login_account:"Akun",
+  login_password:"Kata sandi",
+  login_show_pwd:"Tampilkan kata sandi",
+  login_hide_pwd:"Sembunyikan kata sandi",
+  login_remember:"Ingat saya di perangkat ini",
+  login_btn:"Masuk dengan SSO",
+  login_forgot:"Lupa akun? Hubungi Helpdesk",
+  login_sim_note:"Prototipe: SSO disimulasikan, bukan koneksi nyata.",
+  session_end_title:"Sesi berakhir",
+  session_end_body:"Draf pengajuanmu tersimpan. Silakan masuk kembali untuk melanjutkan.",
+  session_end_btn:"Masuk lagi",
+  demo_logout:"Keluar dari sesi (demo)",
+  demo_expire:"Simulasi sesi berakhir",
+  demo_warn:"Simulasi sesi hampir habis",
+  login_acc_other:"Akun lain (simulasi)",
+  already_sent:"Pengajuan sudah terkirim. Tunggu sebentar sebelum mencoba lagi.",
+  session_warn:"Sesi berakhir dalam {n} menit",
+  session_extend:"Perpanjang",
+  session_extended:"Sesi diperpanjang 30 menit.",
+  draft_old:"Draf dari {date}",
+  draft_resume:"Lanjutkan",
+  draft_new:"Mulai baru",
+  draft_save:"Simpan draf",
+  draft_saved:"Draf tersimpan.",
+  reject_reasons_title:"Pilih alasan penolakan",
+  reject_pick_one:"Pilih minimal satu alasan.",
+  reject_note_opt:"Catatan tambahan (opsional)...",
+  track_title:"Lacak Pengajuan",
+  track_btn:"Lacak",
+  track_hint:"Masukkan nomor pengajuan yang kamu simpan.",
+  track_notfound:"Nomor pengajuan tidak ditemukan.",
+  csv_btn:"Ekspor CSV",
+  csv_ok:"Riwayat diunduh sebagai CSV.",
+  nf_all:"Semua",
+  nf_unread:"Belum dibaca",
+  nf_action:"Perlu tindakan",
+  roadmap_title:"Peta Jalan Integrasi",
+  road_phase:"Fase",
+  road_scope:"Cakupan",
+  road_us:"US Terkait",
+  road_status:"Status",
+  road_p1:"UI/UX prototipe: dashboard, panduan, formulir, progres, arsip, tim",
+  road_p2:"Backend & SSO: autofill, MFA, session nyata",
+  road_p3:"Integrasi lintas unit: iGracias, portal akademik terpusat",
+  road_done:"Selesai",
+  road_wait:"Menunggu",
+  road_plan:"Rencana",
+  road_note:"Empat user story (US-05, US-15, US-26, US-27) tidak diimplementasikan karena membutuhkan kesiapan SSO dan integrasi lintas unit. Dokumen ini mencatat keputusan tersebut secara eksplisit."
+},
+en:{
+  tagline:"Student Letter Services",
+  menu:"MENU",
+  nav_home:"Home",nav_apply:"Apply for a Letter",nav_letters:"My Requests",nav_archive:"Letter Archive",nav_notif:"Notifications",nav_guide:"Guide & FAQ",nav_about:"About this Prototype",
+  side_hours:"Service hours: Mon–Fri, 08:00–16:00 WIB",
+    hello:"Hello, {name}!",
+  home_sub:"Which letter do you need today? Start a new request or track the ones in progress, all from this page.",
+  btn_new:"New Letter Request",
+  search_ph:"Search letter types, e.g. dispensation, internship, active",
+  no_type:"No letter type found. Try another word or open the full list.",
+  stat_approved:"Approved",stat_process:"In Progress",stat_rejected:"Needs Revision",stat_total:"Total Requests",
+  popular:"Popular Services",see_all_types:"All letter types",
+  recent:"Recent Requests",see_all:"See all",
+  empty_letters:"No requests yet. Click \"New Letter Request\" to start.",
+  action_needed:"Action needed",action_needed_text:"{n} request(s) were rejected and need revision.",btn_view:"View",
+  quick_guide:"How to Request a Letter",
+  qg1:"Choose a letter type",qg1d:"Read its description and the documents to prepare.",
+  qg2:"Fill in the form",qg2d:"Your details are filled in; just complete the letter details.",
+  qg3:"Review & submit",qg3d:"Check the preview, then keep your request number.",
+  qg4:"Track & download",qg4d:"Get notified, then download the letter from the Archive.",
+  full_guide:"Full guide",
+  hours_title:"Service Hours",
+  hours_text:"Monday–Friday, 08:00–16:00 WIB. Requests outside these hours (including weekends) are processed from the next working day.",
+  sla:"{min}–{max} working days",sla_one:"{max} working day(s)",
+  col_date:"Date",col_no:"Request No.",col_type:"Letter Type",col_purpose:"Purpose",col_status:"Status",col_stage:"Current Stage",col_eta:"Estimated Completion",col_action:"Action",
+  btn_detail:"Details",
+  st_process:"In Progress",st_approved:"Approved",st_rejected:"Rejected – Needs Revision",
+  step_submitted:"Submitted",step_verify:"Admin Verification",step_sign1:"Head of Program Signature",step_sign2:"Vice Dean Signature",step_issued:"Letter Issued",
+  apply_title:"Apply for a Letter",
+  apply_sub:"Pick the letter you need. Each card explains what the letter is for, the documents to prepare, and how long it usually takes.",
+  docs_needed:"Prepare",btn_apply:"Apply",team_badge:"Team request supported",all:"All",
+  back_apply:"Back to letter types",
+  form_step1:"Fill in",form_step2:"Review",form_step3:"Submitted",
+  req_box_title:"Before you start, prepare:",
+  file_rule:"Files: .pdf, .jpg or .jpeg, max 5 MB.",
+  legend:"* means required. Fields marked (optional) may be left empty. Hover or tap the ? icon for an explanation.",
+  optional:"optional",choose:"Select...",
+  identity:"Your Details",identity_note:"Filled in automatically from your SSO account. Contact Help if anything is wrong.",
+  f_name:"Name",f_nim:"Student ID (NIM)",f_prodi:"Study Program",f_faculty:"Faculty",
+  details:"Letter Details",
+  team_title:"Team Members",team_note:"Add members so one request covers the whole team (max 10). You are recorded as the team leader.",
+  add_member:"Add Member",member_nim:"Member's student ID",member_name:"Member's name",no_members:"No members yet. This request is for you only.",remove:"Remove",
+  eta_title:"Estimated Time",
+  eta_now:"If submitted now, the letter is estimated to be ready on <b>{date}</b> ({sla}).",
+  eta_outside:"It's outside service hours now, so processing starts {date}.",
+  warn_start:"The activity starts before the letter's estimated completion. Submit earlier, or contact Help if it's urgent.",
+  warn_deadline:"The estimated completion is after the scholarship deadline. Contact Help if it's urgent.",
+  draft_restored:"Your last draft was restored, so nothing you typed is lost.",draft_clear:"Start fresh",
+  btn_cancel:"Cancel",btn_review:"Continue to Review",btn_back_edit:"Back to Edit",btn_submit:"Submit Request",sending:"Submitting...",
+  review_title:"Review your request",
+  review_note:"Make sure everything is correct. After submitting, changes are only possible if the admin requests a revision.",
+  leader:"Leader",
+  err_required:"This field is required.",err_file_type:"File must be .pdf, .jpg or .jpeg.",err_file_size:"File is larger than 5 MB.",
+  err_dates:"End date cannot be before the start date.",err_url:"Enter a full link starting with https://",
+  err_nim:"Student ID must be 8–12 digits.",err_member_name:"Member's name is required.",err_fix:"{n} field(s) need fixing.",err_dup_member:"This student ID is already listed.",
+  success_title:"Request submitted",success_no:"Request number",
+  success_text:"Keep this number. You'll be notified every time the status changes.",
+  success_eta:"Estimated completion: {date}",
+  btn_track:"Track Request",btn_home:"Go to Home",copy:"Copy",copied:"Number copied",
+  resubmit_banner:"You're revising request {no}. Fix the data according to the admin's note, then resubmit. The request number stays the same.",
+  detail_title:"Request Details",
+  progress:"Approval Progress",stage_of:"Stage {i} of {n}",signs:"Signatures: {d} of {n} done",
+  in_progress_now:"In progress",pending:"Pending",needs_fix:"Needs revision",
+  eta_label:"Estimated completion",eta_done:"Issued on",
+  eta_note_weekend:"Submitted outside service hours, so processing started on the next working day.",
+  reason_title:"Admin's reason for rejection",
+  revise_steps:"How to revise: fix the data according to the note above, then resubmit. Your request number stays the same and you don't have to start over.",
+  btn_revise:"Fix & Resubmit",
+  submitted_data:"Submitted Data",history:"History",attachment:"Attachment",members:"Members",none:"—",
+  download_title:"Your letter is ready",btn_download:"Download PDF",btn_preview_letter:"View Letter",btn_print:"Print",
+  download_safe:"Downloading never deletes the letter. A copy stays in your Letter Archive and can be downloaded again anytime.",
+  next_steps:"Next steps",downloaded_n:"Downloaded {n} time(s)",downloaded_ok:"PDF downloaded. A copy stays in your Letter Archive.",
+  admin_sim:"Admin Simulation (prototype demo only)",
+  admin_sim_note:"In the real system these buttons belong to admins. Here they let you try notifications, the stepper and the revision flow.",
+  btn_approve_stage:"Approve \"{stage}\"",btn_reject:"Reject with reason",reason_ph:"Write a specific rejection reason, e.g. which field is wrong...",
+  not_found:"Request not found.",
+  hist_submitted:"Request submitted",hist_stage:"\"{stage}\" approved",hist_rejected:"Rejected: {reason}",hist_resubmitted:"Resubmitted after revision",hist_issued:"Letter issued and ready to download",
+  letters_sub:"All your requests in one place, with their current stage and estimated completion.",
+  search_req:"Search request number, letter type or purpose",all_types:"All letter types",no_result:"No matching requests.",
+  archive_sub:"Every issued letter is kept here permanently and can be downloaded again anytime.",
+  archive_empty:"No issued letters yet.",issued_on:"Issued",
+  notif_empty:"No notifications yet.",mark_read:"Mark all as read",
+  email_toggle:"Also send notifications to my student email ({email})",email_sent:"Also sent by email",view_all_notif:"View all notifications",
+  n_submitted:"Request {no} ({type}) was submitted and is awaiting admin verification.",
+  n_stage:"Request {no} ({type}) moved to \"{stage}\".",
+  n_approved:"Your {type} ({no}) has been issued and is ready to download.",
+  n_rejected:"Request {no} ({type}) needs revision. Open it to see the reason.",
+  n_resubmitted:"Your revision for {no} ({type}) was submitted.",
+  n_cs:"Your question to the Helpdesk was received as ticket {no}.",
+  just_now:"just now",min_ago:"{n} min ago",hour_ago:"{n} h ago",
+  guide_title:"Guide & FAQ",guide_sub:"A short summary of how to use TOSS. No need to open a long PDF.",
+  toc:"Contents",g_steps:"Request Flow",g_types:"Letter Types",g_fields:"Form Fields Explained",g_faq:"Frequently Asked Questions",g_contact:"Contact Help",
+  gs1:"Sign in with your SSO account",gs1d:"Use your Telkom University SSO account, the same one as iGracias.",
+  gs2:"Choose a letter type",gs2d:"Click \"New Letter Request\" on Home or pick a popular service. Each type has a description and a list of documents.",
+  gs3:"Fill in the form",gs3d:"Your details are filled in. Complete the fields marked * and upload files if asked. The ? icon explains each field.",
+  gs4:"Review, then submit",gs4d:"After submitting you get a request number and an estimated completion date.",
+  gs5:"Track the status",gs5d:"A notification appears on the bell (and by email) whenever the status changes. The request details show the approval stage.",
+  gs6:"Download the letter",gs6d:"Issued letters can be downloaded from the request details or the Letter Archive, anytime.",
+  field_col:"Field",meaning_col:"What it means",
+  contact_text:"Still unsure? Open the Help button at the bottom right to send a question to the Helpdesk.",
+  help_title:"Help",help_sub:"Something confusing? Send a question and the Helpdesk team will reply during service hours.",
+  help_faq:"Read the Guide & FAQ",help_ask:"Ask the Helpdesk",help_topic:"Topic",help_msg:"Question",help_send:"Send",
+  help_msg_ph:"e.g. What should I write in the Topic field of an internship letter?",
+  help_topics:["Filling in the form","Request status","Downloading letters","Account & sign-in","Other"],
+  help_channels:"Other channels",help_email:"Helpdesk email: helpdesk@contoh.ac.id (example)",
+  help_sent:"Sent! Ticket {no}. The reply will appear in Notifications.",
+                      about_title:"About this Prototype",
+  about_sub:"This prototype is based on the User Interview Analysis Report and the User Key, User Journey & User Story Report for the TOSS portal.",
+  prio_title:"Improvement priorities (Section 7 of the report)",
+  map_title:"User story to feature map",map_feat:"Feature",map_src:"Source",map_where:"Where",
+  demo_title:"Demo settings",demo_auto:"Auto-process: the admin approves one stage every 15 seconds (to try notifications)",
+  reset_demo:"Reset demo data",reset_done:"Demo data restored.",
+  footer_left:"© 2026 TOSS · Redesign prototype for a course project",footer_help:"Need help?",
+  pdf_head:"SAMPLE LETTER – PROTOTYPE",pdf_intro:"The undersigned hereby certifies that the following student:",
+  pdf_details:"has requested a letter with the following details:",pdf_members:"Team members:",
+  pdf_close:"This letter is issued to be used as appropriate.",
+  pdf_sign:"Electronically signed",pdf_note:"Sample document from the TOSS prototype, not an official letter.",
+  pdf_no:"Number",pdf_date:"Date",
+  stage_label:"Stage",
+  login_title:"Sign in to TOSS",
+  login_sub:"Use your Telkom University SSO account.",
+  login_account:"Account",
+  login_password:"Password",
+  login_show_pwd:"Show password",
+  login_hide_pwd:"Hide password",
+  login_remember:"Remember me on this device",
+  login_btn:"Sign in with SSO",
+  login_forgot:"Forgot account? Contact Helpdesk",
+  login_sim_note:"Prototype: SSO is simulated, not a real connection.",
+  session_end_title:"Session expired",
+  session_end_body:"Your draft is saved. Please sign in again to continue.",
+  session_end_btn:"Sign in again",
+  demo_logout:"Sign out of session (demo)",
+  demo_expire:"Simulate session expired",
+  demo_warn:"Simulate session expiring soon",
+  login_acc_other:"Other account (simulated)",
+  already_sent:"Request already sent. Please wait a moment before retrying.",
+  session_warn:"Session ends in {n} min",
+  session_extend:"Extend",
+  session_extended:"Session extended by 30 minutes.",
+  draft_old:"Draft from {date}",
+  draft_resume:"Resume",
+  draft_new:"Start fresh",
+  draft_save:"Save draft",
+  draft_saved:"Draft saved.",
+  reject_reasons_title:"Select rejection reasons",
+  reject_pick_one:"Select at least one reason.",
+  reject_note_opt:"Additional note (optional)...",
+  track_title:"Track Request",
+  track_btn:"Track",
+  track_hint:"Enter the request number you saved.",
+  track_notfound:"Request number not found.",
+  csv_btn:"Export CSV",
+  csv_ok:"History downloaded as CSV.",
+  nf_all:"All",
+  nf_unread:"Unread",
+  nf_action:"Needs action",
+  roadmap_title:"Integration Roadmap",
+  road_phase:"Phase",
+  road_scope:"Scope",
+  road_us:"Related US",
+  road_status:"Status",
+  road_p1:"UI/UX prototype: dashboard, guide, form, progress, archive, team",
+  road_p2:"Backend & SSO: autofill, MFA, real session",
+  road_p3:"Cross-unit integration: iGracias, centralized academic portal",
+  road_done:"Done",
+  road_wait:"Pending",
+  road_plan:"Planned",
+  road_note:"Four user stories (US-05, US-15, US-26, US-27) are not implemented because they require SSO readiness and cross-unit integration. This document records that decision explicitly."
+}};
+
+const FAQ=[
+ {q:{id:"Akun apa yang dipakai untuk masuk?",en:"Which account do I sign in with?"},a:{id:"Akun SSO Telkom University, sama dengan akun yang kamu pakai untuk iGracias.",en:"Your Telkom University SSO account, the same one you use for iGracias."}},
+ {q:{id:"Apa itu kolom External URL / Tautan Pendukung?",en:"What is the External URL / Supporting Link field?"},a:{id:"Tautan tambahan yang mendukung pengajuan, misalnya halaman resmi lomba atau folder Google Drive berisi berkas lain. Kolom ini opsional dan boleh dikosongkan.",en:"An extra link that supports your request, such as the competition's official page or a Google Drive folder with other files. It's optional and can be left empty."}},
+ {q:{id:"Kolom Topik di surat magang/penelitian diisi apa?",en:"What goes in the Topic field for internship/research letters?"},a:{id:"Topik pekerjaan atau penelitian yang kamu lakukan di instansi tujuan, bukan judul surat. Contoh: \"Analisis UX portal layanan mahasiswa\".",en:"The subject of the work or research you'll do at the institution, not the letter title. Example: \"UX analysis of a student service portal\"."}},
+ {q:{id:"Berapa lama surat diproses?",en:"How long does processing take?"},a:{id:"Umumnya 1–3 hari kerja, tergantung jenis surat dan jumlah tanda tangan yang dibutuhkan. Perkiraan tanggal selesai tampil di formulir sebelum kamu mengirim dan di halaman detail pengajuan.",en:"Usually 1–3 working days, depending on the letter type and number of signatures needed. The estimated date appears on the form before you submit and on the request details page."}},
+ {q:{id:"Kenapa pengajuan hari Jumat sore baru selesai Senin?",en:"Why does a Friday afternoon request only finish on Monday?"},a:{id:"Admin dan penandatangan bekerja Senin–Jumat pukul 08.00–16.00 WIB. Untuk kebutuhan mendesak, ajukan lebih awal di hari kerja.",en:"Admins and signatories work Monday–Friday, 08:00–16:00 WIB. For urgent needs, submit earlier on a working day."}},
+ {q:{id:"Pengajuanku ditolak. Apa yang harus dilakukan?",en:"My request was rejected. What should I do?"},a:{id:"Buka detail pengajuan, baca alasan dari admin, lalu klik \"Perbaiki & Ajukan Ulang\". Data lama sudah terisi, jadi kamu cukup memperbaiki bagian yang salah.",en:"Open the request details, read the admin's reason, then click \"Fix & Resubmit\". Your previous data is filled in, so you only fix what's wrong."}},
+ {q:{id:"Bisakah satu pengajuan untuk satu tim?",en:"Can one request cover a whole team?"},a:{id:"Bisa, untuk Surat Dispensasi, Surat Tugas Kompetisi, dan Surat Pengantar Mata Kuliah. Gunakan tombol \"Tambah Anggota\" di formulir.",en:"Yes, for Dispensation Letters, Competition Assignment Letters and Course Cover Letters. Use the \"Add Member\" button on the form."}},
+ {q:{id:"Apakah surat bisa hilang setelah diunduh?",en:"Can a letter disappear after downloading it?"},a:{id:"Tidak. Mengunduh tidak menghapus surat. Semua surat yang terbit tersimpan permanen di menu Arsip Surat.",en:"No. Downloading never deletes a letter. Every issued letter stays in the Letter Archive."}},
+ {q:{id:"Setelah surat terbit, apakah perlu dicetak atau distempel?",en:"After the letter is issued, do I need to print or stamp it?"},a:{id:"Lihat bagian \"Langkah selanjutnya\" di setiap surat yang terbit. Di sana dijelaskan surat perlu dikirim ke siapa dan apakah perlu dicetak.",en:"Check the \"Next steps\" section on each issued letter. It explains who to send it to and whether it needs printing."}}
+];
+
+const MAP=[
+ ["Dashboard sebagai pusat informasi: tombol Ajukan Surat Baru, layanan populer, tabel pengajuan terkini","US-01, US-22, US-25 · UK-02","Beranda"],
+ ["Panduan bertahap dengan daftar isi, deskripsi tiap jenis surat","US-02, US-04 · UK-01","Panduan & FAQ, Ajukan Surat"],
+ ["Menu sidebar berlabel teks, bahasa ID/EN konsisten termasuk status","US-03 · UK-10","Sidebar, tombol ID/EN"],
+ ["Penjelasan dan contoh isian tiap kolom, penanda wajib/opsional, daftar berkas di awal","US-06, US-09, US-16 · UK-01","Formulir"],
+ ["Perkiraan selesai dalam hari kerja dan jam layanan, peringatan bila mepet tanggal kegiatan","US-07, US-10 · UK-04","Formulir, Detail"],
+ ["Pengajuan untuk anggota tim sekaligus","US-08 · UK-11","Dispensasi, Tugas Kompetisi, Pengantar Mata Kuliah"],
+ ["Notifikasi otomatis di lonceng dan email (simulasi)","US-11 · UK-03","Lonceng, Notifikasi"],
+ ["Stepper tahap persetujuan dan jumlah tanda tangan","US-12 · UK-04","Detail pengajuan"],
+ ["Unduh PDF tanpa menghapus surat dan info langkah selanjutnya","US-13 · UK-08","Detail, Arsip"],
+ ["Arsip surat permanen","US-14 · UK-08","Arsip Surat"],
+ ["Alasan penolakan terstruktur dan ajukan ulang tanpa isi dari awal","US-17","Detail pengajuan"],
+ ["Data diri terisi otomatis dari SSO","US-18 · UK-11","Formulir"],
+ ["Pratinjau sebelum kirim, nomor pengajuan & lacak via nomor, anti submit ganda (overlay + idempotency)","US-19, US-23 · UK-09","Beranda, Formulir"],
+ ["Kanal bantuan: FAQ dan kirim pertanyaan ke Helpdesk","US-20 · UK-06","Tombol Bantuan"],
+ ["Tampilan responsif, aksesibilitas (WCAG focus & reduced-motion), ekspor CSV & filter notifikasi","US-21, US-22 · UK-07","Semua halaman, Pengajuan Saya, Notifikasi"],
+ ["Recovery draf 24 jam, simpan draf manual, peringatan & modal sesi berakhir","US-24 · UK-07","Formulir, Topbar"],
+ ["Layar login SSO (simulasi pilih akun & tampilkan sandi), MFA & integrasi iGracias di peta jalan","US-05, US-15, US-26, US-27 · UK-06, UK-07","Login (#/login), Peta Jalan (#/about)"]
+];
+
+const REJECT_REASONS=[
+ {id:"doc_missing",label:{id:"Berkas pendukung belum lengkap atau tidak sesuai ketentuan",en:"Supporting document is incomplete or does not meet requirements"}},
+ {id:"doc_blur",label:{id:"Berkas lampiran tidak terbaca atau buram",en:"Attached document is unreadable or blurry"}},
+ {id:"addr_incomplete",label:{id:"Nama/alamat instansi atau penerima surat belum lengkap",en:"Recipient institution name/address or addressee is incomplete"}},
+ {id:"date_invalid",label:{id:"Tanggal kegiatan tidak valid atau tidak sesuai lampiran",en:"Activity dates are invalid or do not match the attachment"}},
+ {id:"wrong_type",label:{id:"Jenis surat tidak sesuai dengan keperluan yang diajukan",en:"Selected letter type does not match the stated purpose"}},
+ {id:"field_mismatch",label:{id:"Isian kolom khusus (topik/posisi/keperluan) kurang spesifik",en:"Specific form fields (topic/position/purpose) lack detail"}}
+];
+
+const PRIO=[
+ "Redesain dashboard sebagai pusat informasi (US-01, US-22, US-25)",
+ "Panduan kontekstual di antarmuka (US-02, US-04, US-06, US-09, US-16)",
+ "Transparansi progres: notifikasi, estimasi, tahap, alasan penolakan (US-07, US-11, US-12, US-17)",
+ "Perbaikan masalah teknis: unduh aman, kirim ganda, sesi berakhir, anggota tim, bahasa & ponsel (US-13, US-21, US-23, US-24, US-08, US-03)",
+ "Jangka menengah: arsip, autofill, pratinjau & nomor pengajuan, kanal bantuan (US-14, US-18, US-19, US-20)"
+];
+
+const STUDENT={name:"Nama Mahasiswa",nim:"1301234567",prodi:{id:"S1 Teknologi Informasi",en:"B.Sc. Information Technology"},faculty:{id:"Fakultas Informatika",en:"School of Computing"},email:"mahasiswa@student.contoh.ac.id"};
+
+const STEPS={full:["submitted","verify","sign1","sign2","issued"],short:["submitted","verify","sign2","issued"]};
+
+const OPT_LANG=[{v:"id",id:"Bahasa Indonesia",en:"Indonesian"},{v:"en",id:"Bahasa Inggris",en:"English"}];
+
+const OPT_LANG_ID=[{v:"id",id:"Bahasa Indonesia",en:"Indonesian"}];
+const COURSES=["PEMROGRAMAN WEB","ALGORITMA PEMROGRAMAN","TEORI PELUANG","JARINGAN NIRKABEL","PENGANTAR TEKNOLOGI INFORMASI","PEMROGRAMAN BERORIENTASI OBJEK","PEMELIHARAAN DAN ADMINISTRASI TEKNOLOGI INFORMASI","TEKNOLOGI INFORMASI UNTUK MASYARAKAT","ORGANISASI DAN ARSITEKTUR KOMPUTER","SISTEM OPERASI","BAHASA INGGRIS II","STATISTIKA DAN ANALITIK DATA","BAHASA INGGRIS","PENGALAMAN PENGGUNA","KALKULUS","LOGIKA MATEMATIKA","WAWASAN GLOBAL TIK","KEWARGANEGARAAN","KEWIRAUSAHAAN","JARINGAN KOMPUTER","KETERAMPILAN DAN PROFESIONALISME TEKNOLOGI INFORMASI","BAHASA INDONESIA","BERPIKIR KOMPUTASIONAL & PENGENALAN PEMROGRAMAN","STRUKTUR DATA","MATEMATIKA DISKRIT","KEAMANAN SIBER","PEMROGRAMAN PLATFORM & IOT","SISTEM CERDAS","SISTEM MANAJEMEN BASIS DATA","MANAJEMEN LAYANAN TEKNOLOGI INFORMASI","SISTEM MULTIMEDIA","REKAYASA PERANGKAT LUNAK","ALJABAR LINEAR DAN MATRIKS","AGAMA ISLAM","PENDIDIKAN KARAKTER","INTERAKSI MANUSIA KOMPUTER","TATA KELOLA TEKNOLOGI INFORMASI","PANCASILA"];
+const COURSES_EN=["WEB PROGRAMMING","PROGRAMMING ALGORITHM","PROBABILITY THEORY","WIRELESS NETWORK","INTRODUCTION TO INFORMATION TECHNOLOGY","OBJECT ORIENTED PROGRAMMING","INFORMATION TECHNOLOGY MAINTENANCE AND ADMINISTRATION","INFORMATION TECHNOLOGY FOR THE COMMUNITIES","COMPUTER ORGANIZATION AND ARCHITECTURE","OPERATING SYSTEM","ENGLISH II","STATISTICS AND DATA ANALYTICS","ENGLISH","USER EXPERIENCE","CALCULUS","MATHEMATICAL LOGIC","ICT GLOBAL INSIGHT","CIVICS EDUCATION","ENTREPRENEURSHIP","COMPUTER NETWORK","INFORMATION TECHNOLOGY PROFESSIONALITY","INDONESIAN LANGUAGE","COMPUTATIONAL THINKING & INTRODUCTION TO PROGRAMMING","DATA STRUCTURE","DISCRETE MATHEMATICS","CYBER SECURITY","PLATFORM & IOT PROGRAMMING","ARTIFICIAL INTELLIGENCE","DATABASE MANAGEMENT SYSTEM","MANAGEMENT OF INFORMATION TECHNOLOGY SERVICES","MULTIMEDIA SYSTEM","SOFTWARE ENGINEERING","LINEAR ALGEBRA AND MATRICES","ISLAMIC RELIGION","CHARACTER EDUCATION","HUMAN AND COMPUTER INTERACTION","IT GOVERNANCE","PANCASILA"];
+
+/* Field disesuaikan dengan formulir asli TOSS (toss.telkomuniversity.ac.id/student/<jenis>/create) */
+const FIELDS={
+ docLang:{type:"select",options:OPT_LANG,label:{id:"Bahasa Dokumen",en:"Document Language"},help:{id:"Bahasa isi surat. Pilih Bahasa Inggris jika surat ditujukan ke instansi luar negeri.",en:"The language of the letter. Choose English if it's for an institution abroad."}},
+ docLangId:{type:"select",options:OPT_LANG_ID,label:{id:"Bahasa Dokumen",en:"Document Language"},help:{id:"Surat ini hanya tersedia dalam Bahasa Indonesia.",en:"This letter is only available in Indonesian."}},
+ // Active Letters
+ activePurpose:{type:"select",label:{id:"Keperluan",en:"Purpose"},options:[{v:"health",id:"Untuk Asuransi Kesehatan",en:"For Health Insurance"},{v:"visa",id:"Untuk Visa",en:"For Visa"},{v:"card",id:"Untuk Kartu Mahasiswa Hilang",en:"For Lost Student Card"},{v:"par",id:"Untuk Tunjangan Orang Tua",en:"For Parental Allowance"},{v:"intcomp",id:"Untuk Kompetisi Internasional",en:"For International Competition"},{v:"natcomp",id:"Untuk Kompetisi Nasional",en:"For National Competition"},{v:"sch",id:"Untuk Beasiswa",en:"For Scholarship"},{v:"oth",id:"Lainnya",en:"Others"}],help:{id:"Kegunaan utama surat keterangan aktif.",en:"The main use of the active enrollment letter."}},
+ others:{type:"text",label:{id:"Keperluan Lainnya",en:"Others"},ph:{id:"Kosongkan jika keperluan bukan \"Lainnya\"",en:"Leave blank if purpose is not \"Others\""},help:{id:"Isi hanya jika memilih keperluan \"Lainnya\".",en:"Fill only if you chose \"Others\" as the purpose."}},
+ competition:{type:"text",label:{id:"Nama Kompetisi",en:"Competition Name"},ph:{id:"Contoh: PKM 2022",en:"e.g. PKM 2022"},help:{id:"Isi jika keperluan untuk kompetisi nasional/internasional.",en:"Fill if the purpose is a national/international competition."}},
+ scholarship:{type:"text",label:{id:"Nama Beasiswa",en:"Scholarship Name"},ph:{id:"Contoh: LPDP Scholarship",en:"e.g. LPDP Scholarship"},help:{id:"Nama program beasiswa yang kamu daftar.",en:"The scholarship program you're applying to."}},
+ competitionPlace:{type:"text",label:{id:"Tempat Kompetisi",en:"Competition Place"},ph:{id:"Contoh: Telkom University",en:"e.g. Telkom University"},help:{id:"Lokasi kompetisi. Isi jika keperluan untuk kompetisi.",en:"Where the competition is held. Fill if the purpose is a competition."}},
+ parentName:{type:"text",label:{id:"Nama Orang Tua",en:"Parents Name"},ph:{id:"Contoh: Budi Santoso",en:"e.g. Budi Santoso"},help:{id:"Nama orang tua/wali yang tercantum di surat.",en:"The parent/guardian's name printed on the letter."}},
+ parentOccupation:{type:"text",label:{id:"Pekerjaan Orang Tua",en:"Parents Occupation"},ph:{id:"Contoh: Pegawai Negeri Sipil",en:"e.g. Civil Servant"},help:{id:"Pekerjaan orang tua/wali.",en:"The parent/guardian's occupation."}},
+ parentIdNumber:{type:"text",label:{id:"Nomor Induk Pegawai Orang Tua",en:"Parents Employee Identification Number"},ph:{id:"Contoh: 22030001",en:"e.g. 22030001"},help:{id:"Kosongkan jika orang tua tidak memiliki nomor induk pegawai.",en:"Leave blank if there's no parent employee ID number."}},
+ // Cover letters
+ course:{type:"select",label:{id:"Mata Kuliah",en:"Course"},options:COURSES.map((c,i)=>({v:c,id:c,en:COURSES_EN[i]||c})),help:{id:"Mata kuliah yang membutuhkan surat ini. Daftar otomatis mengikuti Bahasa Dokumen.",en:"The course that requires this letter. Options follow Document Language."}},
+ researchType:{type:"select",label:{id:"Jenis Penelitian",en:"Research Type"},options:[{v:"dis",id:"Disertasi",en:"Dissertation"},{v:"mas",id:"Tesis",en:"Master Thesis"},{v:"fp",id:"Tugas Akhir",en:"Final Project"},{v:"essay",id:"Esai",en:"Essay"}],help:{id:"Jenis karya penelitian yang kamu kerjakan.",en:"The type of research work you're doing."}},
+ topic:{type:"text",label:{id:"Topik",en:"Topic"},ph:{id:"Contoh: Analisis UX portal layanan mahasiswa",en:"e.g. UX analysis of a student service portal"},help:{id:"Topik penelitian atau magang yang kamu kerjakan, bukan judul surat.",en:"The subject of your research or internship, not the letter title."}},
+ institution:{type:"text",label:{id:"Nama Perusahaan/Instansi",en:"Company Name"},ph:{id:"Contoh: PT Contoh Teknologi Indonesia",en:"e.g. PT Example Technology Indonesia"},help:{id:"Nama lengkap perusahaan/instansi yang akan menerima surat.",en:"Full name of the company that will receive the letter."}},
+ division:{type:"text",label:{id:"Nama Divisi",en:"Division Name"},ph:{id:"Contoh: Human Resource Division",en:"e.g. Human Resource Division"},help:{id:"Divisi/unit kerja penerima surat di perusahaan tersebut.",en:"The division receiving the letter at that company."}},
+ recipient:{type:"text",label:{id:"Nama Jabatan",en:"Position Name"},ph:{id:"Contoh: Supervisor",en:"e.g. Supervisor"},help:{id:"Jabatan orang yang dituju di perusahaan tersebut.",en:"The title of the person the letter is addressed to."}},
+ institutionAddress:{type:"textarea",label:{id:"Alamat Perusahaan",en:"Company Address"},ph:{id:"Contoh: Jl. Merdeka No. 10, Bandung",en:"e.g. Jl. Merdeka No. 10, Bandung"},help:{id:"Alamat kantor perusahaan/instansi tujuan, akan dicantumkan di surat.",en:"The company's office address, printed on the letter."}},
+ // Dispensation
+ purpose:{type:"text",label:{id:"Keperluan",en:"Purpose"},ph:{id:"Contoh: Mengikuti lomba UI/UX Gemastik 2026 di Surabaya",en:"e.g. Joining the Gemastik 2026 UI/UX competition in Surabaya"},help:{id:"Untuk apa surat ini dipakai. Kalimat ini akan tercantum di surat.",en:"What the letter is for. This sentence appears on the letter."}},
+ startDate:{type:"date",label:{id:"Tanggal Mulai",en:"Start Date"},help:{id:"Hari pertama kegiatan.",en:"The first day of the activity."}},
+ endDate:{type:"date",label:{id:"Tanggal Selesai",en:"End Date"},help:{id:"Hari terakhir kegiatan. Boleh sama dengan tanggal mulai.",en:"The last day of the activity. It can be the same as the start date."}},
+ evidence:{type:"file",accept:".pdf,.jpg,.jpeg",exts:["pdf","jpg","jpeg"],label:{id:"Bukti Pendukung (Evidence)",en:"Evidence"},help:{id:"Format .jpg/.jpeg/.pdf, maks. 5 MB.",en:".jpg/.jpeg/.pdf, max 5 MB."}},
+ externalUrl:{type:"url",label:{id:"Tautan Pendukung (External URL)",en:"External URL"},ph:{id:"https://contoh.com/info-kegiatan",en:"https://example.com/activity-info"},help:{id:"Tautan halaman resmi atau folder Google Drive berisi berkas tambahan. Boleh dikosongkan.",en:"A link to the official page or a Google Drive folder with extra files. Can be left empty."}},
+ // Scholarship
+ letterFormat:{type:"file",accept:".doc,.docx,.pdf",exts:["doc","docx","pdf"],label:{id:"Format Surat (Letter Format)",en:"Letter Format"},help:{id:"Format .doc/.docx/.pdf, maks. 5 MB. Kosongkan jika tidak ada format surat khusus dari penyelenggara.",en:".doc/.docx/.pdf, max 5 MB. Leave blank if the provider has no letter format."}},
+ // Good conduct
+ conductPurpose:{type:"select",label:{id:"Keperluan",en:"Purpose"},options:[{v:"sch",id:"Beasiswa",en:"Scholarship"},{v:"org",id:"Pendaftaran Organisasi Mahasiswa",en:"Student Organization Registration"},{v:"out",id:"Pendaftaran Mahasiswa Berprestasi",en:"Outstanding Student Registration"},{v:"comp",id:"Pendaftaran Kompetisi",en:"Competition Registration"},{v:"ext",id:"Perpanjangan Studi Sarjana",en:"Bachelors Degree Extension"},{v:"mas",id:"Pendaftaran Program Magister",en:"Masters Degree Enrollment"},{v:"intern",id:"Magang",en:"Internship"},{v:"head",id:"Pendaftaran Ketua Organisasi Mahasiswa",en:"Head of Student Organization Registration"},{v:"vice",id:"Pendaftaran Wakil Ketua Organisasi Mahasiswa",en:"Vice Head of Student Organization Registration"}],help:{id:"Tujuan penggunaan surat berkelakuan baik.",en:"What the good conduct statement is for."}},
+ description:{type:"text",label:{id:"Deskripsi Keperluan",en:"Purpose Description"},ph:{id:"Contoh: Pendaftaran Beasiswa Prestasi 2027",en:"e.g. Achievement Scholarship 2027 application"},help:{id:"Jelaskan keperluan secara singkat.",en:"Briefly describe the purpose."}},
+ // Competition assignment
+ eventName:{type:"text",label:{id:"Nama Kompetisi",en:"Competition Name"},ph:{id:"Contoh: Gemastik 2026 – Divisi Desain UX",en:"e.g. Gemastik 2026 – UX Design Division"},help:{id:"Nama resmi kompetisi, sama seperti di poster atau undangan.",en:"The competition's official name, as on the poster or invitation."}},
+ compDate:{type:"date",label:{id:"Tanggal Kompetisi",en:"Competition Date"},help:{id:"Tanggal pelaksanaan kompetisi.",en:"The date of the competition."}},
+ compType:{type:"select",label:{id:"Jenis Kompetisi",en:"Competition Type"},options:[{v:"int",id:"Kompetisi Internasional",en:"International Competition"},{v:"nat",id:"Kompetisi Nasional",en:"National Competition"}],help:{id:"Cakupan kompetisi sesuai ketentuan penyelenggara.",en:"The competition's scope according to the organizer."}},
+ compUrl:{type:"url",label:{id:"Tautan Kompetisi (Competition URL)",en:"Competition URL"},ph:{id:"https://contoh.com/lomba",en:"https://example.com/competition"},help:{id:"Tautan halaman resmi kompetisi.",en:"A link to the competition's official page."}}
+};
+
+const TYPES=[
+ {id:"dispensasi",icon:"fa-person-running",popular:true,team:false,sla:[2,3],steps:"full",
+  name:{id:"Surat Dispensasi",en:"Dispensation Letter"},
+  desc:{id:"Izin tidak mengikuti perkuliahan karena lomba, kegiatan UKM, atau tugas kampus.",en:"Permission to miss classes for a competition, student club activity or campus duty."},
+  docs:{id:["Bukti pendukung (undangan, poster, atau surat tugas) .jpg/.jpeg/.pdf maks. 5 MB","Tanggal mulai dan selesai kegiatan"],en:["Supporting evidence (invitation, poster or assignment letter) .jpg/.jpeg/.pdf max 5 MB","Activity start and end dates"]},
+  fields:[["docLangId",1],["purpose",1],["evidence",1],["startDate",1],["endDate",1],["externalUrl",0]],
+  next:{id:"Kirim PDF surat ke dosen pengampu mata kuliah yang kamu tinggalkan, sebaiknya sebelum kegiatan dimulai. Surat bertanda tangan elektronik, jadi tidak perlu dicetak kecuali dosen memintanya.",en:"Send the PDF to the lecturers of the classes you'll miss, ideally before the activity starts. It's electronically signed, so there's no need to print it unless a lecturer asks."}},
+ {id:"aktif",icon:"fa-id-card",popular:true,team:false,sla:[1,2],steps:"short",
+  name:{id:"Surat Keterangan Aktif",en:"Proof of Active Enrollment"},
+  desc:{id:"Bukti status mahasiswa aktif untuk asuransi, visa, tunjangan orang tua, kompetisi, atau beasiswa.",en:"Proof that you're an active student, for insurance, visas, parents' allowances, competitions or scholarships."},
+  docs:{id:["Data orang tua (nama, pekerjaan, nomor induk pegawai jika ada) untuk tunjangan","Bukti pendukung .jpg/.jpeg/.pdf maks. 5 MB","Untuk beasiswa: surat pernyataan belum pernah menerima beasiswa"],en:["Parent data (name, occupation, employee ID if any) for allowances","Supporting evidence .jpg/.jpeg/.pdf max 5 MB","For scholarships: statement of never having received a scholarship"]},
+  fields:[["docLang",1],["activePurpose",1],["others",0],["competition",0],["scholarship",0],["competitionPlace",0],["parentName",0],["parentOccupation",0],["parentIdNumber",0],["externalUrl",0],["evidence",0]],
+  next:{id:"Serahkan PDF ke instansi tujuan, misalnya kantor orang tua atau penyelenggara beasiswa. Cetak hanya jika instansi meminta salinan fisik.",en:"Hand the PDF to the recipient, e.g. a parent's employer or the scholarship provider. Print it only if they ask for a paper copy."}},
+ {id:"magang",icon:"fa-briefcase",popular:true,team:true,sla:[2,3],steps:"full",
+  name:{id:"Surat Pengantar Magang",en:"Internship Cover Letter"},
+  desc:{id:"Surat pengantar dari kampus untuk melamar atau memulai magang di perusahaan/instansi luar.",en:"A cover letter from campus to apply for or start an internship at an outside company."},
+  docs:{id:["Nama perusahaan, divisi, jabatan penerima, dan alamat","Tanggal mulai dan selesai magang","NIM anggota (jika magang berkelompok)"],en:["Company name, division, recipient's title and address","Internship start and end dates","Members' student IDs (for group internships)"]},
+  fields:[["docLang",1],["topic",1],["startDate",1],["endDate",1],["institution",1],["division",1],["recipient",1],["institutionAddress",1]],
+  next:{id:"Kirim PDF bersama berkas lamaran ke penerima yang tercantum di surat (misalnya HR). Simpan bukti pengiriman.",en:"Send the PDF with your application to the recipient named on the letter (e.g. HR). Keep proof that you sent it."}},
+ {id:"penelitian",icon:"fa-flask",popular:true,team:true,sla:[2,3],steps:"full",
+  name:{id:"Surat Pengantar Penelitian",en:"Research Cover Letter"},
+  desc:{id:"Untuk pengambilan data disertasi, tesis, tugas akhir, atau esai di perusahaan/instansi luar kampus.",en:"For collecting data for a dissertation, thesis, final project or essay at an outside company."},
+  docs:{id:["Jenis dan topik penelitian","Nama perusahaan, divisi, jabatan penerima, dan alamat","NIM anggota (jika berkelompok)"],en:["Research type and topic","Company name, division, recipient's title and address","Members' student IDs (for groups)"]},
+  fields:[["docLang",1],["researchType",1],["topic",1],["institution",1],["division",1],["recipient",1],["institutionAddress",1]],
+  next:{id:"Kirim PDF ke instansi tujuan dan simpan bukti penerimaan untuk lampiran laporan tugas akhir.",en:"Send the PDF to the institution and keep the acknowledgment for your final project report."}},
+ {id:"matkul",icon:"fa-book",popular:false,team:true,sla:[1,3],steps:"full",
+  name:{id:"Surat Pengantar Mata Kuliah",en:"Course Cover Letter"},
+  desc:{id:"Untuk tugas mata kuliah yang perlu mewawancarai narasumber atau berkunjung ke perusahaan/instansi.",en:"For course assignments that involve interviewing someone or visiting a company."},
+  docs:{id:["Mata kuliah terkait","Nama perusahaan, divisi, jabatan penerima, dan alamat","NIM anggota kelompok (jika ada)"],en:["Related course","Company name, division, recipient's title and address","Group members' student IDs (if any)"]},
+  fields:[["docLang",1],["course",1],["institution",1],["division",1],["recipient",1],["institutionAddress",1]],
+  next:{id:"Kirim atau tunjukkan PDF ke narasumber/instansi sebelum wawancara atau kunjungan.",en:"Send or show the PDF to the interviewee/institution before the interview or visit."}},
+ {id:"beasiswa",icon:"fa-graduation-cap",popular:false,team:false,sla:[3,5],steps:"full",
+  name:{id:"Surat Rekomendasi Beasiswa",en:"Scholarship Recommendation Letter"},
+  desc:{id:"Rekomendasi dari fakultas sebagai syarat pendaftaran beasiswa.",en:"A faculty recommendation required for a scholarship application."},
+  docs:{id:["Poster, surat edaran, atau dokumen beasiswa + surat pernyataan belum pernah menerima beasiswa (.jpg/.jpeg/.pdf maks. 5 MB)","Format surat dari penyelenggara, jika ada (.doc/.docx/.pdf maks. 5 MB)"],en:["Poster, circular or scholarship document + statement of never having received a scholarship (.jpg/.jpeg/.pdf max 5 MB)","Provider's letter format, if any (.doc/.docx/.pdf max 5 MB)"]},
+  fields:[["docLang",1],["scholarship",1],["externalUrl",0],["evidence",1],["letterFormat",0]],
+  next:{id:"Unggah PDF ke portal pendaftaran beasiswa sebelum batas waktu.",en:"Upload the PDF to the scholarship portal before the deadline."}},
+ {id:"kelakuan",icon:"fa-award",popular:false,team:false,sla:[2,3],steps:"full",
+  name:{id:"Surat Keterangan Berkelakuan Baik",en:"Statement of Good Conduct"},
+  desc:{id:"Pernyataan berkelakuan baik dari kampus untuk beasiswa, organisasi, kompetisi, magang, atau studi lanjut.",en:"A campus statement of good conduct for scholarships, organizations, competitions, internships or further study."},
+  docs:{id:["Tujuan penggunaan surat dan deskripsi singkatnya"],en:["The letter's purpose and a short description"]},
+  fields:[["docLang",1],["conductPurpose",1],["description",1]],
+  next:{id:"Serahkan PDF ke instansi atau program tujuan.",en:"Hand the PDF to the institution or program."}},
+ {id:"kompetisi",icon:"fa-trophy",popular:false,team:false,sla:[2,3],steps:"full",
+  name:{id:"Surat Tugas Kompetisi",en:"Competition Assignment Letter"},
+  desc:{id:"Penugasan resmi dari kampus untuk mewakili universitas dalam kompetisi.",en:"An official assignment from campus to represent the university in a competition."},
+  docs:{id:["Nama, tanggal, dan jenis kompetisi","Tautan resmi kompetisi"],en:["Competition name, date and type","The competition's official link"]},
+  fields:[["docLangId",1],["eventName",1],["compDate",1],["compType",1],["compUrl",1]],
+  next:{id:"Bawa atau lampirkan surat saat daftar ulang kompetisi. Jika kegiatan bentrok dengan kuliah, ajukan juga Surat Dispensasi.",en:"Bring or attach the letter at competition check-in. If it clashes with classes, also request a Dispensation Letter."}}
+];
+function fileOf(k,values,file){return k==="evidence"?file:(values[k]&&typeof values[k]==="object"?values[k]:null);}
+function purposeOf(l){for(const k of ["purpose","activePurpose","conductPurpose","eventName","topic","scholarship","course"]){const v=l.values[k];if(!v)continue;const f=FIELDS[k];if(f.type==="select"){const o=f.options.find(x=>x.v===v);return o?L(o):v;}return v;}return "";}
+function isFieldVisible(ty,k,vals){
+  if(ty.id!=="aktif")return true;
+  if(k==="docLang"||k==="activePurpose")return true;
+  const p=vals.activePurpose;
+  if(!p)return false;
+  if(p==="intcomp"||p==="natcomp")return ["competition","competitionPlace","externalUrl","evidence"].includes(k);
+  if(p==="sch")return ["scholarship","externalUrl","evidence"].includes(k);
+  if(p==="oth")return ["others","parentName","parentOccupation","parentIdNumber"].includes(k);
+  return ["parentName","parentOccupation","parentIdNumber"].includes(k);
+}
+function isFieldRequired(ty,k,req,vals){
+  if(ty.id==="aktif"){
+    const p=vals.activePurpose;
+    if(k==="others")return p==="oth";
+    if(k==="competition"||k==="competitionPlace")return p==="intcomp"||p==="natcomp";
+    if(k==="scholarship")return p==="sch";
+    if(k==="evidence")return p==="intcomp"||p==="natcomp"||p==="sch";
+    if(k==="parentName"||k==="parentOccupation")return !!p&&!["intcomp","natcomp","sch"].includes(p);
+  }
+  return !!req;
+}
+function fieldLabel(ty,k,vals,lang){
+  if(ty.id==="kelakuan"&&k==="description"&&["org","head","vice"].includes(vals.conductPurpose))return L({id:"Nama Ormawa",en:"Ormawa's name"},lang);
+  return L(FIELDS[k].label,lang);
+}
+
+const OPEN_H=8,CLOSE_H=16;
+const LS_KEY="toss_proto_v2";
+const DEFAULT_STATE={lang:"id",letters:[],notifs:[],drafts:{},email:true,auto:false,seeded:false,lastRoute:"#/home",loggedIn:true,sessionExpiresAt:null,rememberMe:true,account:"primary"};
+let state=JSON.parse(JSON.stringify(DEFAULT_STATE));
+let F=null,LF={status:"all",q:"",type:""},NF="all",submitting=false,autoTimer=null,sessionTimer=null,lastSubmitSig="",lastSubmitAt=0;
+
+const NotifAPI={
+  baseUrl:"/api/notifications",
+  send(n){
+    const payload={id:n.id,at:n.at,k:n.k,letterId:n.letterId||null,stage:n.stage||null,read:!!n.read,email:!!n.email};
+    return Promise.resolve({ok:true,endpoint:"POST "+this.baseUrl+"/send",payload});
+  },
+  readAll(studentId){
+    const payload={studentId:studentId||STUDENT.nim};
+    return Promise.resolve({ok:true,endpoint:"POST "+this.baseUrl+"/read-all",payload});
+  }
+};
+
+function load(){try{const s=JSON.parse(localStorage.getItem(LS_KEY)||"null");if(s)state=Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)),s);}catch(e){}}
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){}}
+function t(k,p){let s=I18N[state.lang][k];if(s===undefined)s=I18N.id[k];if(s===undefined)s=k;if(p&&typeof s==="string")for(const x in p)s=s.split("{"+x+"}").join(p[x]);return s;}
+function L(o,lang){if(!o)return"";const g=lang||state.lang;return o[g]!==undefined?o[g]:o.id;}
+function esc(s){return String(s===undefined||s===null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function typeOf(id){return TYPES.find(x=>x.id===id);}
+function stepsOf(l){return STEPS[typeOf(l.type).steps];}
+function uid(){return "L"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function pad(n){return String(n).padStart(2,"0");}
+function newNo(d){d=d||new Date();return "TOSS-"+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"-"+(1000+Math.floor(Math.random()*9000));}
+function isWeekend(d){const w=d.getDay();return w===0||w===6;}
+function outsideHours(d){return isWeekend(d)||d.getHours()<OPEN_H||d.getHours()>=CLOSE_H;}
+function nextWorkStart(from){const d=new Date(from);if(d.getHours()>=CLOSE_H){d.setDate(d.getDate()+1);d.setHours(OPEN_H,0,0,0);}else if(d.getHours()<OPEN_H){d.setHours(OPEN_H,0,0,0);}while(isWeekend(d)){d.setDate(d.getDate()+1);d.setHours(OPEN_H,0,0,0);}return d;}
+function addWorkDays(from,n){const d=new Date(from);let c=0;while(c<n){d.setDate(d.getDate()+1);if(!isWeekend(d))c++;}return d;}
+function etaFrom(base,ty){return addWorkDays(nextWorkStart(base),ty.sla[1]);}
+function etaOf(l){return l.status==="approved"&&l.issuedAt?new Date(l.issuedAt):etaFrom(l.baseAt||l.createdAt,typeOf(l.type));}
+function loc(){return state.lang==="id"?"id-ID":"en-GB";}
+function fmtDate(d,withDay){d=new Date(d);return d.toLocaleDateString(loc(),withDay?{weekday:"long",day:"numeric",month:"long",year:"numeric"}:{day:"numeric",month:"short",year:"numeric"});}
+function fmtDT(d){d=new Date(d);return d.toLocaleDateString(loc(),{day:"numeric",month:"short",year:"numeric"})+", "+d.toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit"});}
+function ago(d){const m=Math.floor((Date.now()-new Date(d))/60000);if(m<1)return t("just_now");if(m<60)return t("min_ago",{n:m});if(m<1440)return t("hour_ago",{n:Math.floor(m/60)});return fmtDT(d);}
+function slaText(ty){return ty.sla[0]===ty.sla[1]?t("sla_one",{max:ty.sla[1]}):t("sla",{min:ty.sla[0],max:ty.sla[1]});}
+function statusPill(l){const m={process:["st-process","fa-hourglass-half","st_process"],approved:["st-approved","fa-circle-check","st_approved"],rejected:["st-rejected","fa-circle-exclamation","st_rejected"]}[l.status];return `<span class="pill ${m[0]}"><i class="fa-solid ${m[1]}"></i>${t(m[2])}</span>`;}
+function stageText(l){const s=stepsOf(l);if(l.status==="approved")return t("step_issued");return t("step_"+s[l.stage]);}
+
+function seed(){
+  const now=new Date(),day=864e5;
+  const at=(daysAgo,h,m)=>{const d=new Date(now.getTime()-daysAgo*day);d.setHours(h,m,0,0);while(isWeekend(d))d.setDate(d.getDate()-1);return d;};
+  const c1=at(7,9,20),c2=at(1,13,40),c3=at(3,10,5);
+  const iso=d=>d.toISOString();
+  const plus=(d,h)=>iso(new Date(d.getTime()+h*3600e3));
+  const l1={id:uid(),no:newNo(c1),type:"aktif",values:{activePurpose:"par",parentName:"Budi Santoso",parentOccupation:"Karyawan Swasta",parentIdNumber:"",docLang:"id"},members:[],file:null,createdAt:iso(c1),baseAt:iso(c1),stage:3,status:"approved",reason:"",downloads:1,
+    history:[{at:iso(c1),k:"submitted"},{at:plus(c1,3),k:"stage",stage:"verify"},{at:plus(c1,24),k:"stage",stage:"sign2"},{at:plus(c1,24.2),k:"issued"}],issuedAt:plus(c1,24.2)};
+  const l2={id:uid(),no:newNo(c2),type:"dispensasi",values:{purpose:"Mengikuti lomba UI/UX tingkat nasional",startDate:addDaysISO(now,6),endDate:addDaysISO(now,8),docLangId:"id",externalUrl:"https://contoh.com/lomba-ux"},members:[],file:{name:"poster-lomba.pdf",size:820000},createdAt:iso(c2),baseAt:iso(c2),stage:2,status:"process",reason:"",downloads:0,
+    history:[{at:iso(c2),k:"submitted"},{at:plus(c2,2),k:"stage",stage:"verify"}]};
+  const l3={id:uid(),no:newNo(c3),type:"magang",values:{institution:"PT Contoh Digital",institutionAddress:"",recipient:"Tim HR",topic:"Product Design",division:"",startDate:addDaysISO(now,20),endDate:addDaysISO(now,110),docLang:"id"},members:[],file:null,createdAt:iso(c3),baseAt:iso(c3),stage:1,status:"rejected",
+    reason:"Alamat instansi tujuan belum diisi dan penerima surat terlalu umum. Lengkapi alamat kantor dan tulis jabatan penerima, misalnya \"HR Manager\".",downloads:0,
+    history:[{at:iso(c3),k:"submitted"},{at:plus(c3,4),k:"rejected",reason:"Alamat instansi belum diisi"}]};
+  state.letters=[l2,l3,l1];
+  state.notifs=[
+    {id:uid(),at:plus(c2,2),k:"stage",letterId:l2.id,stage:"sign1",read:false,email:true},
+    {id:uid(),at:plus(c3,4),k:"rejected",letterId:l3.id,read:false,email:true},
+    {id:uid(),at:plus(c1,24.2),k:"approved",letterId:l1.id,read:true,email:true}
+  ];
+  state.seeded=true;save();
+}
+function addDaysISO(d,n){const x=new Date(d.getTime()+n*864e5);return x.getFullYear()+"-"+pad(x.getMonth()+1)+"-"+pad(x.getDate());}
+
+function notify(l,k,extra){
+  const n=Object.assign({id:uid(),at:new Date().toISOString(),k,letterId:l?l.id:null,read:false,email:state.email},extra||{});
+  state.notifs.unshift(n);state.notifs=state.notifs.slice(0,60);save();
+  NotifAPI.send(n);
+  toast(nText(n),nIcon(n).i);updateBadges();
+}
+function markAllNotifsRead(){
+  state.notifs.forEach(n=>n.read=true);save();
+  NotifAPI.readAll(STUDENT.nim);
+  updateBadges();
+}
+function nText(n){
+  if(n.k==="cs")return t("n_cs",{no:n.no});
+  const l=state.letters.find(x=>x.id===n.letterId);
+  return t("n_"+n.k,{no:l?l.no:"-",type:l?L(typeOf(l.type).name):"",stage:n.stage?t("step_"+n.stage):""});
+}
+function nIcon(n){return {submitted:{i:"fa-paper-plane",c:"#2563eb",b:"#e0ebff"},stage:{i:"fa-forward-step",c:"#8a6200",b:"#fff4d6"},approved:{i:"fa-circle-check",c:"#16703a",b:"#dcf5e3"},rejected:{i:"fa-circle-exclamation",c:"#b4232b",b:"#fde2e4"},resubmitted:{i:"fa-rotate",c:"#2563eb",b:"#e0ebff"},cs:{i:"fa-headset",c:"#6d28d9",b:"#ede4ff"}}[n.k]||{i:"fa-bell",c:"#444",b:"#eee"};}
+
+function approveStage(l){
+  const s=stepsOf(l);const now=new Date().toISOString();
+  l.history.push({at:now,k:"stage",stage:s[l.stage]});
+  l.stage++;
+  if(l.stage>=s.length-1){l.stage=s.length-1;l.status="approved";l.issuedAt=now;l.history.push({at:now,k:"issued"});notify(l,"approved");}
+  else notify(l,"stage",{stage:s[l.stage]});
+  save();
+}
+function rejectLetter(l,reason,reasons){
+  const now=new Date().toISOString();
+  l.status="rejected";l.reason=reason;l.rejectReasons=Array.isArray(reasons)?reasons:[];
+  l.history.push({at:now,k:"rejected",reason});save();notify(l,"rejected");
+}
+
+function toast(msg,icon){
+  const box=document.getElementById("toasts");
+  const el=document.createElement("div");
+  el.className="toast align-items-center border-0 shadow";el.setAttribute("role","status");
+  el.innerHTML=`<div class="d-flex"><div class="toast-body"><i class="fa-solid ${icon||"fa-bell"} me-2" style="color:var(--red)"></i>${msg}</div><button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast"></button></div>`;
+  while(box.children.length>=3)box.firstElementChild.remove();
+  box.appendChild(el);const ts=new bootstrap.Toast(el,{delay:4500});ts.show();el.addEventListener("hidden.bs.toast",()=>el.remove());
+}
+
+function langSwitch(){return `<div class="lang-sw" role="group" aria-label="${t("menu")}"><button data-lang="id" class="${state.lang==="id"?"on":""}">ID</button><button data-lang="en" class="${state.lang==="en"?"on":""}">EN</button></div>`;}
+function bindLang(){document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{state.lang=b.dataset.lang;document.documentElement.lang=state.lang;save();if(state.loggedIn)renderShell();route();});}
+
+function ensureSessionExpiry(){
+  if(!state.sessionExpiresAt||state.sessionExpiresAt<Date.now())state.sessionExpiresAt=Date.now()+30*60*1000;
+}
+function extendSession(){
+  state.sessionExpiresAt=Date.now()+30*60*1000;save();
+  updateSessionBanner();
+  toast(t("session_extended"),"fa-clock");
+}
+function updateSessionBanner(){
+  const el=document.getElementById("sessionWarn");if(!el)return;
+  if(!state.loggedIn||!state.sessionExpiresAt){el.style.display="none";return;}
+  const rem=state.sessionExpiresAt-Date.now();
+  if(rem<=0){el.style.display="none";triggerSessionExpired();return;}
+  if(rem<=5*60*1000){
+    const mins=Math.max(1,Math.ceil(rem/60000));
+    el.innerHTML=`<i class="fa-regular fa-clock"></i><span>${t("session_warn",{n:mins})}</span><button type="button" class="btn btn-link btn-sm p-0 ms-1 fw-semibold" id="btnExtendSess" style="font-size:12px">${t("session_extend")}</button>`;
+    el.style.display="inline-flex";
+    const btn=document.getElementById("btnExtendSess");
+    if(btn)btn.onclick=extendSession;
+  }else{
+    el.style.display="none";
+  }
+}
+function triggerSessionExpired(){
+  if(!state.loggedIn)return;
+  if(F)saveDraft();
+  state.loggedIn=false;save();
+  const body=document.getElementById("sessionBody");
+  if(body){
+    body.innerHTML=`<div class="modal-body text-center p-4">
+      <div class="mx-auto mb-3" style="width:60px;height:60px;border-radius:50%;background:#fff4d6;color:#8a6200;display:grid;place-items:center;font-size:26px"><i class="fa-solid fa-clock-rotate-left"></i></div>
+      <h2 class="h5">${t("session_end_title")}</h2>
+      <p class="small muted mb-4">${t("session_end_body")}</p>
+      <button type="button" class="btn btn-red w-100" id="btnReLogin" data-bs-dismiss="modal">${t("session_end_btn")}</button>
+    </div>`;
+    const m=bootstrap.Modal.getOrCreateInstance(document.getElementById("sessionModal"));
+    m.show();
+    document.getElementById("btnReLogin").onclick=()=>{location.hash="#/login";route();};
+  }else{
+    location.hash="#/login";route();
+  }
+}
+function startSessionTimer(){
+  if(sessionTimer){clearInterval(sessionTimer);sessionTimer=null;}
+  if(!state.loggedIn)return;
+  ensureSessionExpiry();
+  updateSessionBanner();
+  sessionTimer=setInterval(updateSessionBanner,10000);
+}
+function demoLogout(){
+  if(F)saveDraft();
+  state.loggedIn=false;save();
+  if(sessionTimer){clearInterval(sessionTimer);sessionTimer=null;}
+  location.hash="#/login";
+  route();
+}
+
+function tossLogoSvg(onDark,h){
+  const tx=onDark?"#ffffff":"#1a1d24";
+  const b1=onDark?"#ffffff":"#e21b22",b2=onDark?"#ffffff":"#d3171f",b3=onDark?"#ffffff":"#bc131b",b4=onDark?"#ffffff":"#a81018";
+  const arc=onDark?"rgba(255,255,255,0.78)":"#6b7076";
+  const ht=h||30;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 50" height="${ht}" role="img" aria-label="TOSS" style="display:block;width:auto">
+    <path d="M8 14 H36 M22 14 V41" fill="none" stroke="${tx}" stroke-width="3.6" stroke-linecap="round"/>
+    <rect x="40" y="13" width="6.2" height="14.5" rx="3.1" fill="${b1}"/>
+    <rect x="47.8" y="9.5" width="6.2" height="18" rx="3.1" fill="${b2}"/>
+    <rect x="55.6" y="6" width="6.2" height="21.5" rx="3.1" fill="${b3}"/>
+    <rect x="63.4" y="10" width="6.2" height="17.5" rx="3.1" fill="${b4}"/>
+    <path d="M43.5 31.8 A11.2 11.2 0 0 0 65.4 33 L69.8 29.8" fill="none" stroke="${arc}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M101 18.2 C99 14.5 93 13 87.5 14.2 C81.5 15.5 79.5 21 82.5 24.4 C85.2 27.2 91.5 27.6 96 29.2 C101.5 31 102.5 36.8 97.5 39.8 C92.2 42.6 83.2 41.8 79.5 37.2" fill="none" stroke="${tx}" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M134 18.2 C132 14.5 126 13 120.5 14.2 C114.5 15.5 112.5 21 115.5 24.4 C118.2 27.2 124.5 27.6 129 29.2 C134.5 31 135.5 36.8 130.5 39.8 C125.2 42.6 116.2 41.8 112.5 37.2" fill="none" stroke="${tx}" stroke-width="3.6" stroke-linecap="round"/>
+  </svg>`;
+}
+
+function viewLogin(){
+  disposeTips();
+  document.title=t("login_title")+" | TOSS";
+  document.body.classList.remove("nav-open");
+  document.getElementById("app").innerHTML=`
+  <div class="min-vh-100 d-flex flex-column justify-content-center align-items-center p-3">
+    <div class="w-100" style="max-width:440px">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="d-flex align-items-center gap-2">${tossLogoSvg(false,34)}<span class="small muted d-none d-sm-inline">· ${t("tagline")}</span></div>
+        ${langSwitch()}
+      </div>
+      <div class="card-x p-4 shadow-sm">
+        <h1 class="h4 mb-1">${t("login_title")}</h1>
+        <p class="small muted mb-3">${t("login_sub")}</p>
+        <form id="loginForm" novalidate>
+          <div class="mb-3">
+            <label class="form-label fw-semibold" for="loginAcc">${t("login_account")}</label>
+            <select class="form-select" id="loginAcc">
+              <option value="primary" ${state.account==="primary"?"selected":""}>${esc(STUDENT.name)} (${esc(STUDENT.email)})</option>
+              <option value="other" ${state.account==="other"?"selected":""}>${t("login_acc_other")}</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold" for="loginPwd">${t("login_password")}</label>
+            <div class="input-group">
+              <input type="password" class="form-control" id="loginPwd" value="••••••••" autocomplete="current-password" required>
+              <button type="button" class="btn btn-soft" id="togglePwd" aria-label="${esc(t("login_show_pwd"))}" title="${esc(t("login_show_pwd"))}"><i class="fa-regular fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="loginRem" ${state.rememberMe?"checked":""}>
+            <label class="form-check-label small" for="loginRem">${t("login_remember")}</label>
+          </div>
+          <button type="submit" class="btn btn-red w-100 mb-3"><i class="fa-solid fa-right-to-bracket me-2"></i>${t("login_btn")}</button>
+          <div class="text-center mb-3"><button type="button" class="btn btn-link btn-sm p-0" id="loginForgot">${t("login_forgot")}</button></div>
+        </form>
+        <div class="infobox small"><i class="fa-solid fa-circle-info me-2"></i>${t("login_sim_note")}</div>
+      </div>
+    </div>
+  </div>`;
+  bindLang();
+  const pwd=document.getElementById("loginPwd");
+  const tog=document.getElementById("togglePwd");
+  tog.onclick=()=>{
+    const show=pwd.type==="password";
+    pwd.type=show?"text":"password";
+    tog.innerHTML=`<i class="fa-regular ${show?"fa-eye-slash":"fa-eye"}"></i>`;
+    const lbl=show?t("login_hide_pwd"):t("login_show_pwd");
+    tog.setAttribute("aria-label",lbl);tog.setAttribute("title",lbl);
+  };
+  document.getElementById("loginForgot").onclick=openHelp;
+  document.getElementById("loginForm").onsubmit=e=>{
+    e.preventDefault();
+    state.account=document.getElementById("loginAcc").value;
+    state.rememberMe=document.getElementById("loginRem").checked;
+    state.loggedIn=true;
+    state.sessionExpiresAt=Date.now()+30*60*1000;
+    save();
+    const target=state.lastRoute&&state.lastRoute!=="#/login"?state.lastRoute:"#/home";
+    renderShell();
+    startSessionTimer();
+    location.hash=target;
+    route();
+  };
+}
+
+function renderShell(){
+  disposeTips();
+  const initials=STUDENT.name.split(" ").map(x=>x[0]).slice(0,2).join("");
+  document.getElementById("app").innerHTML=`
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="side" id="side">
+    <a class="brand" href="#/home"><div><div class="logo">${tossLogoSvg(true,26)}</div><small>${t("tagline")}</small></div></a>
+    <nav aria-label="${esc(t("menu"))}">
+      <div class="sec">${t("menu")}</div>
+      <a class="item" data-nav="home" href="#/home"><i class="fa-solid fa-house" aria-hidden="true"></i>${t("nav_home")}</a>
+      <a class="item" data-nav="apply" href="#/apply"><i class="fa-solid fa-file-circle-plus" aria-hidden="true"></i>${t("nav_apply")}</a>
+      <a class="item" data-nav="letters" href="#/letters"><i class="fa-solid fa-list-check" aria-hidden="true"></i>${t("nav_letters")}<span class="cnt" id="cntProc"></span></a>
+      <a class="item" data-nav="archive" href="#/archive"><i class="fa-solid fa-box-archive" aria-hidden="true"></i>${t("nav_archive")}</a>
+      <a class="item" data-nav="notifications" href="#/notifications"><i class="fa-solid fa-bell" aria-hidden="true"></i>${t("nav_notif")}<span class="cnt" id="cntNotif"></span></a>
+      <a class="item" data-nav="guide" href="#/guide"><i class="fa-solid fa-book-open" aria-hidden="true"></i>${t("nav_guide")}</a>
+      <a class="item" data-nav="about" href="#/about"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>${t("nav_about")}</a>
+    </nav>
+    <div class="side-foot"><i class="fa-regular fa-clock me-1" aria-hidden="true"></i>${t("side_hours")}</div>
+  </aside>
+  <header class="top">
+    <button class="icon-btn d-lg-none" id="burger" aria-label="Menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+    <h1 class="ttl" id="pageTitle"></h1>
+    <div class="ms-auto d-flex align-items-center gap-2">
+      <span class="pill st-process" id="sessionWarn" style="display:none" role="status" aria-live="polite"></span>
+      ${langSwitch()}
+      <button class="icon-btn" id="bellBtn" aria-label="${esc(t("nav_notif"))}"><i class="fa-regular fa-bell" aria-hidden="true"></i><span class="dotc" id="bellCnt" style="display:none"></span></button>
+      <div class="dropdown">
+        <button class="prof" data-bs-toggle="dropdown" aria-expanded="false" aria-label="${esc(STUDENT.name)}"><span class="av">${esc(initials)}</span><span class="d-none d-md-inline text-start small lh-sm"><b>${esc(STUDENT.name)}</b><br><span class="muted">${STUDENT.nim}</span></span><i class="fa-solid fa-chevron-down small muted d-none d-md-inline" aria-hidden="true"></i></button>
+        <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+          <li class="px-3 py-2 small"><b>${esc(STUDENT.name)}</b><br><span class="muted">${STUDENT.nim} · ${esc(L(STUDENT.prodi))}</span></li>
+          <li><hr class="dropdown-divider my-1"></li>
+          <li><button class="dropdown-item small text-danger" id="btnDemoLogout" type="button"><i class="fa-solid fa-right-from-bracket me-2" aria-hidden="true"></i>${t("demo_logout")}</button></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+  <div class="notif-panel" id="notifPanel" role="region" aria-label="${esc(t("nav_notif"))}"></div>
+  <main class="main"><div id="view"></div>
+    <div class="foot"><span>${t("footer_left")}</span><span><button class="btn btn-link btn-sm p-0" id="footHelp"><i class="fa-solid fa-headset me-1" aria-hidden="true"></i>${t("footer_help")}</button> · ${t("side_hours")}</span></div>
+  </main>
+  <button class="btn btn-red fab" id="fabHelp" aria-label="${esc(t("help_title"))}"><i class="fa-solid fa-headset me-2" aria-hidden="true"></i><span class="fab-t">${t("help_title")}</span></button>`;
+  bindLang();
+  document.getElementById("burger").onclick=()=>document.body.classList.toggle("nav-open");
+  document.getElementById("backdrop").onclick=()=>document.body.classList.remove("nav-open");
+  document.getElementById("bellBtn").onclick=e=>{e.stopPropagation();toggleNotifPanel();};
+  document.getElementById("fabHelp").onclick=openHelp;
+  document.getElementById("footHelp").onclick=openHelp;
+  document.getElementById("btnDemoLogout").onclick=demoLogout;
+  updateBadges();
+  updateSessionBanner();
+}
+
+function updateBadges(){
+  const proc=state.letters.filter(l=>l.status==="process").length;
+  const unread=state.notifs.filter(n=>!n.read).length;
+  const a=document.getElementById("cntProc"),b=document.getElementById("cntNotif"),c=document.getElementById("bellCnt");
+  if(a){a.textContent=proc;a.style.display=proc?"":"none";}
+  if(b){b.textContent=unread;b.style.display=unread?"":"none";}
+  if(c){c.textContent=unread;c.style.display=unread?"":"none";}
+}
+
+function toggleNotifPanel(force){
+  const p=document.getElementById("notifPanel");if(!p)return;
+  const open=force!==undefined?force:!p.classList.contains("open");
+  if(open){
+    const list=state.notifs.slice(0,8);
+    p.innerHTML=`<div class="d-flex justify-content-between align-items-center px-3 py-3 border-bottom"><b>${t("nav_notif")}</b><button class="btn btn-link btn-sm p-0" id="npRead">${t("mark_read")}</button></div>
+      ${list.length?list.map(nItem).join(""):`<div class="p-4 text-center muted small">${t("notif_empty")}</div>`}
+      <a href="#/notifications" class="d-block text-center py-3 small fw-semibold" id="npAll">${t("view_all_notif")}</a>`;
+    p.querySelector("#npRead").onclick=e=>{e.stopPropagation();markAllNotifsRead();toggleNotifPanel(true);};
+    bindNItems(p);
+  }
+  p.classList.toggle("open",open);
+}
+function nItem(n){const ic=nIcon(n);return `<div class="nitem ${n.read?"":"unread"}" data-nid="${n.id}" tabindex="0" role="button"><div class="nic" style="background:${ic.b};color:${ic.c}"><i class="fa-solid ${ic.i}" aria-hidden="true"></i></div><div class="flex-grow-1"><div>${esc(nText(n))}</div><div class="tm d-flex flex-wrap align-items-center gap-1 mt-1"><span>${ago(n.at)}</span>${n.email?`<span class="pill pill-grey" style="font-size:11px;padding:1px 8px"><i class="fa-regular fa-envelope" aria-hidden="true"></i>${t("email_sent")}</span>`:""}</div></div>${n.read?"":`<span class="mt-1" style="width:8px;height:8px;border-radius:50%;background:var(--red);flex:none" aria-label="${esc(t("nf_unread"))}"></span>`}</div>`;}
+function bindNItems(root){
+  const act=el=>{const n=state.notifs.find(x=>x.id===el.dataset.nid);if(!n)return;n.read=true;save();updateBadges();toggleNotifPanel(false);if(n.letterId)location.hash="#/letters/"+n.letterId;else route();};
+  root.querySelectorAll("[data-nid]").forEach(el=>{
+    el.onclick=()=>act(el);
+    el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();act(el);}};
+  });
+}
+document.addEventListener("click",e=>{const p=document.getElementById("notifPanel");if(p&&p.classList.contains("open")&&!e.target.closest("#notifPanel")&&!e.target.closest("#bellBtn"))p.classList.remove("open");});
+
+function disposeTips(){document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el=>{const i=bootstrap.Tooltip.getInstance(el);if(i)i.dispose();});document.querySelectorAll(".tooltip").forEach(x=>x.remove());}
+function initTips(){document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el=>bootstrap.Tooltip.getOrCreateInstance(el,{trigger:"hover focus click"}));}
+
+function setView(title,html){
+  document.getElementById("pageTitle").textContent=title;
+  document.title=title+" | TOSS";
+  document.getElementById("view").innerHTML=html;
+}
+function setActive(k){document.querySelectorAll("[data-nav]").forEach(a=>{const on=a.dataset.nav===k;a.classList.toggle("active",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});}
+
+function route(){
+  disposeTips();
+  const h=location.hash&&location.hash.startsWith("#/")?location.hash:"#/home";
+  const p=h.slice(2).split("/");const p0=p[0]||"home";
+  if(!state.loggedIn||p0==="login"){
+    if(p0!=="login"){state.lastRoute=h;save();}
+    viewLogin();
+    return;
+  }
+  if(!document.getElementById("view"))renderShell();
+  state.lastRoute=h;save();
+  document.body.classList.remove("nav-open");
+  const np=document.getElementById("notifPanel");if(np)np.classList.remove("open");
+  setActive(p0);
+  if(p0!=="apply"||!p[1])F=null;
+  if(p0==="apply")p[1]?viewForm(p[1],p[2]==="rev"?p[3]:null):viewApply();
+  else if(p0==="letters")p[1]?viewDetail(p[1]):viewLetters();
+  else if(p0==="archive")viewArchive();
+  else if(p0==="notifications")viewNotifs();
+  else if(p0==="guide")viewGuide();
+  else if(p0==="about")viewAbout();
+  else{setActive("home");viewHome();}
+  initTips();updateBadges();updateSessionBanner();
+}
+
+function viewHome(){
+  const ls=state.letters;
+  const c={a:ls.filter(l=>l.status==="approved").length,p:ls.filter(l=>l.status==="process").length,r:ls.filter(l=>l.status==="rejected").length};
+  const pop=TYPES.filter(x=>x.popular);
+  const recent=ls.slice(0,5);
+  setView(t("nav_home"),`
+  <div class="hero mb-4">
+    <div class="row g-3 align-items-center">
+      <div class="col-lg-7">
+        <h2 class="h3 mb-2">${t("hello",{name:esc(STUDENT.name.split(" ")[0])})}</h2>
+        <p class="mb-3">${t("home_sub")}</p>
+        <a href="#/apply" class="btn btn-white"><i class="fa-solid fa-plus me-2"></i>${t("btn_new")}</a>
+      </div>
+      <div class="col-lg-5">
+        <div class="search-wrap">
+          <div class="input-group input-group-lg"><span class="input-group-text bg-white border-0"><i class="fa-solid fa-magnifying-glass muted"></i></span><input id="typeSearch" class="form-control border-0" style="font-size:14px" placeholder="${esc(t("search_ph"))}" autocomplete="off"></div>
+          <div class="search-pop" id="searchPop" style="display:none"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  ${c.r?`<div class="warnbox d-flex align-items-center gap-3 mb-4 flex-wrap"><i class="fa-solid fa-triangle-exclamation"></i><div class="flex-grow-1"><b>${t("action_needed")}:</b> ${t("action_needed_text",{n:c.r})}</div><a class="btn btn-sm btn-red" href="#/letters" data-filter="rejected">${t("btn_view")}</a></div>`:""}
+  <div class="row g-3 mb-4">
+    ${statCard("fa-hourglass-half","#fff4d6","#8a6200",c.p,t("stat_process"),"process")}
+    ${statCard("fa-circle-check","#dcf5e3","#16703a",c.a,t("stat_approved"),"approved")}
+    ${statCard("fa-circle-exclamation","#fde2e4","#b4232b",c.r,t("stat_rejected"),"rejected")}
+    ${statCard("fa-folder-open","#e0ebff","#2563eb",ls.length,t("stat_total"),"all")}
+  </div>
+  <div class="d-flex justify-content-between align-items-center mb-3"><h3 class="section-title">${t("popular")}</h3><a href="#/apply" class="small fw-semibold">${t("see_all_types")} <i class="fa-solid fa-arrow-right"></i></a></div>
+  <div class="row g-3 mb-4">${pop.map(ty=>`<div class="col-sm-6 col-xl-3"><a class="card-x svc" href="#/apply/${ty.id}"><div class="ic"><i class="fa-solid ${ty.icon}"></i></div><div class="nm">${L(ty.name)}</div><div class="ds">${L(ty.desc)}</div><div class="mt-auto small muted"><i class="fa-regular fa-clock me-1"></i>${slaText(ty)}${ty.team?` · <i class="fa-solid fa-users ms-1 me-1"></i>${t("team_badge")}`:""}</div></a></div>`).join("")}</div>
+  <div class="row g-3">
+    <div class="col-xl-8">
+      <div class="card-x p-3 p-md-4 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-3"><h3 class="section-title">${t("recent")}</h3><a href="#/letters" class="small fw-semibold">${t("see_all")} <i class="fa-solid fa-arrow-right"></i></a></div>
+        ${lettersTable(recent,true)}
+      </div>
+    </div>
+    <div class="col-xl-4">
+      <div class="card-x p-3 p-md-4 mb-3">
+        <h3 class="section-title mb-2">${t("track_title")}</h3>
+        <div class="small muted mb-2">${t("track_hint")}</div>
+        <form id="trackForm" novalidate>
+          <div class="input-group">
+            <input class="form-control" id="trackInput" placeholder="TOSS-20261211-1234" aria-label="${esc(t("track_title"))}" autocomplete="off">
+            <button class="btn btn-red" type="submit">${t("track_btn")}</button>
+          </div>
+          <div class="invalid-feedback" id="trackErr"></div>
+        </form>
+      </div>
+      <div class="card-x p-3 p-md-4 mb-3">
+        <h3 class="section-title mb-3">${t("quick_guide")}</h3>
+        ${[1,2,3,4].map(i=>`<div class="gstep mb-3"><div class="num">${i}</div><div><div class="fw-semibold">${t("qg"+i)}</div><div class="small muted">${t("qg"+i+"d")}</div></div></div>`).join("")}
+        <a href="#/guide" class="small fw-semibold">${t("full_guide")} <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="infobox"><div class="fw-semibold mb-1"><i class="fa-regular fa-clock me-2"></i>${t("hours_title")}</div><div class="small">${t("hours_text")}</div></div>
+    </div>
+  </div>`);
+  const tf=document.getElementById("trackForm"),ti=document.getElementById("trackInput"),te=document.getElementById("trackErr");
+  if(tf){
+    ti.oninput=()=>{ti.classList.remove("is-invalid");te.textContent="";te.classList.remove("d-block");};
+    tf.onsubmit=e=>{
+      e.preventDefault();
+      const q=ti.value.trim().toLowerCase();
+      const hit=q?state.letters.find(l=>l.no.toLowerCase()===q):null;
+      if(hit){location.hash="#/letters/"+hit.id;return;}
+      ti.classList.add("is-invalid");te.textContent=t("track_notfound");te.classList.add("d-block");ti.focus();
+    };
+  }
+  const inp=document.getElementById("typeSearch"),pop2=document.getElementById("searchPop");
+  const run=()=>{const q=inp.value.trim().toLowerCase();if(!q){pop2.style.display="none";return;}
+    const hits=TYPES.filter(ty=>(L(ty.name)+" "+L(ty.desc)+" "+ty.name.id+" "+ty.name.en).toLowerCase().includes(q));
+    pop2.innerHTML=hits.length?hits.map(ty=>`<a href="#/apply/${ty.id}"><i class="fa-solid ${ty.icon}" style="color:var(--red);width:20px"></i><div><div class="fw-semibold">${L(ty.name)}</div><div class="small muted">${L(ty.desc)}</div></div></a>`).join(""):`<div class="p-3 small muted">${t("no_type")} <a href="#/apply">${t("see_all_types")}</a></div>`;
+    pop2.style.display="block";};
+  inp.addEventListener("input",run);
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter"){const a=pop2.querySelector("a[href^='#/apply/']");if(a)location.hash=a.getAttribute("href");}if(e.key==="Escape")pop2.style.display="none";});
+  document.querySelectorAll("[data-filter]").forEach(a=>a.addEventListener("click",()=>{LF.status=a.dataset.filter;}));
+}
+function statCard(ic,bg,fg,n,label,filter){return `<div class="col-6 col-lg-3"><a class="card-x stat" href="#/letters" data-filter="${filter}"><div class="ic" style="background:${bg};color:${fg}"><i class="fa-solid ${ic}"></i></div><div><div class="n">${n}</div><div class="l">${label}</div></div></a></div>`;}
+
+function lettersTable(rows,compact){
+  if(!rows.length)return `<div class="text-center py-5 muted"><i class="fa-regular fa-folder-open fa-2x mb-2 d-block"></i>${t("empty_letters")}<div class="mt-3"><a href="#/apply" class="btn btn-red btn-sm"><i class="fa-solid fa-plus me-1"></i>${t("btn_new")}</a></div></div>`;
+  const desk=`<div class="table-responsive d-none d-md-block"><table class="table table-x table-hover"><thead><tr><th>${t("col_no")}</th><th>${t("col_type")}</th>${compact?"":`<th>${t("col_purpose")}</th>`}<th>${t("col_status")}</th><th>${t("col_stage")}</th><th>${t("col_eta")}</th><th></th></tr></thead><tbody>
+    ${rows.map(l=>{const ty=typeOf(l.type);return `<tr><td class="text-nowrap"><div class="fw-semibold small">${l.no}</div><div class="small muted">${fmtDate(l.createdAt)}</div></td><td>${L(ty.name)}</td>${compact?"":`<td class="small" style="max-width:240px">${esc(purposeOf(l)||"—")}</td>`}<td>${statusPill(l)}</td><td class="small">${stageText(l)}</td><td class="small">${l.status==="rejected"?"—":fmtDate(etaOf(l))}</td><td class="text-end">${compact?`<a href="#/letters/${l.id}" class="btn btn-soft btn-sm" title="${esc(t("btn_detail"))}" aria-label="${esc(t("btn_detail"))}"><i class="fa-solid fa-chevron-right"></i></a>`:`<a href="#/letters/${l.id}" class="btn btn-soft btn-sm text-nowrap">${t("btn_detail")}</a>`}</td></tr>`;}).join("")}
+  </tbody></table></div>`;
+  const mob=`<div class="d-md-none">${rows.map(l=>{const ty=typeOf(l.type);return `<a class="mcard" href="#/letters/${l.id}"><div class="d-flex justify-content-between gap-2 mb-1"><div class="fw-semibold">${L(ty.name)}</div>${statusPill(l)}</div><div class="small muted mb-1">${l.no} · ${fmtDate(l.createdAt)}</div><div class="small"><i class="fa-solid fa-location-dot me-1 muted"></i>${stageText(l)}${l.status==="rejected"?"":` · ${t("eta_label")}: <b>${fmtDate(etaOf(l))}</b>`}</div></a>`;}).join("")}</div>`;
+  return desk+mob;
+}
+
+function viewApply(){
+  setView(t("apply_title"),`
+  <div class="mb-4"><h2 class="h4 mb-1">${t("apply_title")}</h2><p class="muted mb-0">${t("apply_sub")}</p></div>
+  <div class="row g-3">${TYPES.map(ty=>`
+    <div class="col-md-6 col-xl-4"><div class="card-x svc">
+      <div class="d-flex gap-3 align-items-start"><div class="ic"><i class="fa-solid ${ty.icon}"></i></div><div><div class="nm">${L(ty.name)}</div><div class="ds">${L(ty.desc)}</div></div></div>
+      <div class="small mt-1"><div class="fw-semibold mb-1">${t("docs_needed")}:</div><ul class="mb-0 ps-3 muted">${L(ty.docs).map(d=>`<li>${d}</li>`).join("")}</ul></div>
+      <div class="d-flex flex-wrap gap-2 mt-2"><span class="pill pill-grey"><i class="fa-regular fa-clock"></i>${slaText(ty)}</span>${ty.team?`<span class="pill pill-grey"><i class="fa-solid fa-users"></i>${t("team_badge")}</span>`:""}</div>
+      <a href="#/apply/${ty.id}" class="btn btn-red mt-auto">${t("btn_apply")} <i class="fa-solid fa-arrow-right ms-1"></i></a>
+    </div></div>`).join("")}</div>`);
+}
+
+function viewForm(typeId,reviseId){
+  const ty=typeOf(typeId);if(!ty){viewApply();return;}
+  const rl=reviseId?state.letters.find(x=>x.id===reviseId):null;
+  if(reviseId&&!rl){viewApply();return;}
+  const key=reviseId?"rev_"+reviseId:typeId;
+  if(!F||F.key!==key){
+    const d=state.drafts[key];
+    const base=rl?JSON.parse(JSON.stringify(rl.values)):{docLang:"id",docLangId:"id"};
+    const draftAge=d&&d.at?Date.now()-new Date(d.at).getTime():0;
+    F={key,type:typeId,reviseId,step:1,submitKey:uid(),values:d?Object.assign({},d.values):base,members:d?d.members.map(m=>Object.assign({},m)):(rl?rl.members.map(m=>Object.assign({},m)):[]),file:d&&d.file?d.file:(rl?rl.file:null),restored:!!d,draftOld:!!(d&&d.at&&draftAge>86400000),draftAt:d&&d.at?d.at:null,errors:{}};
+  }
+  if(F.step===2)renderReview(ty,rl);else renderFill(ty,rl);
+}
+function formStepper(step){
+  const s=[t("form_step1"),t("form_step2"),t("form_step3")];
+  return `<div class="stepper mb-4" style="max-width:520px">${s.map((x,i)=>`<div class="stp ${i+1<step?"done":i+1===step?"cur":""}"><div class="dot">${i+1<step?'<i class="fa-solid fa-check"></i>':i+1}</div><div class="lbl">${x}</div></div>`).join("")}</div>`;
+}
+function saveDraft(){if(!F)return;state.drafts[F.key]={values:F.values,members:F.members,file:F.file,at:new Date().toISOString()};save();}
+
+function fieldHTML(ty,key,req){
+  if(!isFieldVisible(ty,key,F.values))return "";
+  req=isFieldRequired(ty,key,req,F.values);
+  const f=FIELDS[key];const v=F.values[key]===undefined?"":F.values[key];const err=F.errors[key];
+  const lab=`<label class="form-label fw-semibold" for="f_${key}">${fieldLabel(ty,key,F.values)} ${req?'<span class="req" aria-hidden="true">*</span>':`<span class="opt">(${t("optional")})</span>`}<i class="fa-regular fa-circle-question help-ic" tabindex="0" role="button" aria-label="${esc(L(f.help))}" data-bs-toggle="tooltip" data-bs-title="${esc(L(f.help))}"></i></label>`;
+  let input;
+  if(f.type==="select"){const ol=key==="course"?(F.values.docLang==="en"?"en":"id"):undefined;input=`<select class="form-select ${err?"is-invalid":""}" id="f_${key}" data-k="${key}"><option value="">${t("choose")}</option>${f.options.map(o=>`<option value="${o.v}" ${v===o.v?"selected":""}>${esc(L(o,ol))}</option>`).join("")}</select>`;}
+  else if(f.type==="file"){const fv=fileOf(key,F.values,F.file);input=`<input type="file" class="form-control ${err?"is-invalid":""}" id="f_${key}" data-k="${key}" accept="${f.accept||".pdf,.jpg,.jpeg"}"><div id="fileInfo_${key}" class="small mt-1 text-success">${fv?`<i class="fa-solid fa-paperclip me-1"></i>${esc(fv.name)} (${(fv.size/1048576).toFixed(2)} MB)`:""}</div>`;}
+  else if(f.type==="textarea")input=`<textarea class="form-control ${err?"is-invalid":""}" id="f_${key}" data-k="${key}" rows="3" ${f.ph?`placeholder="${esc(L(f.ph))}"`:""}>${esc(v)}</textarea>`;
+  else input=`<input type="${f.type==="date"?"date":f.type==="url"?"url":"text"}" class="form-control ${err?"is-invalid":""}" id="f_${key}" data-k="${key}" value="${esc(v)}" ${f.ph?`placeholder="${esc(L(f.ph))}"`:""}>`;
+  return `<div class="col-md-6" id="wrap_${key}">${lab}${input}<div class="invalid-feedback ${err?"d-block":""}" id="err_${key}">${err||""}</div><div class="form-text">${L(f.help)}</div></div>`;
+}
+
+function membersHTML(){
+  if(!F.members.length)return `<div class="small muted py-2">${t("no_members")}</div>`;
+  return F.members.map((m,i)=>`<div class="member-row mb-2"><div><input class="form-control ${F.errors["m"+i+"nim"]?"is-invalid":""}" inputmode="numeric" data-m="${i}" data-mf="nim" value="${esc(m.nim)}" placeholder="${esc(t("member_nim"))}" aria-label="${esc(t("member_nim"))}">${F.errors["m"+i+"nim"]?`<div class="invalid-feedback d-block">${F.errors["m"+i+"nim"]}</div>`:""}</div><div><input class="form-control ${F.errors["m"+i+"name"]?"is-invalid":""}" data-m="${i}" data-mf="name" value="${esc(m.name)}" placeholder="${esc(t("member_name"))}" aria-label="${esc(t("member_name"))}">${F.errors["m"+i+"name"]?`<div class="invalid-feedback d-block">${F.errors["m"+i+"name"]}</div>`:""}</div><button type="button" class="btn btn-soft text-danger" data-rm="${i}" title="${esc(t("remove"))}" aria-label="${esc(t("remove"))}"><i class="fa-regular fa-trash-can"></i></button></div>`).join("");
+}
+
+function etaBoxHTML(ty){
+  const now=new Date();const start=nextWorkStart(now);const eta=addWorkDays(start,ty.sla[1]);
+  let h=`<div class="infobox"><div class="fw-semibold mb-1"><i class="fa-regular fa-calendar-check me-2"></i>${t("eta_title")}</div><div class="small">${t("eta_now",{date:fmtDate(eta,true),sla:slaText(ty)})}</div>`;
+  if(outsideHours(now))h+=`<div class="small mt-1"><i class="fa-regular fa-moon me-1"></i>${t("eta_outside",{date:fmtDT(start)})}</div>`;
+  h+=`<div class="small muted mt-1">${t("hours_text")}</div></div>`;
+  const sdv=F.values.startDate||F.values.compDate;const sd=sdv?new Date(sdv+"T00:00"):null;
+  if(sd&&ty.fields.some(f=>f[0]==="startDate"||f[0]==="compDate")&&sd<eta&&(ty.id==="dispensasi"||ty.id==="kompetisi"))h+=`<div class="warnbox small mt-2"><i class="fa-solid fa-triangle-exclamation me-2"></i>${t("warn_start")}</div>`;
+  const dl=F.values.deadline?new Date(F.values.deadline+"T23:59"):null;
+  if(dl&&dl<eta)h+=`<div class="warnbox small mt-2"><i class="fa-solid fa-triangle-exclamation me-2"></i>${t("warn_deadline")}</div>`;
+  return h;
+}
+
+function renderFill(ty,rl){
+  setView(L(ty.name),`
+  <a href="#/apply" class="small fw-semibold d-inline-block mb-2"><i class="fa-solid fa-arrow-left me-1"></i>${t("back_apply")}</a>
+  <h2 class="h4 mb-3">${L(ty.name)}</h2>
+  ${formStepper(1)}
+  ${rl?`<div class="warnbox mb-3"><div class="fw-semibold mb-1"><i class="fa-solid fa-rotate me-2"></i>${t("resubmit_banner",{no:rl.no})}</div><div class="small"><b>${t("reason_title")}:</b> ${esc(rl.reason)}</div></div>`:""}
+  ${F.restored?`<div class="${F.draftOld?"warnbox":"infobox"} d-flex flex-wrap align-items-center gap-2 mb-3 small" id="draftBanner"><i class="fa-solid fa-floppy-disk"></i><span class="flex-grow-1">${F.draftOld?t("draft_old",{date:fmtDT(F.draftAt)}):t("draft_restored")}</span><button type="button" class="btn btn-sm btn-soft" id="resumeDraft">${t("draft_resume")}</button><button type="button" class="btn btn-sm btn-soft" id="clearDraft">${t("draft_new")}</button></div>`:""}
+  <div class="reqbox mb-3">
+    <div class="fw-semibold mb-2"><i class="fa-solid fa-list-check me-2"></i>${t("req_box_title")}</div>
+    <ul class="small mb-2 ps-3">${L(ty.docs).map(d=>`<li>${d}</li>`).join("")}</ul>
+    <div class="small"><i class="fa-solid fa-paperclip me-1"></i>${t("file_rule")}</div>
+    <div class="small muted mt-1">${t("legend")}</div>
+  </div>
+  <form id="letterForm" novalidate>
+    <div class="card-x p-3 p-md-4 mb-3">
+      <div class="d-flex justify-content-between flex-wrap gap-2 mb-3"><h3 class="section-title">${t("identity")}</h3><span class="small text-success"><i class="fa-solid fa-lock me-1"></i>${t("identity_note")}</span></div>
+      <div class="row g-3">
+        <div class="col-md-6 col-xl-3"><label class="form-label fw-semibold">${t("f_name")}</label><input class="form-control ro" value="${esc(STUDENT.name)}" readonly></div>
+        <div class="col-md-6 col-xl-3"><label class="form-label fw-semibold">${t("f_nim")}</label><input class="form-control ro" value="${STUDENT.nim}" readonly></div>
+        <div class="col-md-6 col-xl-3"><label class="form-label fw-semibold">${t("f_prodi")}</label><input class="form-control ro" value="${esc(L(STUDENT.prodi))}" readonly></div>
+        <div class="col-md-6 col-xl-3"><label class="form-label fw-semibold">${t("f_faculty")}</label><input class="form-control ro" value="${esc(L(STUDENT.faculty))}" readonly></div>
+      </div>
+    </div>
+    <div class="card-x p-3 p-md-4 mb-3">
+      <h3 class="section-title mb-3">${t("details")}</h3>
+      <div class="row g-3" id="fieldsGrid">${ty.fields.map(f=>fieldHTML(ty,f[0],!!f[1])).join("")}</div>
+    </div>
+    ${ty.team?`<div class="card-x p-3 p-md-4 mb-3">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1"><h3 class="section-title">${t("team_title")} <span class="opt">(${t("optional")})</span></h3><button type="button" class="btn btn-soft" id="addMember"><i class="fa-solid fa-user-plus me-2"></i>${t("add_member")}</button></div>
+      <div class="small muted mb-3">${t("team_note")}</div>
+      <div class="member-row mb-2 small"><div><span class="pill st-approved">${t("leader")}</span> ${STUDENT.nim}</div><div>${esc(STUDENT.name)}</div><div></div></div>
+      <div id="membersBox">${membersHTML()}</div>
+    </div>`:""}
+    <div id="etaBox" class="mb-3">${etaBoxHTML(ty)}</div>
+    <div class="d-flex flex-wrap gap-2 justify-content-end">
+      <a href="${rl?"#/letters/"+rl.id:"#/apply"}" class="btn btn-soft px-4">${t("btn_cancel")}</a>
+      <button type="button" class="btn btn-soft px-4" id="saveDraftBtn"><i class="fa-regular fa-floppy-disk me-1"></i>${t("draft_save")}</button>
+      <button type="submit" class="btn btn-red px-4">${t("btn_review")} <i class="fa-solid fa-arrow-right ms-1"></i></button>
+    </div>
+  </form>`);
+  const form=document.getElementById("letterForm");
+  const rd=document.getElementById("resumeDraft");
+  if(rd)rd.onclick=()=>{F.restored=false;F.draftOld=false;const b=document.getElementById("draftBanner");if(b)b.remove();};
+  const cd=document.getElementById("clearDraft");
+  if(cd)cd.onclick=()=>{delete state.drafts[F.key];save();F=null;route();};
+  const sdb=document.getElementById("saveDraftBtn");
+  if(sdb)sdb.onclick=()=>{saveDraft();toast(t("draft_saved"),"fa-floppy-disk");};
+  form.addEventListener("input",e=>{
+    const el=e.target;
+    if(el.dataset.k&&el.type!=="file"){F.values[el.dataset.k]=el.value;clearErr(el,el.dataset.k);}
+    if(el.dataset.m!==undefined){F.members[+el.dataset.m][el.dataset.mf]=el.value;el.classList.remove("is-invalid");}
+    saveDraft();
+    if(["startDate","deadline","compDate"].includes(el.dataset.k))document.getElementById("etaBox").innerHTML=etaBoxHTML(ty);
+  });
+  form.addEventListener("change",e=>{
+    const el=e.target;
+    if(el.type==="file"){
+      const k=el.dataset.k,fd=FIELDS[k],file=el.files&&el.files[0];
+      if(!file){return;}
+      const ext=(file.name.split(".").pop()||"").toLowerCase();
+      let er="";
+      if(!(fd.exts||["pdf","jpg","jpeg"]).includes(ext))er=t("err_file_type");else if(file.size>5*1048576)er=t("err_file_size");
+      const info=document.getElementById("fileInfo_"+k);
+      const setF=v=>{if(k==="evidence")F.file=v;else F.values[k]=v;};
+      if(er){setF(null);el.value="";setErr(el,k,er);info.innerHTML="";}
+      else{setF({name:file.name,size:file.size});clearErr(el,k);info.innerHTML=`<i class="fa-solid fa-paperclip me-1"></i>${esc(file.name)} (${(file.size/1048576).toFixed(2)} MB)`;}
+      saveDraft();
+    }
+    if(el.dataset.k&&el.tagName==="SELECT"){
+      F.values[el.dataset.k]=el.value;clearErr(el,el.dataset.k);saveDraft();
+      if((ty.id==="aktif"&&el.dataset.k==="activePurpose")||(ty.id==="matkul"&&el.dataset.k==="docLang")||(ty.id==="kelakuan"&&el.dataset.k==="conductPurpose")){
+        ty.fields.forEach(([k])=>{if(!isFieldVisible(ty,k,F.values))delete F.errors[k];});
+        disposeTips();
+        document.getElementById("fieldsGrid").innerHTML=ty.fields.map(f=>fieldHTML(ty,f[0],!!f[1])).join("");
+        initTips();
+        const cur=document.getElementById("f_"+el.dataset.k);if(cur)cur.focus();
+      }
+    }
+  });
+  const am=document.getElementById("addMember");
+  if(am)am.onclick=()=>{if(F.members.length>=10)return;F.members.push({nim:"",name:""});saveDraft();document.getElementById("membersBox").innerHTML=membersHTML();const ins=document.querySelectorAll("#membersBox [data-mf='nim']");if(ins.length)ins[ins.length-1].focus();};
+  const mb=document.getElementById("membersBox");
+  if(mb)mb.addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;F.members.splice(+b.dataset.rm,1);F.errors={};saveDraft();mb.innerHTML=membersHTML();});
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const errs=validate(ty);const n=Object.keys(errs).length;
+    F.errors=errs;
+    if(n){renderFill(ty,rl);initTips();toast(t("err_fix",{n}),"fa-circle-exclamation");const first=document.querySelector(".is-invalid");if(first){first.scrollIntoView({behavior:"smooth",block:"center"});first.focus({preventScroll:true});}return;}
+    F.step=2;F.restored=false;saveDraft();renderReview(ty,rl);window.scrollTo(0,0);
+  };
+}
+function setErr(el,key,msg){el.classList.add("is-invalid");const e=document.getElementById("err_"+key);if(e){e.textContent=msg;e.classList.add("d-block");}F.errors[key]=msg;}
+function clearErr(el,key){el.classList.remove("is-invalid");const e=document.getElementById("err_"+key);if(e){e.textContent="";e.classList.remove("d-block");}delete F.errors[key];}
+
+function validate(ty){
+  const er={};
+  ty.fields.forEach(([k,req])=>{
+    if(!isFieldVisible(ty,k,F.values))return;
+    req=isFieldRequired(ty,k,req,F.values);
+    const v=String(F.values[k]===undefined?"":F.values[k]).trim();
+    if(FIELDS[k].type==="file"){if(req&&!fileOf(k,F.values,F.file))er[k]=t("err_required");return;}
+    if(req&&!v){er[k]=t("err_required");return;}
+    if(FIELDS[k].type==="url"&&v&&!/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(v))er[k]=t("err_url");
+  });
+  if(F.values.startDate&&F.values.endDate&&F.values.endDate<F.values.startDate&&!er.endDate)er.endDate=t("err_dates");
+  const seen=new Set([STUDENT.nim]);
+  F.members.forEach((m,i)=>{
+    const nim=String(m.nim||"").trim();
+    if(!/^\d{8,12}$/.test(nim))er["m"+i+"nim"]=t("err_nim");
+    else if(seen.has(nim))er["m"+i+"nim"]=t("err_dup_member");
+    seen.add(nim);
+    if(!String(m.name||"").trim())er["m"+i+"name"]=t("err_member_name");
+  });
+  return er;
+}
+
+function displayValue(k,v,vals){
+  const f=FIELDS[k];if(v===undefined||v===null||v==="")return t("none");
+  if(f.type==="select"){const o=f.options.find(x=>x.v===v);const ol=k==="course"&&vals?(vals.docLang==="en"?"en":"id"):undefined;return o?esc(L(o,ol)):esc(v);}
+  if(f.type==="date")return fmtDate(v+"T00:00",true);
+  if(f.type==="url")return `<a href="${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a>`;
+  return esc(v);
+}
+function dataRows(ty,values,file){
+  return ty.fields.filter(([k])=>isFieldVisible(ty,k,values)).map(([k])=>`<tr><th class="fw-semibold muted small" style="width:38%">${fieldLabel(ty,k,values)}</th><td>${FIELDS[k].type==="file"?(fileOf(k,values,file)?`<i class="fa-solid fa-paperclip me-1"></i>${esc(fileOf(k,values,file).name)}`:t("none")):displayValue(k,values[k],values)}</td></tr>`).join("");
+}
+function membersList(members){
+  if(!members.length)return "";
+  return `<div class="mt-3"><div class="fw-semibold small mb-2">${t("members")} (${members.length+1})</div><ol class="small mb-0 ps-3"><li>${esc(STUDENT.name)} – ${STUDENT.nim} <span class="pill st-approved ms-1">${t("leader")}</span></li>${members.map(m=>`<li>${esc(m.name)} – ${esc(m.nim)}</li>`).join("")}</ol></div>`;
+}
+
+function renderReview(ty,rl){
+  setView(L(ty.name),`
+  <h2 class="h4 mb-3">${L(ty.name)}</h2>
+  ${formStepper(2)}
+  <div class="card-x p-3 p-md-4 mb-3">
+    <h3 class="section-title mb-1">${t("review_title")}</h3>
+    <p class="small muted">${t("review_note")}</p>
+    <table class="table table-sm mb-0"><tbody>
+      <tr><th class="fw-semibold muted small" style="width:38%">${t("f_name")}</th><td>${esc(STUDENT.name)}</td></tr>
+      <tr><th class="fw-semibold muted small">${t("f_nim")}</th><td>${STUDENT.nim}</td></tr>
+      <tr><th class="fw-semibold muted small">${t("f_prodi")}</th><td>${esc(L(STUDENT.prodi))} · ${esc(L(STUDENT.faculty))}</td></tr>
+      ${dataRows(ty,F.values,F.file)}
+    </tbody></table>
+    ${membersList(F.members)}
+  </div>
+  <div class="mb-3">${etaBoxHTML(ty)}</div>
+  <div class="d-flex flex-wrap gap-2 justify-content-end">
+    <button class="btn btn-soft px-4" id="btnBack"><i class="fa-solid fa-arrow-left me-1"></i>${t("btn_back_edit")}</button>
+    <button class="btn btn-red px-4" id="btnSubmit"><i class="fa-solid fa-paper-plane me-2"></i>${t("btn_submit")}</button>
+  </div>`);
+  document.getElementById("btnBack").onclick=()=>{F.step=1;renderFill(ty,rl);initTips();window.scrollTo(0,0);};
+  document.getElementById("btnSubmit").onclick=()=>doSubmit(ty,rl);
+}
+
+function doSubmit(ty,rl){
+  const sig=JSON.stringify({k:F.key,idemp:F.submitKey||"",v:F.values,m:F.members,f:F.file});
+  if(submitting||(sig===lastSubmitSig&&Date.now()-lastSubmitAt<10000)){
+    toast(t("already_sent"),"fa-circle-exclamation");
+    return;
+  }
+  submitting=true;lastSubmitSig=sig;lastSubmitAt=Date.now();
+  const b=document.getElementById("btnSubmit"),bb=document.getElementById("btnBack");
+  if(b){b.disabled=true;b.innerHTML=`<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>${t("sending")}`;}
+  if(bb)bb.disabled=true;
+  const ov=document.createElement("div");
+  ov.id="submitOverlay";
+  ov.setAttribute("role","status");ov.setAttribute("aria-live","assertive");
+  ov.style.cssText="position:fixed;inset:0;background:rgba(255,255,255,.72);z-index:1900;display:flex;align-items:center;justify-content:center;";
+  ov.innerHTML=`<div class="card-x px-4 py-3 shadow d-flex align-items-center gap-3"><span class="spinner-border text-danger" aria-hidden="true"></span><span class="fw-semibold">${t("sending")}</span></div>`;
+  document.body.appendChild(ov);
+  setTimeout(()=>{
+    const now=new Date().toISOString();let l;
+    if(rl){
+      l=rl;l.values=JSON.parse(JSON.stringify(F.values));l.members=F.members.map(m=>Object.assign({},m));l.file=F.file;
+      l.status="process";l.stage=1;l.baseAt=now;l.reason="";l.rejectReasons=[];l.history.push({at:now,k:"resubmitted"});
+      save();notify(l,"resubmitted");
+    }else{
+      l={id:uid(),no:newNo(),type:ty.id,values:JSON.parse(JSON.stringify(F.values)),members:F.members.map(m=>Object.assign({},m)),file:F.file,createdAt:now,baseAt:now,stage:1,status:"process",reason:"",rejectReasons:[],downloads:0,history:[{at:now,k:"submitted"}]};
+      state.letters.unshift(l);save();notify(l,"submitted");
+    }
+    delete state.drafts[F.key];save();
+    const curOv=document.getElementById("submitOverlay");if(curOv)curOv.remove();
+    F=null;submitting=false;
+    location.hash="#/letters/"+l.id;
+    setTimeout(()=>showSuccess(l),80);
+  },1200);
+}
+
+function showSuccess(l){
+  const body=document.getElementById("successBody");
+  body.innerHTML=`<div class="modal-body text-center p-4">
+    <div class="mx-auto mb-3" style="width:64px;height:64px;border-radius:50%;background:#dcf5e3;color:#16703a;display:grid;place-items:center;font-size:28px"><i class="fa-solid fa-check"></i></div>
+    <h2 class="h5">${t("success_title")}</h2>
+    <div class="small muted">${t("success_no")}</div>
+    <div class="d-flex justify-content-center align-items-center gap-2 my-2"><code class="fs-5 text-dark" id="ticketNo">${l.no}</code><button class="btn btn-soft btn-sm" id="copyNo"><i class="fa-regular fa-copy me-1"></i>${t("copy")}</button></div>
+    <div class="small mb-1">${t("success_eta",{date:fmtDate(etaOf(l),true)})}</div>
+    <p class="small muted">${t("success_text")}</p>
+    <div class="d-flex flex-wrap gap-2 justify-content-center"><button class="btn btn-soft" data-bs-dismiss="modal" id="goHome">${t("btn_home")}</button><button class="btn btn-red" data-bs-dismiss="modal">${t("btn_track")}</button></div>
+  </div>`;
+  const m=bootstrap.Modal.getOrCreateInstance(document.getElementById("successModal"));m.show();
+  document.getElementById("copyNo").onclick=()=>{try{navigator.clipboard.writeText(l.no).then(()=>toast(t("copied"),"fa-copy")).catch(()=>{});}catch(e){}};
+  document.getElementById("goHome").onclick=()=>{location.hash="#/home";};
+}
+
+function stepperHTML(l){
+  const s=stepsOf(l);const n=s.length;
+  return `<div class="stepper vert-sm">${s.map((k,i)=>{
+    let cls="",sub=t("pending"),dot=i+1;
+    if(l.status==="approved"||i<l.stage){cls="done";dot='<i class="fa-solid fa-check"></i>';const h=l.history.find(x=>(x.k==="stage"&&x.stage===k)||(k==="submitted"&&x.k==="submitted")||(k==="issued"&&x.k==="issued"));sub=h?fmtDT(h.at):"✓";}
+    else if(i===l.stage){if(l.status==="rejected"){cls="fail";dot='<i class="fa-solid fa-xmark"></i>';sub=t("needs_fix");}else{cls="cur";sub=t("in_progress_now");}}
+    return `<div class="stp ${cls}"><div class="dot">${dot}</div><div><div class="lbl">${t("step_"+k)}</div><div class="sub">${sub}</div></div></div>`;}).join("")}</div>`;
+}
+
+function viewDetail(id){
+  const l=state.letters.find(x=>x.id===id);
+  if(!l){setView(t("detail_title"),`<div class="card-x p-5 text-center muted">${t("not_found")}<div class="mt-3"><a href="#/letters" class="btn btn-soft">${t("nav_letters")}</a></div></div>`);return;}
+  const ty=typeOf(l.type);const s=stepsOf(l);
+  const signSteps=s.filter(x=>x.startsWith("sign"));
+  const signsDone=l.status==="approved"?signSteps.length:signSteps.filter(x=>s.indexOf(x)<l.stage).length;
+  const eta=etaOf(l);
+  const base=new Date(l.baseAt||l.createdAt);
+  setView(t("detail_title"),`
+  <a href="#/letters" class="small fw-semibold d-inline-block mb-2"><i class="fa-solid fa-arrow-left me-1"></i>${t("nav_letters")}</a>
+  <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+    <div><h2 class="h4 mb-1">${L(ty.name)}</h2><div class="muted small">${t("col_no")}: <b class="text-dark">${l.no}</b> · ${fmtDT(l.createdAt)}</div></div>
+    ${statusPill(l)}
+  </div>
+  ${l.status==="rejected"?`<div class="warnbox mb-3"><div class="fw-semibold mb-1"><i class="fa-solid fa-circle-exclamation me-2"></i>${t("reason_title")}</div>${l.rejectReasons&&l.rejectReasons.length?`<ul class="small mb-2 ps-3">${l.rejectReasons.map(rid=>{const rr=REJECT_REASONS.find(x=>x.id===rid);return `<li>${esc(rr?L(rr.label):rid)}</li>`;}).join("")}</ul>`:""}${l.reason?`<div class="mb-2">${esc(l.reason)}</div>`:""}<div class="small mb-3">${t("revise_steps")}</div><a href="#/apply/${l.type}/rev/${l.id}" class="btn btn-red"><i class="fa-solid fa-pen-to-square me-2"></i>${t("btn_revise")}</a></div>`:""}
+  ${l.status==="approved"?`<div class="card-x p-3 p-md-4 mb-3" style="border-color:#bfe8cc">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2"><h3 class="section-title"><i class="fa-solid fa-circle-check text-success me-2"></i>${t("download_title")}</h3><span class="small muted">${t("downloaded_n",{n:l.downloads||0})}</span></div>
+    <div class="d-flex flex-wrap gap-2 mb-3"><button class="btn btn-red" data-dl="${l.id}"><i class="fa-solid fa-file-arrow-down me-2"></i>${t("btn_download")}</button><button class="btn btn-soft" data-view="${l.id}"><i class="fa-regular fa-eye me-2"></i>${t("btn_preview_letter")}</button></div>
+    <div class="small text-success mb-3"><i class="fa-solid fa-shield-halved me-1"></i>${t("download_safe")}</div>
+    <div class="infobox small"><div class="fw-semibold mb-1"><i class="fa-solid fa-signs-post me-2"></i>${t("next_steps")}</div>${L(ty.next)}</div>
+  </div>`:""}
+  <div class="card-x p-3 p-md-4 mb-3">
+    <div class="d-flex flex-wrap justify-content-between gap-2 mb-3"><h3 class="section-title">${t("progress")}</h3><div class="small muted">${t("stage_of",{i:Math.min(l.stage+1,s.length),n:s.length})} · ${t("signs",{d:signsDone,n:signSteps.length})}</div></div>
+    ${stepperHTML(l)}
+    ${l.status!=="rejected"?`<div class="infobox mt-3 small"><i class="fa-regular fa-calendar-check me-2"></i>${l.status==="approved"?t("eta_done"):t("eta_label")}: <b>${fmtDate(eta,true)}</b>${l.status==="approved"?"":` (${slaText(ty)})`}${outsideHours(base)&&l.status!=="approved"?`<div class="mt-1"><i class="fa-regular fa-moon me-2"></i>${t("eta_note_weekend")}</div>`:""}</div>`:""}
+  </div>
+  <div class="row g-3">
+    <div class="col-lg-7"><div class="card-x p-3 p-md-4 h-100">
+      <h3 class="section-title mb-3">${t("submitted_data")}</h3>
+      <table class="table table-sm mb-0"><tbody>${dataRows(ty,l.values,l.file)}</tbody></table>
+      ${membersList(l.members)}
+    </div></div>
+    <div class="col-lg-5"><div class="card-x p-3 p-md-4 h-100">
+      <h3 class="section-title mb-3">${t("history")}</h3>
+      <ul class="tl">${l.history.slice().reverse().map(h=>`<li class="${h.k==="rejected"?"r":""}"><span class="b"></span><div>${h.k==="stage"?t("hist_stage",{stage:t("step_"+h.stage)}):h.k==="rejected"?t("hist_rejected",{reason:esc(h.reason)}):t("hist_"+h.k)}</div><div class="tm">${fmtDT(h.at)}</div></li>`).join("")}</ul>
+    </div></div>
+  </div>
+  ${l.status==="process"?`<div class="card-x p-3 p-md-4 mt-3" style="border-style:dashed">
+    <h3 class="section-title mb-1"><i class="fa-solid fa-user-gear me-2 muted"></i>${t("admin_sim")}</h3>
+    <p class="small muted">${t("admin_sim_note")}</p>
+    <div class="d-flex flex-wrap gap-2 mb-3"><button class="btn btn-soft" id="simApprove"><i class="fa-solid fa-check text-success me-2"></i>${t("btn_approve_stage",{stage:t("step_"+s[l.stage])})}</button></div>
+    <div class="fw-semibold small mb-2">${t("reject_reasons_title")}</div>
+    <div class="row g-1 mb-2" id="simReasonChecks">${REJECT_REASONS.map(rr=>`<div class="col-md-6"><div class="form-check"><input class="form-check-input" type="checkbox" value="${rr.id}" id="rr_${rr.id}"><label class="form-check-label small" for="rr_${rr.id}">${esc(L(rr.label))}</label></div></div>`).join("")}</div>
+    <div class="invalid-feedback mb-2" id="simRejectErr">${t("reject_pick_one")}</div>
+    <div class="d-flex flex-wrap gap-2"><input class="form-control" style="flex:1;min-width:220px" id="simReason" placeholder="${esc(t("reject_note_opt"))}"><button class="btn btn-soft text-danger" id="simReject"><i class="fa-solid fa-xmark me-2"></i>${t("btn_reject")}</button></div>
+  </div>`:""}`);
+  bindLetterButtons();
+  const sa=document.getElementById("simApprove");
+  if(sa)sa.onclick=()=>{approveStage(l);viewDetail(id);initTips();};
+  const sr=document.getElementById("simReject");
+  if(sr)sr.onclick=()=>{
+    const checked=[...document.querySelectorAll("#simReasonChecks input:checked")].map(x=>x.value);
+    const note=document.getElementById("simReason").value.trim();
+    const errEl=document.getElementById("simRejectErr");
+    if(!checked.length&&!note){
+      if(errEl)errEl.classList.add("d-block");
+      toast(t("reject_pick_one"),"fa-circle-exclamation");
+      return;
+    }
+    if(errEl)errEl.classList.remove("d-block");
+    const labels=checked.map(rid=>{const rr=REJECT_REASONS.find(x=>x.id===rid);return rr?L(rr.label):rid;});
+    const combined=note?(labels.length?labels.join("; ")+". "+note:note):labels.join("; ");
+    rejectLetter(l,combined,checked);
+    viewDetail(id);
+  };
+}
+
+function bindLetterButtons(){
+  document.querySelectorAll("[data-dl]").forEach(b=>b.onclick=()=>downloadPdf(state.letters.find(x=>x.id===b.dataset.dl)));
+  document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>openLetter(state.letters.find(x=>x.id===b.dataset.view)));
+}
+
+function letterContent(l){
+  const ty=typeOf(l.type);const lg=l.values.docLang==="en"?"en":"id";
+  const T=k=>I18N[lg][k];
+  const rows=[[I18N[lg].f_name,STUDENT.name],[I18N[lg].f_nim,STUDENT.nim],[I18N[lg].f_prodi,L(STUDENT.prodi,lg)],[I18N[lg].f_faculty,L(STUDENT.faculty,lg)]];
+  const det=ty.fields.filter(([k])=>isFieldVisible(ty,k,l.values)&&!["docLang","docLangId"].includes(k)&&!["file","url"].includes(FIELDS[k].type)).map(([k])=>{const f=FIELDS[k];let v=l.values[k];if(!v)return null;if(f.type==="select"){const o=f.options.find(x=>x.v===v);v=o?L(o,lg):v;}if(f.type==="date")v=new Date(v+"T00:00").toLocaleDateString(lg==="id"?"id-ID":"en-GB",{day:"numeric",month:"long",year:"numeric"});return [fieldLabel(ty,k,l.values,lg),v];}).filter(Boolean);
+  const date=new Date(l.issuedAt||Date.now()).toLocaleDateString(lg==="id"?"id-ID":"en-GB",{day:"numeric",month:"long",year:"numeric"});
+  return {title:L(ty.name,lg).toUpperCase(),T,rows,det,date,lg};
+}
+function openLetter(l){
+  const c=letterContent(l);
+  document.getElementById("letterBody").innerHTML=`<div class="modal-header"><h2 class="modal-title h6">${L(typeOf(l.type).name)} · ${l.no}</h2><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body bg-light"><div id="printArea"><div class="letter-paper"><div class="wm">PROTOTIPE</div>
+    <div class="text-center mb-3"><div class="d-flex justify-content-center mb-1">${tossLogoSvg(false,28)}</div><div class="small">${c.T("pdf_head")}</div><hr></div>
+    <div class="text-center mb-3"><b style="text-decoration:underline">${esc(c.title)}</b><div class="small">${c.T("pdf_no")}: ${l.no}</div></div>
+    <p>${c.T("pdf_intro")}</p>
+    <table class="mb-3">${c.rows.map(r=>`<tr><td style="width:170px">${esc(r[0])}</td><td>: ${esc(r[1])}</td></tr>`).join("")}</table>
+    <p>${c.T("pdf_details")}</p>
+    <table class="mb-3">${c.det.map(r=>`<tr><td style="width:170px">${esc(r[0])}</td><td>: ${esc(r[1])}</td></tr>`).join("")}</table>
+    ${l.members.length?`<p class="mb-1">${c.T("pdf_members")}</p><ol>${l.members.map(m=>`<li>${esc(m.name)} (${esc(m.nim)})</li>`).join("")}</ol>`:""}
+    <p>${c.T("pdf_close")}</p>
+    <div class="text-end mt-4"><div>${c.T("pdf_date")}: ${c.date}</div><div class="mt-2 small"><i>${c.T("pdf_sign")}</i></div><div class="mt-4 small">${c.T("pdf_note")}</div></div>
+  </div></div></div>
+  <div class="modal-footer"><button class="btn btn-soft" id="printBtn"><i class="fa-solid fa-print me-2"></i>${t("btn_print")}</button><button class="btn btn-red" id="mDl"><i class="fa-solid fa-file-arrow-down me-2"></i>${t("btn_download")}</button></div>`;
+  bootstrap.Modal.getOrCreateInstance(document.getElementById("letterModal")).show();
+  document.getElementById("printBtn").onclick=()=>window.print();
+  document.getElementById("mDl").onclick=()=>downloadPdf(l);
+}
+
+function downloadPdf(l){
+  if(!l)return;
+  try{
+    const c=letterContent(l);
+    const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:"mm",format:"a4"});
+    let y=20;
+    doc.setTextColor(226,0,26);doc.setFont("helvetica","bold");doc.setFontSize(48);doc.setTextColor(250,215,220);doc.text("PROTOTIPE",105,160,{align:"center",angle:30});
+    doc.setTextColor(20,20,20);doc.setFont("times","bold");doc.setFontSize(16);doc.text("TOSS",105,y,{align:"center"});y+=6;
+    doc.setFont("times","normal");doc.setFontSize(10);doc.text(c.T("pdf_head"),105,y,{align:"center"});y+=4;doc.line(20,y,190,y);y+=10;
+    doc.setFont("times","bold");doc.setFontSize(12);doc.text(c.title,105,y,{align:"center"});y+=5;
+    doc.setFont("times","normal");doc.setFontSize(10);doc.text(c.T("pdf_no")+": "+l.no,105,y,{align:"center"});y+=10;
+    doc.setFontSize(11);
+    const para=s=>{const lines=doc.splitTextToSize(s,170);doc.text(lines,20,y);y+=lines.length*5.5+2;};
+    const tbl=rows=>{rows.forEach(r=>{const v=doc.splitTextToSize(": "+r[1],120);doc.text(r[0],20,y);doc.text(v,65,y);y+=Math.max(1,v.length)*5.5;});y+=3;};
+    para(c.T("pdf_intro"));tbl(c.rows);para(c.T("pdf_details"));tbl(c.det);
+    if(l.members.length){para(c.T("pdf_members"));l.members.forEach((m,i)=>{doc.text((i+1)+". "+m.name+" ("+m.nim+")",25,y);y+=5.5;});y+=3;}
+    para(c.T("pdf_close"));y+=8;
+    doc.text(c.T("pdf_date")+": "+c.date,190,y,{align:"right"});y+=7;
+    doc.setFont("times","italic");doc.text(c.T("pdf_sign"),190,y,{align:"right"});y+=14;
+    doc.setFont("times","normal");doc.setFontSize(9);doc.text(c.T("pdf_note"),190,y,{align:"right"});
+    doc.save(l.no+".pdf");
+    l.downloads=(l.downloads||0)+1;save();toast(t("downloaded_ok"),"fa-file-arrow-down");
+    const h=location.hash;if(h.startsWith("#/letters/")||h.startsWith("#/archive"))route();
+  }catch(e){openLetter(l);}
+}
+
+function exportLettersCsv(rows){
+  const q=v=>'"'+String(v===undefined||v===null?"":v).replace(/"/g,'""')+'"';
+  const hdr=[t("col_no"),t("col_date"),t("col_type"),t("col_purpose"),t("col_status"),t("col_stage"),t("col_eta")];
+  const lines=[hdr.map(q).join(",")];
+  rows.forEach(l=>{
+    const ty=typeOf(l.type);
+    const purp=purposeOf(l)||"-";
+    const st=t("st_"+l.status);
+    const eta=l.status==="rejected"?"-":fmtDate(etaOf(l));
+    lines.push([l.no,fmtDate(l.createdAt),L(ty.name),purp,st,stageText(l),eta].map(q).join(","));
+  });
+  const blob=new Blob(["\uFEFF"+lines.join("\r\n")],{type:"text/csv;charset=utf-8;"});
+  const a=document.createElement("a");
+  const d=new Date();
+  a.href=URL.createObjectURL(blob);
+  a.download=`toss-riwayat-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}.csv`;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  toast(t("csv_ok"),"fa-file-csv");
+}
+
+function viewLetters(){
+  setView(t("nav_letters"),`
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+    <div><h2 class="h4 mb-1">${t("nav_letters")}</h2><p class="muted mb-0">${t("letters_sub")}</p></div>
+    <div class="d-flex flex-wrap gap-2">
+      <button type="button" class="btn btn-soft" id="exportCsv"><i class="fa-solid fa-file-csv me-2"></i>${t("csv_btn")}</button>
+      <a href="#/apply" class="btn btn-red"><i class="fa-solid fa-plus me-2"></i>${t("btn_new")}</a>
+    </div>
+  </div>
+  <div class="card-x p-3 p-md-4">
+    <div class="d-flex flex-wrap gap-2 mb-3" id="chips">${[["all",t("all")],["process",t("stat_process")],["approved",t("stat_approved")],["rejected",t("stat_rejected")]].map(([k,v])=>`<button class="chip ${LF.status===k?"on":""}" data-st="${k}">${v} <span class="opacity-75">(${k==="all"?state.letters.length:state.letters.filter(l=>l.status===k).length})</span></button>`).join("")}</div>
+    <div class="row g-2 mb-3">
+      <div class="col-md-7"><div class="input-group"><span class="input-group-text bg-white"><i class="fa-solid fa-magnifying-glass muted"></i></span><input class="form-control" id="lq" value="${esc(LF.q)}" placeholder="${esc(t("search_req"))}" aria-label="${esc(t("search_req"))}"></div></div>
+      <div class="col-md-5"><select class="form-select" id="lt" aria-label="${esc(t("all_types"))}"><option value="">${t("all_types")}</option>${TYPES.map(ty=>`<option value="${ty.id}" ${LF.type===ty.id?"selected":""}>${L(ty.name)}</option>`).join("")}</select></div>
+    </div>
+    <div id="lrows"></div>
+  </div>`);
+  const getRows=()=>{const q=LF.q.toLowerCase();return state.letters.filter(l=>(LF.status==="all"||l.status===LF.status)&&(!LF.type||l.type===LF.type)&&(!q||(l.no+" "+L(typeOf(l.type).name)+" "+Object.values(l.values).join(" ")).toLowerCase().includes(q)));};
+  const draw=()=>{const rows=getRows();
+    document.getElementById("lrows").innerHTML=rows.length||!state.letters.length?lettersTable(rows,false):`<div class="text-center py-4 muted">${t("no_result")}</div>`;};
+  draw();
+  document.getElementById("exportCsv").onclick=()=>exportLettersCsv(getRows());
+  document.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{LF.status=b.dataset.st;document.querySelectorAll("[data-st]").forEach(x=>x.classList.toggle("on",x===b));draw();});
+  document.getElementById("lq").oninput=e=>{LF.q=e.target.value;draw();};
+  document.getElementById("lt").onchange=e=>{LF.type=e.target.value;draw();};
+}
+
+function viewArchive(){
+  const rows=state.letters.filter(l=>l.status==="approved").sort((a,b)=>new Date(b.issuedAt)-new Date(a.issuedAt));
+  setView(t("nav_archive"),`
+  <div class="mb-3"><h2 class="h4 mb-1">${t("nav_archive")}</h2><p class="muted mb-0">${t("archive_sub")}</p></div>
+  ${rows.length?`<div class="row g-3">${rows.map(l=>{const ty=typeOf(l.type);return `<div class="col-md-6 col-xl-4"><div class="card-x p-3 h-100 d-flex flex-column gap-2">
+    <div class="d-flex gap-3"><div class="svc p-0" style="height:auto"><div class="ic"><i class="fa-solid ${ty.icon}"></i></div></div><div><div class="fw-semibold">${L(ty.name)}</div><div class="small muted">${l.no}</div></div></div>
+    <div class="small"><i class="fa-regular fa-calendar me-1 muted"></i>${t("issued_on")}: ${fmtDate(l.issuedAt,true)}</div>
+    <div class="small muted">${t("downloaded_n",{n:l.downloads||0})}</div>
+    <div class="d-flex flex-wrap gap-2 mt-auto"><button class="btn btn-red btn-sm" data-dl="${l.id}"><i class="fa-solid fa-file-arrow-down me-1"></i>${t("btn_download")}</button><button class="btn btn-soft btn-sm" data-view="${l.id}"><i class="fa-regular fa-eye me-1"></i>${t("btn_preview_letter")}</button><a class="btn btn-soft btn-sm" href="#/letters/${l.id}">${t("btn_detail")}</a></div>
+  </div></div>`;}).join("")}</div>`:`<div class="card-x p-5 text-center muted"><i class="fa-solid fa-box-archive fa-2x mb-2 d-block"></i>${t("archive_empty")}</div>`}`);
+  bindLetterButtons();
+}
+
+function viewNotifs(){
+  const isAction=n=>n.k==="rejected";
+  const cntAll=state.notifs.length;
+  const cntUnread=state.notifs.filter(n=>!n.read).length;
+  const cntAction=state.notifs.filter(isAction).length;
+  const filtered=state.notifs.filter(n=>NF==="unread"?!n.read:NF==="action"?isAction(n):true);
+  setView(t("nav_notif"),`
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3"><h2 class="h4 mb-0">${t("nav_notif")}</h2><button class="btn btn-soft btn-sm" id="markAll"><i class="fa-solid fa-check-double me-1"></i>${t("mark_read")}</button></div>
+  <div class="card-x p-3 mb-3"><div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" id="emailSw" ${state.email?"checked":""}><label class="form-check-label" for="emailSw"><i class="fa-regular fa-envelope me-2"></i>${t("email_toggle",{email:STUDENT.email})}</label></div></div>
+  <div class="d-flex flex-wrap gap-2 mb-3" role="tablist" aria-label="${esc(t("nav_notif"))}">
+    <button type="button" class="chip ${NF==="all"?"on":""}" data-nf="all" role="tab" aria-selected="${NF==="all"}">${t("nf_all")} <span class="opacity-75">(${cntAll})</span></button>
+    <button type="button" class="chip ${NF==="unread"?"on":""}" data-nf="unread" role="tab" aria-selected="${NF==="unread"}">${t("nf_unread")} <span class="opacity-75">(${cntUnread})</span></button>
+    <button type="button" class="chip ${NF==="action"?"on":""}" data-nf="action" role="tab" aria-selected="${NF==="action"}">${t("nf_action")} <span class="opacity-75">(${cntAction})</span></button>
+  </div>
+  <div class="card-x overflow-hidden" id="nlist">${filtered.length?filtered.map(nItem).join(""):`<div class="p-5 text-center muted">${t("notif_empty")}</div>`}</div>`);
+  bindNItems(document.getElementById("nlist"));
+  document.querySelectorAll("[data-nf]").forEach(b=>b.onclick=()=>{NF=b.dataset.nf;viewNotifs();});
+  document.getElementById("markAll").onclick=()=>{markAllNotifsRead();viewNotifs();};
+  document.getElementById("emailSw").onchange=e=>{state.email=e.target.checked;save();};
+}
+
+function viewGuide(){
+  const fieldKeys=["purpose","externalUrl","topic","institution","division","recipient","institutionAddress","docLang","evidence"];
+  setView(t("guide_title"),`
+  <div class="mb-3"><h2 class="h4 mb-1">${t("guide_title")}</h2><p class="muted mb-0">${t("guide_sub")}</p></div>
+  <div class="row g-3">
+    <div class="col-lg-3"><div class="card-x p-3 toc" style="position:sticky;top:84px">
+      <div class="fw-semibold mb-2">${t("toc")}</div>
+      ${[["g-steps","g_steps"],["g-types","g_types"],["g-fields","g_fields"],["g-faq","g_faq"],["g-contact","g_contact"]].map(([a,k],i)=>`<button data-goto="${a}">${i+1}. ${t(k)}</button>`).join("")}
+    </div></div>
+    <div class="col-lg-9">
+      <section id="g-steps" class="card-x p-3 p-md-4 mb-3"><h3 class="section-title mb-3">1. ${t("g_steps")}</h3>
+        ${[1,2,3,4,5,6].map(i=>`<div class="gstep mb-3"><div class="num">${i}</div><div><div class="fw-semibold">${t("gs"+i)}</div><div class="small muted">${t("gs"+i+"d")}</div></div></div>`).join("")}
+      </section>
+      <section id="g-types" class="card-x p-3 p-md-4 mb-3"><h3 class="section-title mb-3">2. ${t("g_types")}</h3>
+        <div class="table-responsive"><table class="table table-x"><thead><tr><th>${t("col_type")}</th><th>${t("docs_needed")}</th><th>${t("col_eta")}</th></tr></thead><tbody>
+        ${TYPES.map(ty=>`<tr><td><a href="#/apply/${ty.id}" class="fw-semibold">${L(ty.name)}</a><div class="small muted">${L(ty.desc)}</div></td><td class="small"><ul class="mb-0 ps-3">${L(ty.docs).map(d=>`<li>${d}</li>`).join("")}</ul></td><td class="small text-nowrap">${slaText(ty)}</td></tr>`).join("")}
+        </tbody></table></div>
+      </section>
+      <section id="g-fields" class="card-x p-3 p-md-4 mb-3"><h3 class="section-title mb-3">3. ${t("g_fields")}</h3>
+        <div class="table-responsive"><table class="table table-x"><thead><tr><th>${t("field_col")}</th><th>${t("meaning_col")}</th></tr></thead><tbody>
+        ${fieldKeys.map(k=>`<tr><td class="fw-semibold small text-nowrap">${L(FIELDS[k].label)}</td><td class="small">${L(FIELDS[k].help)}${FIELDS[k].ph?`<div class="muted">${L(FIELDS[k].ph)}</div>`:""}</td></tr>`).join("")}
+        </tbody></table></div>
+      </section>
+      <section id="g-faq" class="card-x p-3 p-md-4 mb-3"><h3 class="section-title mb-3">4. ${t("g_faq")}</h3>
+        <div class="accordion" id="faqAcc">${FAQ.map((f,i)=>`<div class="accordion-item"><h4 class="accordion-header"><button class="accordion-button ${i?"collapsed":""}" type="button" data-bs-toggle="collapse" data-bs-target="#fq${i}">${L(f.q)}</button></h4><div id="fq${i}" class="accordion-collapse collapse ${i?"":"show"}" data-bs-parent="#faqAcc"><div class="accordion-body small">${L(f.a)}</div></div></div>`).join("")}</div>
+      </section>
+      <section id="g-contact" class="card-x p-3 p-md-4"><h3 class="section-title mb-2">5. ${t("g_contact")}</h3><p class="small mb-3">${t("contact_text")}</p><div class="infobox small mb-3"><i class="fa-regular fa-clock me-2"></i>${t("hours_text")}</div><button class="btn btn-red" id="guideHelp"><i class="fa-solid fa-headset me-2"></i>${t("help_ask")}</button></section>
+    </div>
+  </div>`);
+  document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>document.getElementById(b.dataset.goto).scrollIntoView({behavior:"smooth",block:"start"}));
+  document.getElementById("guideHelp").onclick=openHelp;
+}
+
+function viewAbout(){
+  setView(t("about_title"),`
+  <div class="mb-3"><h2 class="h4 mb-1">${t("about_title")}</h2><p class="muted mb-0">${t("about_sub")}</p></div>
+  <div class="card-x p-3 p-md-4 mb-3"><h3 class="section-title mb-3">${t("prio_title")}</h3><ol class="small mb-0">${PRIO.map(p=>`<li class="mb-1">${p}</li>`).join("")}</ol></div>
+  <div class="card-x p-3 p-md-4 mb-3"><h3 class="section-title mb-3">${t("map_title")}</h3>
+    <div class="table-responsive"><table class="table table-x"><thead><tr><th>${t("map_feat")}</th><th>${t("map_src")}</th><th>${t("map_where")}</th></tr></thead><tbody>
+    ${MAP.map(r=>`<tr><td class="small">${r[0]}</td><td class="small text-nowrap">${r[1]}</td><td class="small">${r[2]}</td></tr>`).join("")}
+    </tbody></table></div>
+  </div>
+  <div class="card-x p-3 p-md-4 mb-3"><h3 class="section-title mb-3">${t("roadmap_title")}</h3>
+    <div class="table-responsive"><table class="table table-x"><thead><tr><th>${t("road_phase")}</th><th>${t("road_scope")}</th><th>${t("road_us")}</th><th>${t("road_status")}</th></tr></thead><tbody>
+      <tr><td class="fw-semibold small text-nowrap">${t("road_phase")} 1</td><td class="small">${t("road_p1")}</td><td class="small text-nowrap">US-01–04, US-06–14, US-16–25</td><td><span class="pill st-approved">${t("road_done")}</span></td></tr>
+      <tr><td class="fw-semibold small text-nowrap">${t("road_phase")} 2</td><td class="small">${t("road_p2")}</td><td class="small text-nowrap">US-05, US-26</td><td><span class="pill st-process">${t("road_wait")}</span></td></tr>
+      <tr><td class="fw-semibold small text-nowrap">${t("road_phase")} 3</td><td class="small">${t("road_p3")}</td><td class="small text-nowrap">US-15, US-27</td><td><span class="pill pill-grey">${t("road_plan")}</span></td></tr>
+    </tbody></table></div>
+    <div class="infobox small mt-3"><i class="fa-solid fa-circle-info me-2"></i>${t("road_note")}</div>
+  </div>
+  <div class="card-x p-3 p-md-4"><h3 class="section-title mb-3">${t("demo_title")}</h3>
+    <div class="form-check form-switch mb-3"><input class="form-check-input" type="checkbox" id="autoSw" ${state.auto?"checked":""}><label class="form-check-label small" for="autoSw">${t("demo_auto")}</label></div>
+    <div class="d-flex flex-wrap gap-2">
+      <button class="btn btn-soft" id="resetDemo"><i class="fa-solid fa-rotate-left me-2"></i>${t("reset_demo")}</button>
+      <button class="btn btn-soft" id="simSessWarn"><i class="fa-regular fa-clock me-2"></i>${t("demo_warn")}</button>
+      <button class="btn btn-soft text-danger" id="simSessExp"><i class="fa-solid fa-right-from-bracket me-2"></i>${t("demo_expire")}</button>
+    </div>
+  </div>`);
+  document.getElementById("autoSw").onchange=e=>{state.auto=e.target.checked;save();startAuto();};
+  document.getElementById("resetDemo").onclick=()=>{const lang=state.lang;state=JSON.parse(JSON.stringify(DEFAULT_STATE));state.lang=lang;state.sessionExpiresAt=Date.now()+30*60*1000;seed();F=null;LF={status:"all",q:"",type:""};NF="all";toast(t("reset_done"),"fa-rotate-left");renderShell();route();startSessionTimer();};
+  document.getElementById("simSessWarn").onclick=()=>{state.sessionExpiresAt=Date.now()+4*60*1000;save();updateSessionBanner();};
+  document.getElementById("simSessExp").onclick=()=>{triggerSessionExpired();};
+}
+
+function openHelp(){
+  const topics=t("help_topics");
+  document.getElementById("helpBody").innerHTML=`
+  <div class="offcanvas-header border-bottom"><h2 class="offcanvas-title h5"><i class="fa-solid fa-headset me-2" style="color:var(--red)"></i>${t("help_title")}</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button></div>
+  <div class="offcanvas-body">
+    <p class="small muted">${t("help_sub")}</p>
+    <a href="#/guide" class="btn btn-soft w-100 mb-3 text-start" data-bs-dismiss="offcanvas"><i class="fa-solid fa-book-open me-2"></i>${t("help_faq")}</a>
+    <div class="fw-semibold mb-2">${t("help_ask")}</div>
+    <form id="helpForm" novalidate>
+      <label class="form-label small fw-semibold" for="hTopic">${t("help_topic")}</label>
+      <select class="form-select mb-2" id="hTopic">${topics.map(x=>`<option>${x}</option>`).join("")}</select>
+      <label class="form-label small fw-semibold" for="hMsg">${t("help_msg")}</label>
+      <textarea class="form-control mb-1" id="hMsg" rows="4" placeholder="${esc(t("help_msg_ph"))}"></textarea>
+      <div class="invalid-feedback" id="hErr">${t("err_required")}</div>
+      <button class="btn btn-red w-100 mt-2" type="submit"><i class="fa-solid fa-paper-plane me-2"></i>${t("help_send")}</button>
+    </form>
+    <div id="helpDone" class="mt-3"></div>
+    <hr>
+    <div class="small"><div class="fw-semibold mb-1">${t("help_channels")}</div><div class="muted mb-2"><i class="fa-regular fa-envelope me-2"></i>${t("help_email")}</div><div class="muted"><i class="fa-regular fa-clock me-2"></i>${t("hours_text")}</div></div>
+  </div>`;
+  const oc=bootstrap.Offcanvas.getOrCreateInstance(document.getElementById("helpPanel"));oc.show();
+  document.getElementById("helpForm").onsubmit=e=>{
+    e.preventDefault();const m=document.getElementById("hMsg");
+    if(!m.value.trim()){m.classList.add("is-invalid");document.getElementById("hErr").classList.add("d-block");return;}
+    const no="CS-"+(10000+Math.floor(Math.random()*90000));m.value="";m.classList.remove("is-invalid");document.getElementById("hErr").classList.remove("d-block");
+    document.getElementById("helpDone").innerHTML=`<div class="infobox small"><i class="fa-solid fa-circle-check text-success me-2"></i>${t("help_sent",{no})}</div>`;
+    notify(null,"cs",{no});
+  };
+}
+
+function startAuto(){
+  if(autoTimer){clearInterval(autoTimer);autoTimer=null;}
+  if(!state.auto)return;
+  autoTimer=setInterval(()=>{
+    const l=state.letters.slice().reverse().find(x=>x.status==="process");if(!l)return;
+    approveStage(l);
+    const h=location.hash;
+    if(h.startsWith("#/home")||h.startsWith("#/letters")||h.startsWith("#/archive")||h.startsWith("#/notifications"))route();
+  },15000);
+}
+
+load();
+if(!state.seeded)seed();
+document.documentElement.lang=state.lang;
+window.addEventListener("hashchange",route);
+route();
+startAuto();
+startSessionTimer();
+</script>
+</body>
+</html>
