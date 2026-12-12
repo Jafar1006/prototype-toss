@@ -11,151 +11,266 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
 <style>
-:root{--red:#e2001a;--red-d:#b70015;--red-l:#fdecee;--navy:#22336b;--ink:#262a35;--muted:#6b7280;--bg:#f3f4f8;--line:#e6e8ef;--side:252px;}
+:root{
+  --red:#e2001a;--red-d:#b70015;--red-l:#fdecee;
+  --navy:#22336b;--ink:#262a35;--ink-2:#4b5563;--muted:#6b7280;
+  --bg:#f3f4f8;--line:#e6e8ef;--line-2:#eef0f4;
+  --amber:#8a6200;--amber-bg:#fff4d6;--ok:#16703a;--ok-solid:#22a559;--ok-bg:#dcf5e3;--rej:#b4232b;--rej-bg:#fde2e4;
+}
 html{font-size:15px;}
-body{font-family:'Poppins',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);}
-a{color:var(--red-d);}
-h1,h2,h3,h4,h5,h6{font-weight:700;}
-.top{position:fixed;top:0;left:var(--side);right:0;height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 20px;z-index:1030;}
-.top .ttl{font-weight:600;font-size:16px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.side{position:fixed;top:0;left:0;bottom:0;width:var(--side);background:var(--red);color:#fff;z-index:1040;display:flex;flex-direction:column;transition:transform .25s;}
-.side .brand{height:64px;display:flex;align-items:center;gap:12px;padding:0 20px;background:var(--red-d);color:#fff;text-decoration:none;}
-.side .brand .logo{font-weight:800;font-size:24px;letter-spacing:1px;line-height:1;}
-.side .brand small{display:block;font-size:11px;font-weight:500;opacity:.85;margin-top:3px;}
-.side nav{padding:14px 10px;overflow-y:auto;flex:1;}
-.side .sec{font-size:11px;letter-spacing:1px;opacity:.75;padding:10px 12px 6px;font-weight:600;}
-.side a.item{display:flex;align-items:center;gap:12px;color:#fff;padding:10px 12px;border-radius:10px;font-size:14px;font-weight:500;text-decoration:none;min-height:44px;}
-.side a.item i{width:20px;text-align:center;}
-.side a.item:hover{background:rgba(255,255,255,.14);}
-.side a.item.active{background:#fff;color:var(--red-d);}
-.side a.item .cnt{margin-left:auto;background:#fff;color:var(--red-d);border-radius:20px;font-size:11px;padding:1px 8px;font-weight:700;}
-.side a.item.active .cnt{background:var(--red);color:#fff;}
-.side .side-foot{padding:14px 20px;font-size:12px;opacity:.9;border-top:1px solid rgba(255,255,255,.2);}
-.main{margin-left:var(--side);padding:88px 28px 100px;min-height:100vh;}
-.backdrop{display:none;}
-@media (max-width:991.98px){
-  .side{transform:translateX(-100%);}
-  body.nav-open .side{transform:none;}
-  body.nav-open .backdrop{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:1035;}
-  .top{left:0;padding:0 12px;}
-  .main{margin-left:0;padding:80px 14px 96px;}
-}
-.card-x{background:#fff;border:1px solid var(--line);border-radius:14px;}
-.hero{background:linear-gradient(135deg,var(--red) 0%,#ff4458 100%);color:#fff;border-radius:16px;padding:26px 28px;}
-.hero p{opacity:.95;}
-.btn-red{background:var(--red);color:#fff;border:none;font-weight:600;border-radius:10px;padding:.6rem 1.1rem;min-height:44px;}
-.btn-red:hover,.btn-red:focus{background:var(--red-d);color:#fff;}
-.btn-red:disabled{background:#e98a95;color:#fff;}
-.btn-white{background:#fff;color:var(--red-d);font-weight:700;border:none;border-radius:10px;padding:.7rem 1.2rem;min-height:48px;}
-.btn-white:hover{background:#ffeef0;color:var(--red-d);}
-.btn-soft{background:#fff;border:1px solid #d9dce5;border-radius:10px;font-weight:500;min-height:42px;color:var(--ink);}
-.btn-soft:hover{background:#f6f7fa;}
-.stat{padding:18px;display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;height:100%;}
-.stat:hover{color:inherit;border-color:#cfd3dd;}
-.stat .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex:none;}
-.stat .n{font-size:26px;font-weight:700;line-height:1;}
-.stat .l{color:var(--muted);font-size:13px;margin-top:4px;}
-.svc{padding:18px;height:100%;display:flex;flex-direction:column;gap:8px;transition:.15s;text-decoration:none;color:inherit;}
-.svc:hover{border-color:var(--red);box-shadow:0 6px 18px rgba(226,0,26,.08);color:inherit;}
-.svc .ic{width:42px;height:42px;border-radius:11px;background:var(--red-l);color:var(--red);display:grid;place-items:center;font-size:18px;flex:none;}
-.svc .nm{font-weight:600;font-size:15px;}
-.svc .ds{color:var(--muted);font-size:13px;}
-.pill{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:12px;border-radius:20px;padding:3px 10px;font-weight:600;white-space:nowrap;}
-.st-process{background:#fff4d6;color:#8a6200;}
-.st-approved{background:#dcf5e3;color:#16703a;}
-.st-rejected{background:#fde2e4;color:#b4232b;}
-.pill-grey{background:#eef0f4;color:#4b5563;}
+body{font-family:'Poppins',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;}
+a{color:var(--red-d);text-underline-offset:3px;}
+a:hover{color:var(--red);}
+h1,h2,h3,h4{color:var(--ink);font-weight:700;letter-spacing:-.01em;margin:0;}
+.h1{font-size:1.85rem;font-weight:700;line-height:1.22;}
+.h2{font-size:1.15rem;font-weight:700;line-height:1.3;}
+.h3{font-size:1rem;font-weight:700;line-height:1.35;}
+.lead-t{color:var(--muted);max-width:62ch;margin:.35rem 0 0;font-size:.95rem;}
 .muted{color:var(--muted);}
-.section-title{font-weight:700;font-size:17px;margin:0;}
-.table-x{margin:0;}
-.table-x th{font-size:12.5px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);white-space:nowrap;background:#fafbfc;}
-.table-x td{font-size:14px;vertical-align:middle;border-color:var(--line);}
-.mcard{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;display:block;color:inherit;text-decoration:none;}
-.mcard+.mcard{margin-top:10px;}
-.stepper{display:flex;overflow-x:auto;padding:6px 0;}
-.stp{flex:1;min-width:104px;text-align:center;position:relative;}
-.stp .dot{width:34px;height:34px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;background:#e9ebf1;color:#9aa1ad;font-size:13px;font-weight:700;position:relative;z-index:1;}
-.stp::before{content:"";position:absolute;top:16px;left:-50%;width:100%;height:3px;background:#e9ebf1;}
-.stp:first-child::before{display:none;}
-.stp.done .dot{background:#22a559;color:#fff;}
-.stp.done::before,.stp.cur::before,.stp.fail::before{background:#22a559;}
-.stp.cur .dot{background:var(--red);color:#fff;box-shadow:0 0 0 5px var(--red-l);}
-.stp.fail .dot{background:#b4232b;color:#fff;box-shadow:0 0 0 5px #fde2e4;}
-.stp .lbl{font-size:12.5px;font-weight:600;line-height:1.3;}
-.stp .sub{font-size:11.5px;color:var(--muted);}
-@media (max-width:575.98px){
-  .stepper.vert-sm{flex-direction:column;gap:16px;}
-  .stepper.vert-sm .stp{display:flex;align-items:center;gap:12px;text-align:left;min-width:0;}
-  .stepper.vert-sm .stp .dot{margin:0;flex:none;}
-  .stepper.vert-sm .stp::before{top:-16px;left:15px;width:3px;height:16px;}
+.small,small{font-size:.86rem;}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px;}
+.num{font-variant-numeric:tabular-nums;}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px;}
+
+/* Top bar (indextype2 layout + index.html colors) */
+.bar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1030;}
+.bar .wrap{display:flex;align-items:center;gap:20px;height:64px;}
+.wordmark{display:inline-flex;align-items:center;gap:8px;text-decoration:none;flex:none;}
+.tabs{display:flex;align-self:stretch;gap:2px;}
+.tabs a{display:flex;align-items:center;gap:7px;padding:0 12px;color:var(--ink-2);text-decoration:none;font-weight:600;font-size:.9rem;border-bottom:3px solid transparent;white-space:nowrap;}
+.tabs a:hover{color:var(--red-d);background:var(--red-l);}
+.tabs a.on{color:var(--red-d);border-bottom-color:var(--red);}
+.count{background:var(--red);color:#fff;font-size:.7rem;font-weight:700;border-radius:20px;padding:0 6px;line-height:1.6;min-width:18px;text-align:center;}
+.tools{margin-left:auto;display:flex;align-items:center;gap:8px;}
+.ibtn{border:none;background:var(--bg);height:40px;min-width:40px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 11px;color:var(--ink);font-weight:600;font-size:.86rem;position:relative;}
+.ibtn:hover{background:#e9ebf1;}
+.ibtn .count{position:absolute;top:-5px;right:-5px;}
+.lang{display:inline-flex;align-items:center;background:var(--bg);border-radius:10px;padding:3px;flex:none;}
+.lang button{border:0;background:none;padding:5px 9px;border-radius:8px;font-weight:600;font-size:.8rem;color:var(--muted);}
+.lang button.on{background:#fff;color:var(--red-d);box-shadow:0 1px 3px rgba(0,0,0,.12);}
+.who{border:0;background:none;padding:0;}
+.av{width:38px;height:38px;border-radius:50%;background:var(--red-l);color:var(--red);display:grid;place-items:center;font-weight:700;font-size:.85rem;}
+.dropdown-menu{border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.12);font-size:.9rem;}
+.dropdown-item{padding:.5rem 1rem;}
+.dropdown-item:active{background:var(--red);color:#fff;}
+
+.pill{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:12px;border-radius:20px;padding:3px 10px;font-weight:600;white-space:nowrap;}
+.st-process{background:var(--amber-bg);color:var(--amber);}
+.st-approved{background:var(--ok-bg);color:var(--ok);}
+.st-rejected{background:var(--rej-bg);color:var(--rej);}
+.pill-grey{background:var(--line-2);color:var(--ink-2);}
+
+main{padding:32px 0 72px;min-height:calc(100vh - 64px);}
+.foot{color:var(--muted);font-size:.84rem;padding:20px 0 28px;border-top:1px solid var(--line);}
+.bottom-tabs{display:none;}
+@media (max-width:860px){
+  .tabs{display:none;}
+  .bar .wrap{gap:10px;height:60px;}
+  .help-label{display:none;}
+  .bottom-tabs{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:1030;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 16px rgba(0,0,0,.05);}
+  .bottom-tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 10px;font-size:.7rem;font-weight:600;color:var(--muted);text-decoration:none;position:relative;}
+  .bottom-tabs a i{font-size:1.1rem;}
+  .bottom-tabs a.on{color:var(--red);}
+  .bottom-tabs .count{position:absolute;top:3px;left:calc(50% + 7px);}
+  main{padding:20px 0 98px;}
+  .wrap{padding:0 16px;}
+  .foot{padding-bottom:96px;}
+  .h1{font-size:1.48rem;}
 }
+
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:18px 22px 14px;}
+.pbody{padding:0 22px 22px;}
+.note{border-left:3px solid var(--red);padding:4px 0 4px 14px;font-size:.88rem;color:var(--ink-2);}
+.note b{color:var(--ink);}
+.alert-line{background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;border-radius:12px;padding:14px 16px;}
+.info-line{background:#eef4ff;border:1px solid #cfe0ff;color:var(--ink);border-radius:12px;padding:14px 16px;}
+.warn-line{background:var(--amber-bg);border:1px solid #f6dd9c;color:var(--amber);border-radius:12px;padding:14px 16px;}
+
+.btn-main{background:var(--red);color:#fff;border:0;border-radius:10px;font-weight:600;padding:.6rem 1.15rem;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;}
+.btn-main:hover,.btn-main:focus{background:var(--red-d);color:#fff;}
+.btn-main:disabled{background:#e98a95;color:#fff;}
+.btn-line{background:#fff;color:var(--ink);border:1px solid #d9dce5;border-radius:10px;font-weight:500;padding:.56rem 1rem;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;}
+.btn-line:hover{background:#f6f7fa;color:var(--ink);border-color:#c9ced8;}
+.btn-line:disabled{color:var(--muted);}
+.btn-sm{min-height:36px;padding:.32rem .8rem;font-size:.85rem;}
+.linkbtn{border:0;background:none;padding:0;color:var(--red-d);font-weight:600;text-decoration:underline;text-underline-offset:3px;}
+
+.status{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:.84rem;white-space:nowrap;border-radius:20px;padding:3px 10px;}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none;}
+.s-process{background:var(--amber-bg);color:var(--amber);}
+.s-approved{background:var(--ok-bg);color:var(--ok);}
+.s-rejected{background:var(--rej-bg);color:var(--rej);}
+
+.searchrow{display:flex;gap:10px;max-width:780px;}
+.search{position:relative;flex:1;}
+.search i.si{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted);}
+.search input{height:50px;padding-left:44px;font-size:.96rem;}
+.spop{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.14);z-index:20;overflow:hidden;}
+.spop a{display:block;padding:12px 16px;color:var(--ink);text-decoration:none;border-top:1px solid var(--line-2);}
+.spop a:first-child{border-top:0;}
+.spop a:hover,.spop a.hl{background:var(--red-l);}
+@media (max-width:640px){.searchrow{flex-direction:column;}}
+
+.ftabs{display:flex;gap:6px;flex-wrap:wrap;padding:0 22px 14px;}
+.ftab{border:1px solid #d9dce5;background:#fff;border-radius:20px;padding:5px 12px;font-size:.84rem;font-weight:500;color:var(--ink-2);min-height:34px;}
+.ftab:hover{background:#f6f7fa;}
+.ftab.on{background:var(--red);border-color:var(--red);color:#fff;font-weight:600;}
+.ftab .n{opacity:.8;margin-left:4px;font-variant-numeric:tabular-nums;}
+
+.lrow{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:16px 22px;border-top:1px solid var(--line-2);text-decoration:none;color:inherit;}
+.lrow:hover{background:#fafbfc;color:inherit;}
+.lrow.attn{box-shadow:inset 3px 0 0 var(--red);}
+.lrow .t{font-weight:600;color:var(--ink);}
+.lrow .meta{color:var(--muted);font-size:.84rem;}
+.lrow .where{font-size:.86rem;color:var(--ink-2);}
+.lrow .right{text-align:right;}
+@media (max-width:640px){.lrow{grid-template-columns:1fr;gap:4px;padding:15px 16px;}.lrow .right{text-align:left;}.lrow .right:empty{display:none;}.mroute{max-width:none;}}
+.mroute{grid-column:1/-1;display:flex;gap:4px;margin:9px 0 7px;max-width:420px;}
+.mroute i{height:5px;flex:1;border-radius:3px;background:#e9ebf1;}
+.mroute i.done{background:var(--ok-solid);}
+.mroute i.cur{background:var(--red);}
+.mroute i.fail{background:var(--rej);}
+.fakebtn{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:.82rem;border-radius:8px;padding:4px 12px;}
+.empty{padding:34px 22px;border-top:1px solid var(--line-2);color:var(--muted);}
+
+.tlist a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 22px;border-top:1px solid var(--line-2);text-decoration:none;color:var(--ink);font-weight:500;font-size:.92rem;}
+.tlist a:hover{background:var(--red-l);color:var(--red-d);}
+.tlist a span{color:var(--muted);font-weight:500;font-size:.82rem;white-space:nowrap;}
+
+.trow{display:grid;grid-template-columns:minmax(0,1fr) 190px 120px;gap:24px;padding:20px 24px;border-top:1px solid var(--line-2);align-items:start;}
+.trow:first-of-type{border-top:0;}
+.trow ul{margin:.35rem 0 0;padding-left:1.1rem;color:var(--ink-2);font-size:.88rem;}
+.trow .ic{width:38px;height:38px;border-radius:10px;background:var(--red-l);color:var(--red);display:grid;place-items:center;font-size:16px;flex:none;}
+@media (max-width:760px){.trow{grid-template-columns:1fr;gap:12px;padding:18px 16px;}}
+.grp{font-size:.92rem;font-weight:700;color:var(--muted);margin:26px 0 10px;}
+
+.fsteps{display:flex;gap:20px;flex-wrap:wrap;margin:14px 0 22px;padding:0;list-style:none;font-size:.88rem;}
+.fsteps li{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:600;}
+.fsteps li b{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:.78rem;background:#fff;}
+.fsteps li.on{color:var(--ink);}
+.fsteps li.on b{border-color:var(--red);background:var(--red);color:#fff;}
+.fsteps li.done b{border-color:var(--ok-solid);background:var(--ok-solid);color:#fff;}
+
+.fsec{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;padding:24px 26px;border-top:1px solid var(--line-2);}
+.fsec:first-child{border-top:0;}
+.fsec .side p{color:var(--muted);font-size:.86rem;margin:.35rem 0 0;}
+@media (max-width:860px){.fsec{grid-template-columns:1fr;gap:14px;padding:20px 16px;}}
+.form-label{font-weight:600;font-size:.9rem;margin-bottom:.35rem;}
 .req{color:var(--red);}
-.opt{color:var(--muted);font-weight:400;font-size:12px;}
-.help-ic{color:#9aa1ad;cursor:help;margin-left:3px;}
-.form-control,.form-select{border-radius:10px;min-height:44px;border-color:#d9dce5;}
+.opt{color:var(--muted);font-weight:400;font-size:.8rem;}
+.hint{color:var(--muted);font-size:.82rem;margin-top:.3rem;}
+.tip{border:0;background:none;color:#9aa1ad;padding:0 3px;font-size:.9rem;vertical-align:baseline;}
+.form-control,.form-select{border-radius:10px;min-height:44px;border-color:#d9dce5;color:var(--ink);}
+.form-control::placeholder{color:#9aa1ad;}
 .form-control:focus,.form-select:focus{border-color:var(--red);box-shadow:0 0 0 .2rem rgba(226,0,26,.12);}
 .form-check-input:checked{background-color:var(--red);border-color:var(--red);}
-.ro{background:#f3f4f8!important;color:#4b5563;}
-.form-text{font-size:12.5px;}
-.reqbox{background:#fff8e6;border:1px solid #f6dd9c;border-radius:12px;padding:16px 18px;}
-.infobox{background:#eef4ff;border:1px solid #cfe0ff;border-radius:12px;padding:14px 16px;}
-.warnbox{background:#fff1f2;border:1px solid #fecdd3;border-radius:12px;padding:12px 16px;color:#9f1239;}
-.icon-btn{position:relative;border:none;background:#f3f4f8;width:42px;height:42px;border-radius:12px;color:#444;flex:none;}
-.icon-btn:hover{background:#e9ebf1;}
-.icon-btn .dotc{position:absolute;top:-5px;right:-5px;background:var(--red);color:#fff;font-size:10.5px;border-radius:20px;padding:1px 6px;font-weight:700;}
-.lang-sw{display:inline-flex;align-items:center;background:#f3f4f8;border-radius:10px;padding:3px;flex:none;}
-.lang-sw button{border:none;background:none;padding:6px 10px;border-radius:8px;font-size:13px;font-weight:600;color:#666;}
-.lang-sw button.on{background:#fff;color:var(--red-d);box-shadow:0 1px 3px rgba(0,0,0,.12);}
-.prof{display:flex;align-items:center;gap:8px;border:none;background:none;padding:4px;border-radius:12px;}
-.prof .av{width:38px;height:38px;border-radius:50%;background:var(--red-l);color:var(--red);display:grid;place-items:center;font-weight:700;}
-.notif-panel{position:fixed;top:62px;right:14px;width:min(390px,calc(100vw - 24px));background:#fff;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.16);z-index:1050;display:none;max-height:72vh;overflow:auto;}
+.form-check-input:focus{box-shadow:0 0 0 .2rem rgba(226,0,26,.15);border-color:var(--red);}
+.ro{background:var(--bg)!important;border-color:var(--line)!important;color:var(--ink-2);}
+.prep .form-check{margin-bottom:.4rem;}
+.prep .form-check-label{font-size:.9rem;}
+.member{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 44px;gap:10px;align-items:start;margin-bottom:10px;}
+@media (max-width:640px){.member{grid-template-columns:1fr 44px;}.member>div:nth-child(2){grid-column:1;}.member>button{grid-row:1;grid-column:2;}}
+.eta{border-left:3px solid var(--red);padding:2px 0 2px 14px;}
+.warn{color:#9f1239;background:#fff1f2;border:1px solid #fecdd3;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:.86rem;}
+
+.kv{width:100%;border-collapse:collapse;}
+.kv th{width:38%;font-weight:600;color:var(--muted);font-size:.86rem;padding:9px 14px 9px 0;vertical-align:top;border-top:1px solid var(--line-2);}
+.kv td{padding:9px 0;vertical-align:top;border-top:1px solid var(--line-2);overflow-wrap:anywhere;font-size:.92rem;}
+.kv tr:first-child th,.kv tr:first-child td{border-top:0;}
+
+.route{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));}
+.stn{position:relative;text-align:center;padding:38px 6px 0;}
+.stn::before,.stn::after{content:"";position:absolute;top:13px;height:3px;width:50%;background:#e9ebf1;}
+.stn::before{left:0;}
+.stn::after{right:0;}
+.stn:first-child::before,.stn:last-child::after{display:none;}
+.stn.lin::before,.stn.rin::after{background:var(--ok-solid);}
+.stn .pin{position:absolute;top:2px;left:50%;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid #e9ebf1;display:grid;place-items:center;font-size:11px;color:#fff;z-index:1;}
+.stn.done .pin{background:var(--ok-solid);border-color:var(--ok-solid);}
+.stn.cur .pin{border-color:var(--red);box-shadow:0 0 0 6px var(--red-l);}
+.stn.cur .pin::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);}
+.stn.fail .pin{background:var(--rej);border-color:var(--rej);box-shadow:0 0 0 5px var(--rej-bg);}
+.stn .nm{display:block;font-weight:600;font-size:.86rem;line-height:1.3;}
+.stn .nt{display:block;font-size:.78rem;color:var(--muted);margin-top:3px;}
+.stn.cur .nt,.stn.fail .nt{color:var(--red-d);font-weight:600;}
+.stn.todo .nm{color:var(--muted);font-weight:500;}
+@media (max-width:640px){
+  .route{grid-template-columns:1fr;}
+  .stn{text-align:left;padding:3px 0 22px 42px;}
+  .stn:last-child{padding-bottom:0;}
+  .stn::before,.stn::after{left:11.5px;right:auto;width:3px;}
+  .stn::before{top:0;height:15px;}
+  .stn::after{top:15px;bottom:0;height:auto;}
+  .stn .pin{left:0;transform:none;}
+}
+
+.doc{width:118px;flex:none;aspect-ratio:1/1.414;background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 12px;position:relative;overflow:hidden;}
+.doc .ln{height:4px;background:var(--line-2);border-radius:2px;margin-bottom:7px;}
+.doc .ln.s{width:60%;}
+.stamp{display:grid;place-items:center;text-align:center;border:3px double var(--navy);border-radius:50%;color:var(--navy);font-weight:700;text-transform:uppercase;letter-spacing:.05em;transform:rotate(-11deg);line-height:1.15;opacity:.88;}
+.stamp small{display:block;font-weight:600;letter-spacing:0;text-transform:none;font-size:.62em;}
+.doc .stamp{position:absolute;right:6px;bottom:12px;width:66px;height:66px;font-size:.55rem;}
+
+.tl{list-style:none;padding:0;margin:0;}
+.tl li{display:grid;grid-template-columns:116px 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--line-2);font-size:.88rem;}
+.tl li:first-child{border-top:0;}
+.tl li .tm{color:var(--muted);font-size:.8rem;}
+.tl li.r div:last-child{color:#9f1239;}
+
+.demo{border:1px dashed #cfd3dd;border-radius:14px;padding:18px 20px;background:#fafbfc;}
+
+.notif-panel{position:fixed;top:66px;right:16px;width:min(400px,calc(100vw - 24px));background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.16);z-index:1050;display:none;max-height:72vh;overflow:auto;}
 .notif-panel.open{display:block;}
-.nitem{display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13.5px;cursor:pointer;}
+.nitem{display:grid;grid-template-columns:10px 1fr;gap:12px;padding:13px 16px;border-top:1px solid var(--line-2);font-size:.88rem;cursor:pointer;}
 .nitem:hover{background:#fafbfc;}
 .nitem.unread{background:#fff6f7;}
-.nitem .nic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;font-size:14px;}
-.nitem .tm{font-size:12px;color:var(--muted);margin-top:2px;}
-.fab{position:fixed;right:20px;bottom:20px;z-index:1020;border-radius:40px;padding:12px 18px;box-shadow:0 8px 22px rgba(226,0,26,.35);}
-@media (max-width:575.98px){.fab{right:14px;bottom:14px;width:54px;height:54px;padding:0;border-radius:50%;}.fab .fab-t{display:none;}.fab i{margin:0!important;font-size:20px;}}
-.tl{list-style:none;padding:0;margin:0;position:relative;}
-.tl li{position:relative;padding:0 0 16px 26px;font-size:13.5px;}
-.tl li::before{content:"";position:absolute;left:6px;top:6px;bottom:-6px;width:2px;background:var(--line);}
-.tl li:last-child::before{display:none;}
-.tl li .b{position:absolute;left:0;top:4px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #22a559;}
-.tl li.r .b{border-color:#b4232b;}
-.tl li .tm{color:var(--muted);font-size:12px;}
-.letter-paper{background:#fff;padding:44px 48px;border:1px solid var(--line);font-family:'Times New Roman',Times,serif;color:#111;line-height:1.6;position:relative;overflow:hidden;}
-.letter-paper .wm{position:absolute;inset:0;display:grid;place-items:center;font-size:56px;font-weight:700;color:rgba(226,0,26,.07);transform:rotate(-25deg);pointer-events:none;font-family:Poppins,sans-serif;}
-.letter-paper table td{padding:2px 8px 2px 0;vertical-align:top;}
-.search-wrap{position:relative;}
-.search-pop{position:absolute;left:0;right:0;top:100%;margin-top:6px;background:#fff;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.14);z-index:20;overflow:hidden;color:var(--ink);}
-.search-pop a{display:flex;gap:12px;align-items:center;padding:12px 16px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);}
-.search-pop a:hover{background:#fff6f7;}
-.chip{border:1px solid #d9dce5;background:#fff;border-radius:20px;padding:6px 14px;font-size:13px;font-weight:500;min-height:36px;}
-.chip.on{background:var(--red);border-color:var(--red);color:#fff;}
-.toc button{display:block;width:100%;text-align:left;border:none;background:none;padding:8px 10px;border-radius:8px;font-size:14px;color:var(--ink);}
-.toc button:hover{background:#fff6f7;color:var(--red-d);}
-.gstep{display:flex;gap:14px;}
-.gstep .num{width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;flex:none;}
+.nitem .d{width:8px;height:8px;border-radius:50%;margin-top:7px;background:transparent;}
+.nitem.unread .d{background:var(--red);}
+.nitem.unread .tx{font-weight:600;}
+.nitem .tm{font-size:.78rem;color:var(--muted);margin-top:2px;font-weight:400;}
+
+.toc{position:sticky;top:86px;}
+.toc a{display:block;padding:7px 10px;border-radius:8px;color:var(--ink-2);text-decoration:none;font-size:.9rem;}
+.toc a:hover{background:#fff6f7;color:var(--red-d);}
+.gsec{padding:24px 26px;border-top:1px solid var(--line-2);}
+.gsec:first-child{border-top:0;}
+.gsec p,.gsec li{max-width:68ch;}
+@media (max-width:640px){.gsec{padding:18px 16px;}.phead{padding:16px 16px 12px;}.pbody{padding:0 16px 16px;}.ftabs{padding:0 16px 12px;}}
+.steps{list-style:none;padding:0;margin:14px 0 0;counter-reset:s;}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:12px;margin-bottom:14px;}
+.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.82rem;margin-top:1px;}
+.steps li span{color:var(--muted);display:block;font-size:.88rem;}
+.tbl{width:100%;border-collapse:collapse;font-size:.88rem;}
+.tbl th{text-align:left;color:var(--muted);font-weight:600;font-size:.82rem;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);}
+.tbl td{padding:11px 12px 11px 0;border-bottom:1px solid var(--line-2);vertical-align:top;}
+.tbl ul{margin:0;padding-left:1rem;}
+.accordion-item{border-color:var(--line-2);}
+.accordion-button{font-weight:600;color:var(--ink);font-size:.92rem;}
 .accordion-button:not(.collapsed){background:#fff6f7;color:var(--red-d);box-shadow:none;}
 .accordion-button:focus{box-shadow:none;}
-.foot{color:var(--muted);font-size:12.5px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:32px;padding-top:16px;border-top:1px solid var(--line);}
-.member-row{display:grid;grid-template-columns:1fr 1.4fr auto;gap:10px;align-items:start;}
-@media (max-width:575.98px){.member-row{grid-template-columns:1fr;}.hero{padding:22px 20px;}.letter-paper{padding:26px 22px;}}
+
+.letter-paper{background:#fff;padding:44px 48px;border:1px solid var(--line);font-family:'Times New Roman',Times,serif;color:#111;line-height:1.65;position:relative;overflow:hidden;}
+.letter-paper .wm{position:absolute;inset:0;display:grid;place-items:center;font-size:56px;font-weight:700;color:rgba(226,0,26,.06);transform:rotate(-25deg);pointer-events:none;font-family:Poppins,sans-serif;}
+.letter-paper table td{padding:2px 10px 2px 0;vertical-align:top;}
+.letter-paper .sig{position:relative;text-align:right;margin-top:28px;}
+.letter-paper .stamp{position:absolute;right:150px;top:-14px;width:104px;height:104px;font-family:'Poppins',sans-serif;font-size:.76rem;}
+@media (max-width:640px){.letter-paper{padding:24px 18px;}.letter-paper .stamp{right:95px;width:82px;height:82px;font-size:.64rem;}}
+
+.toast{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;}
+.modal-content,.offcanvas{border:0;border-radius:14px;}
+.offcanvas{border-radius:0;}
 @media print{
   body *{visibility:hidden!important;}
   #printArea,#printArea *{visibility:visible!important;}
   #printArea{position:absolute;left:0;top:0;width:100%;}
 }
-:focus-visible{outline:2px solid var(--red);outline-offset:2px;}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}
-}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important;}}
 </style>
 </head>
 <body>
 <div id="app"></div>
-<div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3" id="toasts" style="z-index:2000" aria-live="polite" aria-atomic="true"></div>
+<div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3" id="toasts" style="z-index:2000;margin-bottom:64px" aria-live="polite" aria-atomic="true"></div>
 <div class="modal fade" id="successModal" tabindex="-1" aria-modal="true" role="dialog"><div class="modal-dialog modal-dialog-centered"><div class="modal-content" id="successBody"></div></div></div>
 <div class="modal fade" id="letterModal" tabindex="-1" aria-modal="true" role="dialog"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content" id="letterBody"></div></div></div>
 <div class="modal fade" id="sessionModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" aria-modal="true" role="dialog"><div class="modal-dialog modal-dialog-centered"><div class="modal-content" id="sessionBody"></div></div></div>
@@ -682,22 +797,53 @@ function fieldLabel(ty,k,vals,lang){
   return L(FIELDS[k].label,lang);
 }
 
+
+// Tambahan teks untuk tata letak gaya indextype2
+Object.assign(I18N.id,{
+  nav_apply_s:"Ajukan",nav_letters_s:"Suratku",nav_archive_s:"Arsip",nav_guide_s:"Panduan",
+  home_h1:"Surat apa yang kamu perlukan?",
+  my_letters:"Suratku",see_all:"Lihat semua",new_letter:"Buat surat baru",all_types_link:"Lihat semua jenis surat",
+  first_time:"Baru pertama kali mengajukan surat?",guide_link:"Baca panduan singkat",
+  tab_all:"Semua",tab_process:"Diproses",tab_approved:"Disetujui",tab_rejected:"Perlu revisi",
+  empty_filter:"Tidak ada surat dengan status ini.",
+  now_at:"Sekarang: {stage}",ready:"Sudah terbit dan siap diunduh",returned:"Dikembalikan untuk direvisi",
+  eta_short:"Perkiraan selesai {date}",submitted_on:"diajukan {date}",btn_fix:"Perbaiki",
+  grp_popular:"Paling sering diajukan",grp_other:"Jenis surat lainnya",
+  prepare:"Siapkan",team_ok:"Bisa untuk satu tim",back_letters:"Kembali ke Suratku",
+  prep_title:"Siapkan dulu",prep_note:"Centang untuk memastikan semuanya sudah ada. Berkas: .pdf, .jpg, atau .jpeg, maksimal 5 MB.",
+  details_note:"Isi sesuai dokumen pendukungmu. Kolom akan menyesuaikan pilihan keperluanmu.",
+  here:"Sekarang di sini",returned_here:"Dikembalikan dari sini",pending:"Belum",
+  route_title:"Posisi surat",stamp:"Disetujui",email_badge:"Email",
+  fstep1:"Isi data",fstep2:"Periksa",fstep3:"Terkirim"
+});
+Object.assign(I18N.en,{
+  nav_apply_s:"Request",nav_letters_s:"My letters",nav_archive_s:"Archive",nav_guide_s:"Guide",
+  home_h1:"Which letter do you need?",
+  my_letters:"My letters",see_all:"See all",new_letter:"Start a new letter",all_types_link:"See all letter types",
+  first_time:"First time requesting a letter?",guide_link:"Read the short guide",
+  tab_all:"All",tab_process:"In progress",tab_approved:"Approved",tab_rejected:"Needs revision",
+  empty_filter:"No letters with this status.",
+  now_at:"Now: {stage}",ready:"Issued and ready to download",returned:"Returned for revision",
+  eta_short:"Ready by {date}",submitted_on:"submitted {date}",btn_fix:"Fix",
+  grp_popular:"Most requested",grp_other:"Other letter types",
+  prepare:"Prepare",team_ok:"Can cover a team",back_letters:"Back to My letters",
+  prep_title:"Prepare first",prep_note:"Tick each item to make sure you have it. Files: .pdf, .jpg or .jpeg, up to 5 MB.",
+  details_note:"Fill these in to match your supporting documents. Fields adapt to your selection.",
+  here:"It's here now",returned_here:"Returned from here",pending:"Not yet",
+  route_title:"Where your letter is",stamp:"Approved",email_badge:"Email",
+  fstep1:"Fill in",fstep2:"Check",fstep3:"Sent"
+});
+
 const OPEN_H=8,CLOSE_H=16;
 const LS_KEY="toss_proto_v2";
 const DEFAULT_STATE={lang:"id",letters:[],notifs:[],drafts:{},email:true,auto:false,seeded:false,lastRoute:"#/home",loggedIn:true,sessionExpiresAt:null,rememberMe:true,account:"primary"};
 let state=JSON.parse(JSON.stringify(DEFAULT_STATE));
-let F=null,LF={status:"all",q:"",type:""},NF="all",submitting=false,autoTimer=null,sessionTimer=null,lastSubmitSig="",lastSubmitAt=0;
+let F=null,LF={status:"all",q:"",type:""},HF="all",NF="all",submitting=false,autoTimer=null,sessionTimer=null,lastSubmitSig="",lastSubmitAt=0;
 
 const NotifAPI={
   baseUrl:"/api/notifications",
-  send(n){
-    const payload={id:n.id,at:n.at,k:n.k,letterId:n.letterId||null,stage:n.stage||null,read:!!n.read,email:!!n.email};
-    return Promise.resolve({ok:true,endpoint:"POST "+this.baseUrl+"/send",payload});
-  },
-  readAll(studentId){
-    const payload={studentId:studentId||STUDENT.nim};
-    return Promise.resolve({ok:true,endpoint:"POST "+this.baseUrl+"/read-all",payload});
-  }
+  send(n){return Promise.resolve({ok:true,endpoint:"POST "+this.baseUrl+"/send",payload:{id:n.id,at:n.at,k:n.k,letterId:n.letterId||null,stage:n.stage||null,read:!!n.read,email:!!n.email}});},
+  readAll(studentId){return Promise.resolve({ok:true,endpoint:"POST "+this.baseUrl+"/read-all",payload:{studentId:studentId||STUDENT.nim}});}
 };
 
 function load(){try{const s=JSON.parse(localStorage.getItem(LS_KEY)||"null");if(s)state=Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)),s);}catch(e){}}
@@ -717,12 +863,15 @@ function addWorkDays(from,n){const d=new Date(from);let c=0;while(c<n){d.setDate
 function etaFrom(base,ty){return addWorkDays(nextWorkStart(base),ty.sla[1]);}
 function etaOf(l){return l.status==="approved"&&l.issuedAt?new Date(l.issuedAt):etaFrom(l.baseAt||l.createdAt,typeOf(l.type));}
 function loc(){return state.lang==="id"?"id-ID":"en-GB";}
-function fmtDate(d,withDay){d=new Date(d);return d.toLocaleDateString(loc(),withDay?{weekday:"long",day:"numeric",month:"long",year:"numeric"}:{day:"numeric",month:"short",year:"numeric"});}
-function fmtDT(d){d=new Date(d);return d.toLocaleDateString(loc(),{day:"numeric",month:"short",year:"numeric"})+", "+d.toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit"});}
+function fmtDate(d,long){d=new Date(d);return d.toLocaleDateString(loc(),long?{weekday:"long",day:"numeric",month:"long",year:"numeric"}:{day:"numeric",month:"short",year:"numeric"});}
+function fmtDT(d){d=new Date(d);return d.toLocaleDateString(loc(),{day:"numeric",month:"short"})+", "+d.toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit"});}
 function ago(d){const m=Math.floor((Date.now()-new Date(d))/60000);if(m<1)return t("just_now");if(m<60)return t("min_ago",{n:m});if(m<1440)return t("hour_ago",{n:Math.floor(m/60)});return fmtDT(d);}
 function slaText(ty){return ty.sla[0]===ty.sla[1]?t("sla_one",{max:ty.sla[1]}):t("sla",{min:ty.sla[0],max:ty.sla[1]});}
-function statusPill(l){const m={process:["st-process","fa-hourglass-half","st_process"],approved:["st-approved","fa-circle-check","st_approved"],rejected:["st-rejected","fa-circle-exclamation","st_rejected"]}[l.status];return `<span class="pill ${m[0]}"><i class="fa-solid ${m[1]}"></i>${t(m[2])}</span>`;}
+function statusHTML(l){return `<span class="status s-${l.status}">${t("st_"+l.status)}</span>`;}
 function stageText(l){const s=stepsOf(l);if(l.status==="approved")return t("step_issued");return t("step_"+s[l.stage]);}
+function whereText(l){const s=stepsOf(l);if(l.status==="approved")return t("ready");if(l.status==="rejected")return t("returned");return t("now_at",{stage:t("step_"+s[l.stage])});}
+function order(l){return l.status==="rejected"?0:l.status==="process"?1:2;}
+function addDaysISO(d,n){const x=new Date(d.getTime()+n*864e5);return x.getFullYear()+"-"+pad(x.getMonth()+1)+"-"+pad(x.getDate());}
 
 function seed(){
   const now=new Date(),day=864e5;
@@ -735,7 +884,7 @@ function seed(){
   const l2={id:uid(),no:newNo(c2),type:"dispensasi",values:{purpose:"Mengikuti lomba UI/UX tingkat nasional",startDate:addDaysISO(now,6),endDate:addDaysISO(now,8),docLangId:"id",externalUrl:"https://contoh.com/lomba-ux"},members:[],file:{name:"poster-lomba.pdf",size:820000},createdAt:iso(c2),baseAt:iso(c2),stage:2,status:"process",reason:"",downloads:0,
     history:[{at:iso(c2),k:"submitted"},{at:plus(c2,2),k:"stage",stage:"verify"}]};
   const l3={id:uid(),no:newNo(c3),type:"magang",values:{institution:"PT Contoh Digital",institutionAddress:"",recipient:"Tim HR",topic:"Product Design",division:"",startDate:addDaysISO(now,20),endDate:addDaysISO(now,110),docLang:"id"},members:[],file:null,createdAt:iso(c3),baseAt:iso(c3),stage:1,status:"rejected",
-    reason:"Alamat instansi tujuan belum diisi dan penerima surat terlalu umum. Lengkapi alamat kantor dan tulis jabatan penerima, misalnya \"HR Manager\".",downloads:0,
+    reason:"Alamat instansi tujuan belum diisi dan penerima surat terlalu umum. Lengkapi alamat kantor dan tulis jabatan penerima, misalnya \"HR Manager\".",rejectReasons:["addr_incomplete"],downloads:0,
     history:[{at:iso(c3),k:"submitted"},{at:plus(c3,4),k:"rejected",reason:"Alamat instansi belum diisi"}]};
   state.letters=[l2,l3,l1];
   state.notifs=[
@@ -745,26 +894,19 @@ function seed(){
   ];
   state.seeded=true;save();
 }
-function addDaysISO(d,n){const x=new Date(d.getTime()+n*864e5);return x.getFullYear()+"-"+pad(x.getMonth()+1)+"-"+pad(x.getDate());}
 
 function notify(l,k,extra){
   const n=Object.assign({id:uid(),at:new Date().toISOString(),k,letterId:l?l.id:null,read:false,email:state.email},extra||{});
   state.notifs.unshift(n);state.notifs=state.notifs.slice(0,60);save();
   NotifAPI.send(n);
-  toast(nText(n),nIcon(n).i);updateBadges();
+  toast(nText(n));updateBadges();
 }
-function markAllNotifsRead(){
-  state.notifs.forEach(n=>n.read=true);save();
-  NotifAPI.readAll(STUDENT.nim);
-  updateBadges();
-}
+function markAllNotifsRead(){state.notifs.forEach(n=>n.read=true);save();NotifAPI.readAll(STUDENT.nim);updateBadges();}
 function nText(n){
   if(n.k==="cs")return t("n_cs",{no:n.no});
   const l=state.letters.find(x=>x.id===n.letterId);
   return t("n_"+n.k,{no:l?l.no:"-",type:l?L(typeOf(l.type).name):"",stage:n.stage?t("step_"+n.stage):""});
 }
-function nIcon(n){return {submitted:{i:"fa-paper-plane",c:"#2563eb",b:"#e0ebff"},stage:{i:"fa-forward-step",c:"#8a6200",b:"#fff4d6"},approved:{i:"fa-circle-check",c:"#16703a",b:"#dcf5e3"},rejected:{i:"fa-circle-exclamation",c:"#b4232b",b:"#fde2e4"},resubmitted:{i:"fa-rotate",c:"#2563eb",b:"#e0ebff"},cs:{i:"fa-headset",c:"#6d28d9",b:"#ede4ff"}}[n.k]||{i:"fa-bell",c:"#444",b:"#eee"};}
-
 function approveStage(l){
   const s=stepsOf(l);const now=new Date().toISOString();
   l.history.push({at:now,k:"stage",stage:s[l.stage]});
@@ -781,24 +923,18 @@ function rejectLetter(l,reason,reasons){
 
 function toast(msg,icon){
   const box=document.getElementById("toasts");
-  const el=document.createElement("div");
-  el.className="toast align-items-center border-0 shadow";el.setAttribute("role","status");
-  el.innerHTML=`<div class="d-flex"><div class="toast-body"><i class="fa-solid ${icon||"fa-bell"} me-2" style="color:var(--red)"></i>${msg}</div><button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast"></button></div>`;
   while(box.children.length>=3)box.firstElementChild.remove();
+  const el=document.createElement("div");
+  el.className="toast align-items-center shadow";el.setAttribute("role","status");
+  el.innerHTML=`<div class="d-flex"><div class="toast-body"><i class="fa-solid ${icon||"fa-bell"} me-2" style="color:var(--red)"></i>${msg}</div><button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button></div>`;
   box.appendChild(el);const ts=new bootstrap.Toast(el,{delay:4500});ts.show();el.addEventListener("hidden.bs.toast",()=>el.remove());
 }
 
-function langSwitch(){return `<div class="lang-sw" role="group" aria-label="${t("menu")}"><button data-lang="id" class="${state.lang==="id"?"on":""}">ID</button><button data-lang="en" class="${state.lang==="en"?"on":""}">EN</button></div>`;}
+function langSwitch(){return `<div class="lang" role="group" aria-label="Bahasa / Language"><button data-lang="id" class="${state.lang==="id"?"on":""}" aria-pressed="${state.lang==="id"}">ID</button><button data-lang="en" class="${state.lang==="en"?"on":""}" aria-pressed="${state.lang==="en"}">EN</button></div>`;}
 function bindLang(){document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{state.lang=b.dataset.lang;document.documentElement.lang=state.lang;save();if(state.loggedIn)renderShell();route();});}
 
-function ensureSessionExpiry(){
-  if(!state.sessionExpiresAt||state.sessionExpiresAt<Date.now())state.sessionExpiresAt=Date.now()+30*60*1000;
-}
-function extendSession(){
-  state.sessionExpiresAt=Date.now()+30*60*1000;save();
-  updateSessionBanner();
-  toast(t("session_extended"),"fa-clock");
-}
+function ensureSessionExpiry(){if(!state.sessionExpiresAt||state.sessionExpiresAt<Date.now())state.sessionExpiresAt=Date.now()+30*60*1000;}
+function extendSession(){state.sessionExpiresAt=Date.now()+30*60*1000;save();updateSessionBanner();toast(t("session_extended"),"fa-clock");}
 function updateSessionBanner(){
   const el=document.getElementById("sessionWarn");if(!el)return;
   if(!state.loggedIn||!state.sessionExpiresAt){el.style.display="none";return;}
@@ -808,11 +944,8 @@ function updateSessionBanner(){
     const mins=Math.max(1,Math.ceil(rem/60000));
     el.innerHTML=`<i class="fa-regular fa-clock"></i><span>${t("session_warn",{n:mins})}</span><button type="button" class="btn btn-link btn-sm p-0 ms-1 fw-semibold" id="btnExtendSess" style="font-size:12px">${t("session_extend")}</button>`;
     el.style.display="inline-flex";
-    const btn=document.getElementById("btnExtendSess");
-    if(btn)btn.onclick=extendSession;
-  }else{
-    el.style.display="none";
-  }
+    const btn=document.getElementById("btnExtendSess");if(btn)btn.onclick=extendSession;
+  }else el.style.display="none";
 }
 function triggerSessionExpired(){
   if(!state.loggedIn)return;
@@ -821,38 +954,23 @@ function triggerSessionExpired(){
   const body=document.getElementById("sessionBody");
   if(body){
     body.innerHTML=`<div class="modal-body text-center p-4">
-      <div class="mx-auto mb-3" style="width:60px;height:60px;border-radius:50%;background:#fff4d6;color:#8a6200;display:grid;place-items:center;font-size:26px"><i class="fa-solid fa-clock-rotate-left"></i></div>
-      <h2 class="h5">${t("session_end_title")}</h2>
+      <div class="mx-auto mb-3" style="width:60px;height:60px;border-radius:50%;background:var(--amber-bg);color:var(--amber);display:grid;place-items:center;font-size:26px"><i class="fa-solid fa-clock-rotate-left"></i></div>
+      <h2 class="h2 mb-2">${t("session_end_title")}</h2>
       <p class="small muted mb-4">${t("session_end_body")}</p>
-      <button type="button" class="btn btn-red w-100" id="btnReLogin" data-bs-dismiss="modal">${t("session_end_btn")}</button>
+      <button type="button" class="btn-main w-100" id="btnReLogin" data-bs-dismiss="modal">${t("session_end_btn")}</button>
     </div>`;
-    const m=bootstrap.Modal.getOrCreateInstance(document.getElementById("sessionModal"));
-    m.show();
+    bootstrap.Modal.getOrCreateInstance(document.getElementById("sessionModal")).show();
     document.getElementById("btnReLogin").onclick=()=>{location.hash="#/login";route();};
-  }else{
-    location.hash="#/login";route();
-  }
+  }else{location.hash="#/login";route();}
 }
-function startSessionTimer(){
-  if(sessionTimer){clearInterval(sessionTimer);sessionTimer=null;}
-  if(!state.loggedIn)return;
-  ensureSessionExpiry();
-  updateSessionBanner();
-  sessionTimer=setInterval(updateSessionBanner,10000);
-}
-function demoLogout(){
-  if(F)saveDraft();
-  state.loggedIn=false;save();
-  if(sessionTimer){clearInterval(sessionTimer);sessionTimer=null;}
-  location.hash="#/login";
-  route();
-}
+function startSessionTimer(){if(sessionTimer){clearInterval(sessionTimer);sessionTimer=null;}if(!state.loggedIn)return;ensureSessionExpiry();updateSessionBanner();sessionTimer=setInterval(updateSessionBanner,10000);}
+function demoLogout(){if(F)saveDraft();state.loggedIn=false;save();if(sessionTimer){clearInterval(sessionTimer);sessionTimer=null;}location.hash="#/login";route();}
 
 function tossLogoSvg(onDark,h){
   const tx=onDark?"#ffffff":"#1a1d24";
   const b1=onDark?"#ffffff":"#e21b22",b2=onDark?"#ffffff":"#d3171f",b3=onDark?"#ffffff":"#bc131b",b4=onDark?"#ffffff":"#a81018";
   const arc=onDark?"rgba(255,255,255,0.78)":"#6b7076";
-  const ht=h||30;
+  const ht=h||28;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 50" height="${ht}" role="img" aria-label="TOSS" style="display:block;width:auto">
     <path d="M8 14 H36 M22 14 V41" fill="none" stroke="${tx}" stroke-width="3.6" stroke-linecap="round"/>
     <rect x="40" y="13" width="6.2" height="14.5" rx="3.1" fill="${b1}"/>
@@ -868,177 +986,133 @@ function tossLogoSvg(onDark,h){
 function viewLogin(){
   disposeTips();
   document.title=t("login_title")+" | TOSS";
-  document.body.classList.remove("nav-open");
   document.getElementById("app").innerHTML=`
   <div class="min-vh-100 d-flex flex-column justify-content-center align-items-center p-3">
     <div class="w-100" style="max-width:440px">
       <div class="d-flex justify-content-between align-items-center mb-3">
-        <div class="d-flex align-items-center gap-2">${tossLogoSvg(false,34)}<span class="small muted d-none d-sm-inline">· ${t("tagline")}</span></div>
+        <div class="d-flex align-items-center gap-2">${tossLogoSvg(false,32)}<span class="small muted d-none d-sm-inline">· ${t("tagline")}</span></div>
         ${langSwitch()}
       </div>
-      <div class="card-x p-4 shadow-sm">
-        <h1 class="h4 mb-1">${t("login_title")}</h1>
+      <div class="panel p-4 shadow-sm">
+        <h1 class="h2 mb-1">${t("login_title")}</h1>
         <p class="small muted mb-3">${t("login_sub")}</p>
         <form id="loginForm" novalidate>
           <div class="mb-3">
-            <label class="form-label fw-semibold" for="loginAcc">${t("login_account")}</label>
+            <label class="form-label" for="loginAcc">${t("login_account")}</label>
             <select class="form-select" id="loginAcc">
               <option value="primary" ${state.account==="primary"?"selected":""}>${esc(STUDENT.name)} (${esc(STUDENT.email)})</option>
               <option value="other" ${state.account==="other"?"selected":""}>${t("login_acc_other")}</option>
             </select>
           </div>
           <div class="mb-3">
-            <label class="form-label fw-semibold" for="loginPwd">${t("login_password")}</label>
+            <label class="form-label" for="loginPwd">${t("login_password")}</label>
             <div class="input-group">
               <input type="password" class="form-control" id="loginPwd" value="••••••••" autocomplete="current-password" required>
-              <button type="button" class="btn btn-soft" id="togglePwd" aria-label="${esc(t("login_show_pwd"))}" title="${esc(t("login_show_pwd"))}"><i class="fa-regular fa-eye"></i></button>
+              <button type="button" class="btn-line" id="togglePwd" aria-label="${esc(t("login_show_pwd"))}" title="${esc(t("login_show_pwd"))}"><i class="fa-regular fa-eye"></i></button>
             </div>
           </div>
           <div class="form-check mb-3">
             <input class="form-check-input" type="checkbox" id="loginRem" ${state.rememberMe?"checked":""}>
             <label class="form-check-label small" for="loginRem">${t("login_remember")}</label>
           </div>
-          <button type="submit" class="btn btn-red w-100 mb-3"><i class="fa-solid fa-right-to-bracket me-2"></i>${t("login_btn")}</button>
-          <div class="text-center mb-3"><button type="button" class="btn btn-link btn-sm p-0" id="loginForgot">${t("login_forgot")}</button></div>
+          <button type="submit" class="btn-main w-100 mb-3"><i class="fa-solid fa-right-to-bracket"></i>${t("login_btn")}</button>
+          <div class="text-center mb-3"><button type="button" class="linkbtn small" id="loginForgot">${t("login_forgot")}</button></div>
         </form>
-        <div class="infobox small"><i class="fa-solid fa-circle-info me-2"></i>${t("login_sim_note")}</div>
+        <div class="info-line small"><i class="fa-solid fa-circle-info me-2"></i>${t("login_sim_note")}</div>
       </div>
     </div>
   </div>`;
   bindLang();
-  const pwd=document.getElementById("loginPwd");
-  const tog=document.getElementById("togglePwd");
-  tog.onclick=()=>{
-    const show=pwd.type==="password";
-    pwd.type=show?"text":"password";
-    tog.innerHTML=`<i class="fa-regular ${show?"fa-eye-slash":"fa-eye"}"></i>`;
-    const lbl=show?t("login_hide_pwd"):t("login_show_pwd");
-    tog.setAttribute("aria-label",lbl);tog.setAttribute("title",lbl);
-  };
+  const pwd=document.getElementById("loginPwd"),tog=document.getElementById("togglePwd");
+  tog.onclick=()=>{const show=pwd.type==="password";pwd.type=show?"text":"password";tog.innerHTML=`<i class="fa-regular ${show?"fa-eye-slash":"fa-eye"}"></i>`;const lbl=show?t("login_hide_pwd"):t("login_show_pwd");tog.setAttribute("aria-label",lbl);tog.setAttribute("title",lbl);};
   document.getElementById("loginForgot").onclick=openHelp;
   document.getElementById("loginForm").onsubmit=e=>{
     e.preventDefault();
     state.account=document.getElementById("loginAcc").value;
     state.rememberMe=document.getElementById("loginRem").checked;
-    state.loggedIn=true;
-    state.sessionExpiresAt=Date.now()+30*60*1000;
-    save();
+    state.loggedIn=true;state.sessionExpiresAt=Date.now()+30*60*1000;save();
     const target=state.lastRoute&&state.lastRoute!=="#/login"?state.lastRoute:"#/home";
-    renderShell();
-    startSessionTimer();
-    location.hash=target;
-    route();
+    renderShell();startSessionTimer();location.hash=target;route();
   };
 }
 
+const NAV=[["home","fa-house","nav_home","nav_home"],["apply","fa-file-pen","nav_apply","nav_apply_s"],["letters","fa-folder-open","nav_letters","nav_letters_s"],["archive","fa-box-archive","nav_archive","nav_archive_s"],["guide","fa-book-open","nav_guide","nav_guide_s"]];
 function renderShell(){
   disposeTips();
   const initials=STUDENT.name.split(" ").map(x=>x[0]).slice(0,2).join("");
   document.getElementById("app").innerHTML=`
-  <div class="backdrop" id="backdrop"></div>
-  <aside class="side" id="side">
-    <a class="brand" href="#/home"><div><div class="logo">${tossLogoSvg(true,26)}</div><small>${t("tagline")}</small></div></a>
-    <nav aria-label="${esc(t("menu"))}">
-      <div class="sec">${t("menu")}</div>
-      <a class="item" data-nav="home" href="#/home"><i class="fa-solid fa-house" aria-hidden="true"></i>${t("nav_home")}</a>
-      <a class="item" data-nav="apply" href="#/apply"><i class="fa-solid fa-file-circle-plus" aria-hidden="true"></i>${t("nav_apply")}</a>
-      <a class="item" data-nav="letters" href="#/letters"><i class="fa-solid fa-list-check" aria-hidden="true"></i>${t("nav_letters")}<span class="cnt" id="cntProc"></span></a>
-      <a class="item" data-nav="archive" href="#/archive"><i class="fa-solid fa-box-archive" aria-hidden="true"></i>${t("nav_archive")}</a>
-      <a class="item" data-nav="notifications" href="#/notifications"><i class="fa-solid fa-bell" aria-hidden="true"></i>${t("nav_notif")}<span class="cnt" id="cntNotif"></span></a>
-      <a class="item" data-nav="guide" href="#/guide"><i class="fa-solid fa-book-open" aria-hidden="true"></i>${t("nav_guide")}</a>
-      <a class="item" data-nav="about" href="#/about"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>${t("nav_about")}</a>
-    </nav>
-    <div class="side-foot"><i class="fa-regular fa-clock me-1" aria-hidden="true"></i>${t("side_hours")}</div>
-  </aside>
-  <header class="top">
-    <button class="icon-btn d-lg-none" id="burger" aria-label="Menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
-    <h1 class="ttl" id="pageTitle"></h1>
-    <div class="ms-auto d-flex align-items-center gap-2">
-      <span class="pill st-process" id="sessionWarn" style="display:none" role="status" aria-live="polite"></span>
+  <header class="bar"><div class="wrap">
+    <a class="wordmark" href="#/home" aria-label="TOSS, ${esc(t("nav_home"))}">${tossLogoSvg(false,28)}</a>
+    <nav class="tabs" aria-label="Menu">${NAV.map(([k,ic,lb])=>`<a href="#/${k}" data-nav="${k}">${t(lb)}${k==="letters"?`<span class="count" data-cnt="proc"></span>`:""}</a>`).join("")}</nav>
+    <div class="tools">
+      <span class="pill st-process d-none d-md-inline-flex" id="sessionWarn" style="display:none!important"></span>
       ${langSwitch()}
-      <button class="icon-btn" id="bellBtn" aria-label="${esc(t("nav_notif"))}"><i class="fa-regular fa-bell" aria-hidden="true"></i><span class="dotc" id="bellCnt" style="display:none"></span></button>
+      <button class="ibtn" id="bellBtn" aria-label="${esc(t("nav_notif"))}"><i class="fa-regular fa-bell"></i><span class="count" data-cnt="notif"></span></button>
+      <button class="ibtn" id="helpBtn" aria-label="${esc(t("help"))}"><i class="fa-regular fa-circle-question"></i><span class="help-label">${t("help")}</span></button>
       <div class="dropdown">
-        <button class="prof" data-bs-toggle="dropdown" aria-expanded="false" aria-label="${esc(STUDENT.name)}"><span class="av">${esc(initials)}</span><span class="d-none d-md-inline text-start small lh-sm"><b>${esc(STUDENT.name)}</b><br><span class="muted">${STUDENT.nim}</span></span><i class="fa-solid fa-chevron-down small muted d-none d-md-inline" aria-hidden="true"></i></button>
-        <ul class="dropdown-menu dropdown-menu-end shadow border-0">
-          <li class="px-3 py-2 small"><b>${esc(STUDENT.name)}</b><br><span class="muted">${STUDENT.nim} · ${esc(L(STUDENT.prodi))}</span></li>
-          <li><hr class="dropdown-divider my-1"></li>
-          <li><button class="dropdown-item small text-danger" id="btnDemoLogout" type="button"><i class="fa-solid fa-right-from-bracket me-2" aria-hidden="true"></i>${t("demo_logout")}</button></li>
+        <button class="who" data-bs-toggle="dropdown" aria-expanded="false" aria-label="${esc(STUDENT.name)}"><span class="av">${esc(initials)}</span></button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li class="px-3 py-2"><b>${esc(STUDENT.name)}</b><div class="small muted">${STUDENT.nim}<br>${esc(L(STUDENT.prodi))}</div></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="#/notifications"><i class="fa-regular fa-bell me-2"></i>${t("nav_notif")}</a></li>
+          <li><a class="dropdown-item" href="#/about"><i class="fa-solid fa-circle-info me-2"></i>${t("nav_about")}</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><button type="button" class="dropdown-item text-danger" id="btnDemoLogout"><i class="fa-solid fa-right-from-bracket me-2"></i>${t("demo_logout")}</button></li>
         </ul>
       </div>
     </div>
-  </header>
-  <div class="notif-panel" id="notifPanel" role="region" aria-label="${esc(t("nav_notif"))}"></div>
-  <main class="main"><div id="view"></div>
-    <div class="foot"><span>${t("footer_left")}</span><span><button class="btn btn-link btn-sm p-0" id="footHelp"><i class="fa-solid fa-headset me-1" aria-hidden="true"></i>${t("footer_help")}</button> · ${t("side_hours")}</span></div>
-  </main>
-  <button class="btn btn-red fab" id="fabHelp" aria-label="${esc(t("help_title"))}"><i class="fa-solid fa-headset me-2" aria-hidden="true"></i><span class="fab-t">${t("help_title")}</span></button>`;
+  </div></header>
+  <div class="notif-panel" id="notifPanel" role="dialog" aria-label="${esc(t("nav_notif"))}"></div>
+  <main><div class="wrap" id="view"></div></main>
+  <footer class="foot"><div class="wrap">${t("footer")} <a href="#/about">${t("nav_about")}</a></div></footer>
+  <nav class="bottom-tabs" aria-label="Menu">${NAV.map(([k,ic,lb,sh])=>`<a href="#/${k}" data-nav="${k}"><i class="fa-solid ${ic}"></i>${t(sh)}${k==="letters"?`<span class="count" data-cnt="proc"></span>`:""}</a>`).join("")}</nav>`;
   bindLang();
-  document.getElementById("burger").onclick=()=>document.body.classList.toggle("nav-open");
-  document.getElementById("backdrop").onclick=()=>document.body.classList.remove("nav-open");
   document.getElementById("bellBtn").onclick=e=>{e.stopPropagation();toggleNotifPanel();};
-  document.getElementById("fabHelp").onclick=openHelp;
-  document.getElementById("footHelp").onclick=openHelp;
+  document.getElementById("helpBtn").onclick=openHelp;
   document.getElementById("btnDemoLogout").onclick=demoLogout;
-  updateBadges();
-  updateSessionBanner();
+  updateBadges();updateSessionBanner();
 }
 
 function updateBadges(){
-  const proc=state.letters.filter(l=>l.status==="process").length;
+  const proc=state.letters.filter(l=>l.status!=="approved").length;
   const unread=state.notifs.filter(n=>!n.read).length;
-  const a=document.getElementById("cntProc"),b=document.getElementById("cntNotif"),c=document.getElementById("bellCnt");
-  if(a){a.textContent=proc;a.style.display=proc?"":"none";}
-  if(b){b.textContent=unread;b.style.display=unread?"":"none";}
-  if(c){c.textContent=unread;c.style.display=unread?"":"none";}
+  document.querySelectorAll("[data-cnt]").forEach(el=>{const v=el.dataset.cnt==="proc"?proc:unread;el.textContent=v;el.style.display=v?"":"none";});
 }
 
 function toggleNotifPanel(force){
   const p=document.getElementById("notifPanel");if(!p)return;
   const open=force!==undefined?force:!p.classList.contains("open");
   if(open){
-    const list=state.notifs.slice(0,8);
-    p.innerHTML=`<div class="d-flex justify-content-between align-items-center px-3 py-3 border-bottom"><b>${t("nav_notif")}</b><button class="btn btn-link btn-sm p-0" id="npRead">${t("mark_read")}</button></div>
-      ${list.length?list.map(nItem).join(""):`<div class="p-4 text-center muted small">${t("notif_empty")}</div>`}
-      <a href="#/notifications" class="d-block text-center py-3 small fw-semibold" id="npAll">${t("view_all_notif")}</a>`;
+    const list=state.notifs.slice(0,7);
+    p.innerHTML=`<div class="d-flex justify-content-between align-items-center px-3 py-3"><b>${t("nav_notif")}</b><button class="linkbtn small" id="npRead">${t("mark_read")}</button></div>
+      ${list.length?list.map(nItem).join(""):`<div class="px-3 pb-4 muted small">${t("notif_empty")}</div>`}
+      <div class="px-3 py-3 border-top"><a href="#/notifications" class="small fw-semibold">${t("view_all_notif")}</a></div>`;
     p.querySelector("#npRead").onclick=e=>{e.stopPropagation();markAllNotifsRead();toggleNotifPanel(true);};
     bindNItems(p);
   }
   p.classList.toggle("open",open);
 }
-function nItem(n){const ic=nIcon(n);return `<div class="nitem ${n.read?"":"unread"}" data-nid="${n.id}" tabindex="0" role="button"><div class="nic" style="background:${ic.b};color:${ic.c}"><i class="fa-solid ${ic.i}" aria-hidden="true"></i></div><div class="flex-grow-1"><div>${esc(nText(n))}</div><div class="tm d-flex flex-wrap align-items-center gap-1 mt-1"><span>${ago(n.at)}</span>${n.email?`<span class="pill pill-grey" style="font-size:11px;padding:1px 8px"><i class="fa-regular fa-envelope" aria-hidden="true"></i>${t("email_sent")}</span>`:""}</div></div>${n.read?"":`<span class="mt-1" style="width:8px;height:8px;border-radius:50%;background:var(--red);flex:none" aria-label="${esc(t("nf_unread"))}"></span>`}</div>`;}
-function bindNItems(root){
-  const act=el=>{const n=state.notifs.find(x=>x.id===el.dataset.nid);if(!n)return;n.read=true;save();updateBadges();toggleNotifPanel(false);if(n.letterId)location.hash="#/letters/"+n.letterId;else route();};
-  root.querySelectorAll("[data-nid]").forEach(el=>{
-    el.onclick=()=>act(el);
-    el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();act(el);}};
-  });
-}
+function nItem(n){return `<div class="nitem ${n.read?"":"unread"}" data-nid="${n.id}" tabindex="0" role="button"><span class="d"></span><div><div class="tx">${esc(nText(n))}</div><div class="tm d-flex flex-wrap align-items-center gap-2">${ago(n.at)}${n.email?`<span class="pill pill-grey" style="font-size:11px;padding:1px 7px"><i class="fa-regular fa-envelope"></i>${t("email_badge")}</span>`:""}</div></div></div>`;}
+function bindNItems(root){root.querySelectorAll("[data-nid]").forEach(el=>{const go=()=>{const n=state.notifs.find(x=>x.id===el.dataset.nid);if(!n)return;n.read=true;save();updateBadges();toggleNotifPanel(false);if(n.letterId)location.hash="#/letters/"+n.letterId;else route();};el.onclick=go;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}};});}
 document.addEventListener("click",e=>{const p=document.getElementById("notifPanel");if(p&&p.classList.contains("open")&&!e.target.closest("#notifPanel")&&!e.target.closest("#bellBtn"))p.classList.remove("open");});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")toggleNotifPanel(false);});
 
 function disposeTips(){document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el=>{const i=bootstrap.Tooltip.getInstance(el);if(i)i.dispose();});document.querySelectorAll(".tooltip").forEach(x=>x.remove());}
 function initTips(){document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el=>bootstrap.Tooltip.getOrCreateInstance(el,{trigger:"hover focus click"}));}
 
-function setView(title,html){
-  document.getElementById("pageTitle").textContent=title;
-  document.title=title+" | TOSS";
-  document.getElementById("view").innerHTML=html;
-}
-function setActive(k){document.querySelectorAll("[data-nav]").forEach(a=>{const on=a.dataset.nav===k;a.classList.toggle("active",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});}
+function setView(title,html){document.title=title+" | TOSS";document.getElementById("view").innerHTML=html;}
+function setActive(k){document.querySelectorAll("[data-nav]").forEach(a=>{const on=a.dataset.nav===k;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});}
 
 function route(){
-  disposeTips();
   const h=location.hash&&location.hash.startsWith("#/")?location.hash:"#/home";
   const p=h.slice(2).split("/");const p0=p[0]||"home";
-  if(!state.loggedIn||p0==="login"){
-    if(p0!=="login"){state.lastRoute=h;save();}
-    viewLogin();
-    return;
-  }
+  if(p0==="login"){viewLogin();return;}
+  if(!state.loggedIn){state.lastRoute=h;save();viewLogin();return;}
   if(!document.getElementById("view"))renderShell();
+  disposeTips();
   state.lastRoute=h;save();
-  document.body.classList.remove("nav-open");
-  const np=document.getElementById("notifPanel");if(np)np.classList.remove("open");
-  setActive(p0);
+  toggleNotifPanel(false);
+  setActive(p0==="notifications"||p0==="about"?"":p0);
   if(p0!=="apply"||!p[1])F=null;
   if(p0==="apply")p[1]?viewForm(p[1],p[2]==="rev"?p[3]:null):viewApply();
   else if(p0==="letters")p[1]?viewDetail(p[1]):viewLetters();
@@ -1050,104 +1124,97 @@ function route(){
   initTips();updateBadges();updateSessionBanner();
 }
 
+function miniRoute(l){
+  const s=stepsOf(l);
+  return `<div class="mroute" aria-hidden="true">${s.map((k,i)=>{let c="";if(l.status==="approved"||i<l.stage)c="done";else if(i===l.stage)c=l.status==="rejected"?"fail":"cur";return `<i class="${c}"></i>`;}).join("")}</div>`;
+}
+function letterRow(l){
+  const ty=typeOf(l.type);
+  const right=l.status==="rejected"?`<span class="fakebtn">${t("btn_fix")}</span>`:l.status==="process"?`<span class="small muted">${t("eta_short",{date:fmtDate(etaOf(l))})}</span>`:"";
+  return `<a class="lrow ${l.status==="rejected"?"attn":""}" href="#/letters/${l.id}">
+    <div><div class="t">${L(ty.name)}</div><div class="meta num">${l.no}, ${t("submitted_on",{date:fmtDate(l.createdAt)})}</div></div>
+    <div class="right">${statusHTML(l)}</div>
+    ${miniRoute(l)}
+    <div class="where">${whereText(l)}</div><div class="right">${right}</div>
+  </a>`;
+}
+function filterTabs(cur,attr){
+  const c=k=>k==="all"?state.letters.length:state.letters.filter(l=>l.status===k).length;
+  return [["all","tab_all"],["process","tab_process"],["approved","tab_approved"],["rejected","tab_rejected"]].map(([k,lb])=>`<button type="button" class="ftab ${cur===k?"on":""}" ${attr}="${k}" aria-pressed="${cur===k}">${t(lb)}<span class="n">${c(k)}</span></button>`).join("");
+}
+
 function viewHome(){
-  const ls=state.letters;
-  const c={a:ls.filter(l=>l.status==="approved").length,p:ls.filter(l=>l.status==="process").length,r:ls.filter(l=>l.status==="rejected").length};
   const pop=TYPES.filter(x=>x.popular);
-  const recent=ls.slice(0,5);
   setView(t("nav_home"),`
-  <div class="hero mb-4">
-    <div class="row g-3 align-items-center">
-      <div class="col-lg-7">
-        <h2 class="h3 mb-2">${t("hello",{name:esc(STUDENT.name.split(" ")[0])})}</h2>
-        <p class="mb-3">${t("home_sub")}</p>
-        <a href="#/apply" class="btn btn-white"><i class="fa-solid fa-plus me-2"></i>${t("btn_new")}</a>
-      </div>
-      <div class="col-lg-5">
-        <div class="search-wrap">
-          <div class="input-group input-group-lg"><span class="input-group-text bg-white border-0"><i class="fa-solid fa-magnifying-glass muted"></i></span><input id="typeSearch" class="form-control border-0" style="font-size:14px" placeholder="${esc(t("search_ph"))}" autocomplete="off"></div>
-          <div class="search-pop" id="searchPop" style="display:none"></div>
-        </div>
-      </div>
+  <h1 class="h1 mb-3">${t("home_h1")}</h1>
+  <div class="searchrow mb-4">
+    <div class="search">
+      <label for="typeSearch" class="visually-hidden">${t("search_ph")}</label>
+      <i class="fa-solid fa-magnifying-glass si" aria-hidden="true"></i>
+      <input id="typeSearch" class="form-control" placeholder="${esc(t("search_ph"))}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchPop">
+      <div class="spop" id="searchPop" role="listbox" style="display:none"></div>
     </div>
+    <a href="#/apply" class="btn-main"><i class="fa-solid fa-plus" aria-hidden="true"></i>${t("btn_new")}</a>
   </div>
-  ${c.r?`<div class="warnbox d-flex align-items-center gap-3 mb-4 flex-wrap"><i class="fa-solid fa-triangle-exclamation"></i><div class="flex-grow-1"><b>${t("action_needed")}:</b> ${t("action_needed_text",{n:c.r})}</div><a class="btn btn-sm btn-red" href="#/letters" data-filter="rejected">${t("btn_view")}</a></div>`:""}
-  <div class="row g-3 mb-4">
-    ${statCard("fa-hourglass-half","#fff4d6","#8a6200",c.p,t("stat_process"),"process")}
-    ${statCard("fa-circle-check","#dcf5e3","#16703a",c.a,t("stat_approved"),"approved")}
-    ${statCard("fa-circle-exclamation","#fde2e4","#b4232b",c.r,t("stat_rejected"),"rejected")}
-    ${statCard("fa-folder-open","#e0ebff","#2563eb",ls.length,t("stat_total"),"all")}
-  </div>
-  <div class="d-flex justify-content-between align-items-center mb-3"><h3 class="section-title">${t("popular")}</h3><a href="#/apply" class="small fw-semibold">${t("see_all_types")} <i class="fa-solid fa-arrow-right"></i></a></div>
-  <div class="row g-3 mb-4">${pop.map(ty=>`<div class="col-sm-6 col-xl-3"><a class="card-x svc" href="#/apply/${ty.id}"><div class="ic"><i class="fa-solid ${ty.icon}"></i></div><div class="nm">${L(ty.name)}</div><div class="ds">${L(ty.desc)}</div><div class="mt-auto small muted"><i class="fa-regular fa-clock me-1"></i>${slaText(ty)}${ty.team?` · <i class="fa-solid fa-users ms-1 me-1"></i>${t("team_badge")}`:""}</div></a></div>`).join("")}</div>
-  <div class="row g-3">
-    <div class="col-xl-8">
-      <div class="card-x p-3 p-md-4 h-100">
-        <div class="d-flex justify-content-between align-items-center mb-3"><h3 class="section-title">${t("recent")}</h3><a href="#/letters" class="small fw-semibold">${t("see_all")} <i class="fa-solid fa-arrow-right"></i></a></div>
-        ${lettersTable(recent,true)}
-      </div>
-    </div>
-    <div class="col-xl-4">
-      <div class="card-x p-3 p-md-4 mb-3">
-        <h3 class="section-title mb-2">${t("track_title")}</h3>
-        <div class="small muted mb-2">${t("track_hint")}</div>
-        <form id="trackForm" novalidate>
-          <div class="input-group">
-            <input class="form-control" id="trackInput" placeholder="TOSS-20261211-1234" aria-label="${esc(t("track_title"))}" autocomplete="off">
-            <button class="btn btn-red" type="submit">${t("track_btn")}</button>
-          </div>
-          <div class="invalid-feedback" id="trackErr"></div>
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <section class="panel mb-4" aria-labelledby="hMy">
+        <div class="phead"><h2 class="h2" id="hMy">${t("my_letters")}</h2><a href="#/letters" class="small fw-semibold">${t("see_all")}</a></div>
+        <div class="ftabs">${filterTabs(HF,"data-hf")}</div>
+        <div id="homeRows"></div>
+      </section>
+      <section class="panel p-3 p-md-4" aria-labelledby="hTrack">
+        <h2 class="h3 mb-1" id="hTrack"><i class="fa-solid fa-magnifying-glass-location me-2" style="color:var(--red)"></i>${t("track_title")}</h2>
+        <p class="small muted mb-2">${t("track_hint")}</p>
+        <form id="trackForm" class="d-flex flex-wrap gap-2" novalidate>
+          <input class="form-control" style="flex:1;min-width:200px" id="trackInput" placeholder="TOSS-20261211-1234" aria-label="${esc(t("track_title"))}" autocomplete="off">
+          <button type="submit" class="btn-main">${t("track_btn")}</button>
         </form>
-      </div>
-      <div class="card-x p-3 p-md-4 mb-3">
-        <h3 class="section-title mb-3">${t("quick_guide")}</h3>
-        ${[1,2,3,4].map(i=>`<div class="gstep mb-3"><div class="num">${i}</div><div><div class="fw-semibold">${t("qg"+i)}</div><div class="small muted">${t("qg"+i+"d")}</div></div></div>`).join("")}
-        <a href="#/guide" class="small fw-semibold">${t("full_guide")} <i class="fa-solid fa-arrow-right"></i></a>
-      </div>
-      <div class="infobox"><div class="fw-semibold mb-1"><i class="fa-regular fa-clock me-2"></i>${t("hours_title")}</div><div class="small">${t("hours_text")}</div></div>
+        <div id="trackMsg" class="small mt-2"></div>
+      </section>
+    </div>
+    <div class="col-lg-4">
+      <section class="panel mb-4" aria-labelledby="hNew">
+        <div class="phead"><h2 class="h2" id="hNew">${t("new_letter")}</h2></div>
+        <div class="tlist">${pop.map(ty=>`<a href="#/apply/${ty.id}">${L(ty.name)}<span>${slaText(ty)}</span></a>`).join("")}</div>
+        <div class="px-4 py-3 border-top"><a href="#/apply" class="small fw-semibold">${t("all_types_link")}</a></div>
+      </section>
+      <p class="small mb-4">${t("first_time")} <a href="#/guide">${t("guide_link")}</a>.</p>
+      <div class="note"><b>${t("hours_title")}.</b> ${t("hours_text")}</div>
     </div>
   </div>`);
-  const tf=document.getElementById("trackForm"),ti=document.getElementById("trackInput"),te=document.getElementById("trackErr");
-  if(tf){
-    ti.oninput=()=>{ti.classList.remove("is-invalid");te.textContent="";te.classList.remove("d-block");};
-    tf.onsubmit=e=>{
-      e.preventDefault();
-      const q=ti.value.trim().toLowerCase();
-      const hit=q?state.letters.find(l=>l.no.toLowerCase()===q):null;
-      if(hit){location.hash="#/letters/"+hit.id;return;}
-      ti.classList.add("is-invalid");te.textContent=t("track_notfound");te.classList.add("d-block");ti.focus();
-    };
-  }
+  const draw=()=>{const rows=state.letters.filter(l=>HF==="all"||l.status===HF).sort((a,b)=>order(a)-order(b)||new Date(b.createdAt)-new Date(a.createdAt)).slice(0,5);
+    document.getElementById("homeRows").innerHTML=rows.length?rows.map(letterRow).join(""):`<div class="empty">${state.letters.length?t("empty_filter"):t("empty_letters")}</div>`;};
+  draw();
+  document.querySelectorAll("[data-hf]").forEach(b=>b.onclick=()=>{HF=b.dataset.hf;document.querySelectorAll("[data-hf]").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b);});draw();});
   const inp=document.getElementById("typeSearch"),pop2=document.getElementById("searchPop");
-  const run=()=>{const q=inp.value.trim().toLowerCase();if(!q){pop2.style.display="none";return;}
-    const hits=TYPES.filter(ty=>(L(ty.name)+" "+L(ty.desc)+" "+ty.name.id+" "+ty.name.en).toLowerCase().includes(q));
-    pop2.innerHTML=hits.length?hits.map(ty=>`<a href="#/apply/${ty.id}"><i class="fa-solid ${ty.icon}" style="color:var(--red);width:20px"></i><div><div class="fw-semibold">${L(ty.name)}</div><div class="small muted">${L(ty.desc)}</div></div></a>`).join(""):`<div class="p-3 small muted">${t("no_type")} <a href="#/apply">${t("see_all_types")}</a></div>`;
-    pop2.style.display="block";};
+  const run=()=>{const q=inp.value.trim().toLowerCase();if(!q){pop2.style.display="none";inp.setAttribute("aria-expanded","false");return;}
+    const hits=TYPES.filter(ty=>(ty.name.id+" "+ty.name.en+" "+L(ty.desc)).toLowerCase().includes(q));
+    pop2.innerHTML=hits.length?hits.map((ty,i)=>`<a href="#/apply/${ty.id}" role="option" class="${i===0?"hl":""}"><div class="fw-semibold">${L(ty.name)}</div><div class="small muted">${L(ty.desc)}</div></a>`).join(""):`<div class="p-3 small muted">${t("no_type")}</div>`;
+    pop2.style.display="block";inp.setAttribute("aria-expanded","true");};
   inp.addEventListener("input",run);
-  inp.addEventListener("keydown",e=>{if(e.key==="Enter"){const a=pop2.querySelector("a[href^='#/apply/']");if(a)location.hash=a.getAttribute("href");}if(e.key==="Escape")pop2.style.display="none";});
-  document.querySelectorAll("[data-filter]").forEach(a=>a.addEventListener("click",()=>{LF.status=a.dataset.filter;}));
-}
-function statCard(ic,bg,fg,n,label,filter){return `<div class="col-6 col-lg-3"><a class="card-x stat" href="#/letters" data-filter="${filter}"><div class="ic" style="background:${bg};color:${fg}"><i class="fa-solid ${ic}"></i></div><div><div class="n">${n}</div><div class="l">${label}</div></div></a></div>`;}
-
-function lettersTable(rows,compact){
-  if(!rows.length)return `<div class="text-center py-5 muted"><i class="fa-regular fa-folder-open fa-2x mb-2 d-block"></i>${t("empty_letters")}<div class="mt-3"><a href="#/apply" class="btn btn-red btn-sm"><i class="fa-solid fa-plus me-1"></i>${t("btn_new")}</a></div></div>`;
-  const desk=`<div class="table-responsive d-none d-md-block"><table class="table table-x table-hover"><thead><tr><th>${t("col_no")}</th><th>${t("col_type")}</th>${compact?"":`<th>${t("col_purpose")}</th>`}<th>${t("col_status")}</th><th>${t("col_stage")}</th><th>${t("col_eta")}</th><th></th></tr></thead><tbody>
-    ${rows.map(l=>{const ty=typeOf(l.type);return `<tr><td class="text-nowrap"><div class="fw-semibold small">${l.no}</div><div class="small muted">${fmtDate(l.createdAt)}</div></td><td>${L(ty.name)}</td>${compact?"":`<td class="small" style="max-width:240px">${esc(purposeOf(l)||"—")}</td>`}<td>${statusPill(l)}</td><td class="small">${stageText(l)}</td><td class="small">${l.status==="rejected"?"—":fmtDate(etaOf(l))}</td><td class="text-end">${compact?`<a href="#/letters/${l.id}" class="btn btn-soft btn-sm" title="${esc(t("btn_detail"))}" aria-label="${esc(t("btn_detail"))}"><i class="fa-solid fa-chevron-right"></i></a>`:`<a href="#/letters/${l.id}" class="btn btn-soft btn-sm text-nowrap">${t("btn_detail")}</a>`}</td></tr>`;}).join("")}
-  </tbody></table></div>`;
-  const mob=`<div class="d-md-none">${rows.map(l=>{const ty=typeOf(l.type);return `<a class="mcard" href="#/letters/${l.id}"><div class="d-flex justify-content-between gap-2 mb-1"><div class="fw-semibold">${L(ty.name)}</div>${statusPill(l)}</div><div class="small muted mb-1">${l.no} · ${fmtDate(l.createdAt)}</div><div class="small"><i class="fa-solid fa-location-dot me-1 muted"></i>${stageText(l)}${l.status==="rejected"?"":` · ${t("eta_label")}: <b>${fmtDate(etaOf(l))}</b>`}</div></a>`;}).join("")}</div>`;
-  return desk+mob;
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter"){const a=pop2.querySelector("a");if(a)location.hash=a.getAttribute("href");}if(e.key==="Escape"){pop2.style.display="none";}});
+  document.getElementById("trackForm").onsubmit=e=>{
+    e.preventDefault();
+    const q=document.getElementById("trackInput").value.trim().toLowerCase();
+    const hit=q?state.letters.find(l=>l.no.toLowerCase()===q):null;
+    if(hit){location.hash="#/letters/"+hit.id;return;}
+    document.getElementById("trackMsg").innerHTML=`<span class="text-danger"><i class="fa-solid fa-circle-exclamation me-1"></i>${t("track_notfound")}</span>`;
+  };
 }
 
 function viewApply(){
+  const row=ty=>`<div class="trow">
+    <div class="d-flex gap-3 align-items-start"><div class="ic"><i class="fa-solid ${ty.icon}"></i></div><div><h3 class="h3">${L(ty.name)}</h3><p class="mb-0 mt-1 small muted" style="max-width:60ch">${L(ty.desc)}</p><ul>${L(ty.docs).map(d=>`<li>${d}</li>`).join("")}</ul></div></div>
+    <div class="small"><div class="fw-semibold"><i class="fa-regular fa-clock me-1 muted"></i>${slaText(ty)}</div>${ty.team?`<div class="muted mt-1"><i class="fa-solid fa-users me-1"></i>${t("team_ok")}</div>`:""}</div>
+    <div><a href="#/apply/${ty.id}" class="btn-main w-100">${t("btn_apply")}</a></div>
+  </div>`;
   setView(t("apply_title"),`
-  <div class="mb-4"><h2 class="h4 mb-1">${t("apply_title")}</h2><p class="muted mb-0">${t("apply_sub")}</p></div>
-  <div class="row g-3">${TYPES.map(ty=>`
-    <div class="col-md-6 col-xl-4"><div class="card-x svc">
-      <div class="d-flex gap-3 align-items-start"><div class="ic"><i class="fa-solid ${ty.icon}"></i></div><div><div class="nm">${L(ty.name)}</div><div class="ds">${L(ty.desc)}</div></div></div>
-      <div class="small mt-1"><div class="fw-semibold mb-1">${t("docs_needed")}:</div><ul class="mb-0 ps-3 muted">${L(ty.docs).map(d=>`<li>${d}</li>`).join("")}</ul></div>
-      <div class="d-flex flex-wrap gap-2 mt-2"><span class="pill pill-grey"><i class="fa-regular fa-clock"></i>${slaText(ty)}</span>${ty.team?`<span class="pill pill-grey"><i class="fa-solid fa-users"></i>${t("team_badge")}</span>`:""}</div>
-      <a href="#/apply/${ty.id}" class="btn btn-red mt-auto">${t("btn_apply")} <i class="fa-solid fa-arrow-right ms-1"></i></a>
-    </div></div>`).join("")}</div>`);
+  <h1 class="h1">${t("apply_title")}</h1><p class="lead-t">${t("apply_sub")}</p>
+  <h2 class="grp">${t("grp_popular")}</h2>
+  <div class="panel">${TYPES.filter(x=>x.popular).map(row).join("")}</div>
+  <h2 class="grp">${t("grp_other")}</h2>
+  <div class="panel">${TYPES.filter(x=>!x.popular).map(row).join("")}</div>`);
 }
 
 function viewForm(typeId,reviseId){
@@ -1159,84 +1226,82 @@ function viewForm(typeId,reviseId){
     const d=state.drafts[key];
     const base=rl?JSON.parse(JSON.stringify(rl.values)):{docLang:"id",docLangId:"id"};
     const draftAge=d&&d.at?Date.now()-new Date(d.at).getTime():0;
-    F={key,type:typeId,reviseId,step:1,submitKey:uid(),values:d?Object.assign({},d.values):base,members:d?d.members.map(m=>Object.assign({},m)):(rl?rl.members.map(m=>Object.assign({},m)):[]),file:d&&d.file?d.file:(rl?rl.file:null),restored:!!d,draftOld:!!(d&&d.at&&draftAge>86400000),draftAt:d&&d.at?d.at:null,errors:{}};
+    F={key,type:typeId,reviseId,step:1,submitKey:uid(),values:d?Object.assign({},d.values):base,members:d?d.members.map(m=>Object.assign({},m)):(rl?rl.members.map(m=>Object.assign({},m)):[]),file:d&&d.file?d.file:(rl?rl.file:null),restored:!!d,draftOld:!!(d&&d.at&&draftAge>86400000),draftAt:d&&d.at?d.at:null,errors:{},prep:{}};
   }
   if(F.step===2)renderReview(ty,rl);else renderFill(ty,rl);
 }
-function formStepper(step){
-  const s=[t("form_step1"),t("form_step2"),t("form_step3")];
-  return `<div class="stepper mb-4" style="max-width:520px">${s.map((x,i)=>`<div class="stp ${i+1<step?"done":i+1===step?"cur":""}"><div class="dot">${i+1<step?'<i class="fa-solid fa-check"></i>':i+1}</div><div class="lbl">${x}</div></div>`).join("")}</div>`;
-}
+function formSteps(step){return `<ol class="fsteps">${[t("fstep1"),t("fstep2"),t("fstep3")].map((x,i)=>`<li class="${i+1<step?"done":i+1===step?"on":""}" ${i+1===step?'aria-current="step"':""}><b>${i+1<step?'<i class="fa-solid fa-check"></i>':i+1}</b>${x}</li>`).join("")}</ol>`;}
 function saveDraft(){if(!F)return;state.drafts[F.key]={values:F.values,members:F.members,file:F.file,at:new Date().toISOString()};save();}
 
 function fieldHTML(ty,key,req){
   if(!isFieldVisible(ty,key,F.values))return "";
   req=isFieldRequired(ty,key,req,F.values);
   const f=FIELDS[key];const v=F.values[key]===undefined?"":F.values[key];const err=F.errors[key];
-  const lab=`<label class="form-label fw-semibold" for="f_${key}">${fieldLabel(ty,key,F.values)} ${req?'<span class="req" aria-hidden="true">*</span>':`<span class="opt">(${t("optional")})</span>`}<i class="fa-regular fa-circle-question help-ic" tabindex="0" role="button" aria-label="${esc(L(f.help))}" data-bs-toggle="tooltip" data-bs-title="${esc(L(f.help))}"></i></label>`;
+  const tip=`<button type="button" class="tip" data-bs-toggle="tooltip" data-bs-title="${esc(L(f.help))}" aria-label="${esc(L(f.help))}"><i class="fa-regular fa-circle-question"></i></button>`;
+  const lab=`<label class="form-label" for="f_${key}">${fieldLabel(ty,key,F.values)}${req?' <span class="req" aria-hidden="true">*</span>':` <span class="opt">(${t("optional")})</span>`}</label>${tip}`;
+  const ar=`aria-describedby="h_${key} err_${key}" ${req?'aria-required="true"':""} ${err?'aria-invalid="true"':""}`;
   let input;
-  if(f.type==="select"){const ol=key==="course"?(F.values.docLang==="en"?"en":"id"):undefined;input=`<select class="form-select ${err?"is-invalid":""}" id="f_${key}" data-k="${key}"><option value="">${t("choose")}</option>${f.options.map(o=>`<option value="${o.v}" ${v===o.v?"selected":""}>${esc(L(o,ol))}</option>`).join("")}</select>`;}
-  else if(f.type==="file"){const fv=fileOf(key,F.values,F.file);input=`<input type="file" class="form-control ${err?"is-invalid":""}" id="f_${key}" data-k="${key}" accept="${f.accept||".pdf,.jpg,.jpeg"}"><div id="fileInfo_${key}" class="small mt-1 text-success">${fv?`<i class="fa-solid fa-paperclip me-1"></i>${esc(fv.name)} (${(fv.size/1048576).toFixed(2)} MB)`:""}</div>`;}
-  else if(f.type==="textarea")input=`<textarea class="form-control ${err?"is-invalid":""}" id="f_${key}" data-k="${key}" rows="3" ${f.ph?`placeholder="${esc(L(f.ph))}"`:""}>${esc(v)}</textarea>`;
-  else input=`<input type="${f.type==="date"?"date":f.type==="url"?"url":"text"}" class="form-control ${err?"is-invalid":""}" id="f_${key}" data-k="${key}" value="${esc(v)}" ${f.ph?`placeholder="${esc(L(f.ph))}"`:""}>`;
-  return `<div class="col-md-6" id="wrap_${key}">${lab}${input}<div class="invalid-feedback ${err?"d-block":""}" id="err_${key}">${err||""}</div><div class="form-text">${L(f.help)}</div></div>`;
+  if(f.type==="select"){const ol=key==="course"?(F.values.docLang==="en"?"en":"id"):undefined;input=`<select class="form-select ${err?"is-invalid":""}" id="f_${key}" data-k="${key}" ${ar}><option value="">${t("choose")}</option>${f.options.map(o=>`<option value="${o.v}" ${v===o.v?"selected":""}>${esc(L(o,ol))}</option>`).join("")}</select>`;}
+  else if(f.type==="file"){const fv=fileOf(key,F.values,F.file);input=`<input type="file" class="form-control ${err?"is-invalid":""}" id="f_${key}" data-k="${key}" accept="${f.accept||".pdf,.jpg,.jpeg"}" ${ar}><div id="fileInfo_${key}" class="small mt-1 text-success">${fv?`<i class="fa-solid fa-paperclip me-1"></i>${esc(fv.name)} (${(fv.size/1048576).toFixed(2)} MB)`:""}</div>`;}
+  else if(f.type==="textarea")input=`<textarea class="form-control ${err?"is-invalid":""}" id="f_${key}" data-k="${key}" rows="3" ${f.ph?`placeholder="${esc(L(f.ph))}"`:""} ${ar}>${esc(v)}</textarea>`;
+  else input=`<input type="${f.type==="date"?"date":f.type==="url"?"url":"text"}" class="form-control ${err?"is-invalid":""}" id="f_${key}" data-k="${key}" value="${esc(v)}" ${f.ph?`placeholder="${esc(L(f.ph))}"`:""} ${ar}>`;
+  return `<div class="col-md-6" id="wrap_${key}">${lab}${input}<div class="invalid-feedback ${err?"d-block":""}" id="err_${key}">${err||""}</div><div class="hint" id="h_${key}">${L(f.help)}</div></div>`;
 }
-
 function membersHTML(){
-  if(!F.members.length)return `<div class="small muted py-2">${t("no_members")}</div>`;
-  return F.members.map((m,i)=>`<div class="member-row mb-2"><div><input class="form-control ${F.errors["m"+i+"nim"]?"is-invalid":""}" inputmode="numeric" data-m="${i}" data-mf="nim" value="${esc(m.nim)}" placeholder="${esc(t("member_nim"))}" aria-label="${esc(t("member_nim"))}">${F.errors["m"+i+"nim"]?`<div class="invalid-feedback d-block">${F.errors["m"+i+"nim"]}</div>`:""}</div><div><input class="form-control ${F.errors["m"+i+"name"]?"is-invalid":""}" data-m="${i}" data-mf="name" value="${esc(m.name)}" placeholder="${esc(t("member_name"))}" aria-label="${esc(t("member_name"))}">${F.errors["m"+i+"name"]?`<div class="invalid-feedback d-block">${F.errors["m"+i+"name"]}</div>`:""}</div><button type="button" class="btn btn-soft text-danger" data-rm="${i}" title="${esc(t("remove"))}" aria-label="${esc(t("remove"))}"><i class="fa-regular fa-trash-can"></i></button></div>`).join("");
+  if(!F.members.length)return `<p class="muted small mb-0">${t("no_members")}</p>`;
+  return F.members.map((m,i)=>{const en=F.errors["m"+i+"nim"],em=F.errors["m"+i+"name"];return `<div class="member"><div><input class="form-control ${en?"is-invalid":""}" inputmode="numeric" data-m="${i}" data-mf="nim" value="${esc(m.nim)}" placeholder="${esc(t("member_nim"))}" aria-label="${esc(t("member_nim"))} ${i+1}">${en?`<div class="invalid-feedback d-block">${en}</div>`:""}</div><div><input class="form-control ${em?"is-invalid":""}" data-m="${i}" data-mf="name" value="${esc(m.name)}" placeholder="${esc(t("member_name"))}" aria-label="${esc(t("member_name"))} ${i+1}">${em?`<div class="invalid-feedback d-block">${em}</div>`:""}</div><button type="button" class="btn-line text-danger" data-rm="${i}" title="${esc(t("remove"))}" aria-label="${esc(t("remove"))} ${i+1}"><i class="fa-regular fa-trash-can"></i></button></div>`;}).join("");
 }
-
-function etaBoxHTML(ty){
+function etaHTML(ty){
   const now=new Date();const start=nextWorkStart(now);const eta=addWorkDays(start,ty.sla[1]);
-  let h=`<div class="infobox"><div class="fw-semibold mb-1"><i class="fa-regular fa-calendar-check me-2"></i>${t("eta_title")}</div><div class="small">${t("eta_now",{date:fmtDate(eta,true),sla:slaText(ty)})}</div>`;
-  if(outsideHours(now))h+=`<div class="small mt-1"><i class="fa-regular fa-moon me-1"></i>${t("eta_outside",{date:fmtDT(start)})}</div>`;
-  h+=`<div class="small muted mt-1">${t("hours_text")}</div></div>`;
+  let h=`<div class="eta"><div>${t("eta_now",{date:fmtDate(eta,true),sla:slaText(ty)})}</div>`;
+  if(outsideHours(now))h+=`<div class="small muted mt-1">${t("eta_outside",{date:fmtDT(start)})}</div>`;
+  h+=`</div>`;
   const sdv=F.values.startDate||F.values.compDate;const sd=sdv?new Date(sdv+"T00:00"):null;
-  if(sd&&ty.fields.some(f=>f[0]==="startDate"||f[0]==="compDate")&&sd<eta&&(ty.id==="dispensasi"||ty.id==="kompetisi"))h+=`<div class="warnbox small mt-2"><i class="fa-solid fa-triangle-exclamation me-2"></i>${t("warn_start")}</div>`;
+  if(sd&&ty.fields.some(f=>f[0]==="startDate"||f[0]==="compDate")&&(ty.id==="dispensasi"||ty.id==="kompetisi")&&sd<eta)h+=`<div class="warn"><i class="fa-solid fa-triangle-exclamation me-2"></i>${t("warn_start")}</div>`;
   const dl=F.values.deadline?new Date(F.values.deadline+"T23:59"):null;
-  if(dl&&dl<eta)h+=`<div class="warnbox small mt-2"><i class="fa-solid fa-triangle-exclamation me-2"></i>${t("warn_deadline")}</div>`;
+  if(dl&&dl<eta)h+=`<div class="warn"><i class="fa-solid fa-triangle-exclamation me-2"></i>${t("warn_deadline")}</div>`;
   return h;
 }
 
 function renderFill(ty,rl){
+  const docs=L(ty.docs);
   setView(L(ty.name),`
-  <a href="#/apply" class="small fw-semibold d-inline-block mb-2"><i class="fa-solid fa-arrow-left me-1"></i>${t("back_apply")}</a>
-  <h2 class="h4 mb-3">${L(ty.name)}</h2>
-  ${formStepper(1)}
-  ${rl?`<div class="warnbox mb-3"><div class="fw-semibold mb-1"><i class="fa-solid fa-rotate me-2"></i>${t("resubmit_banner",{no:rl.no})}</div><div class="small"><b>${t("reason_title")}:</b> ${esc(rl.reason)}</div></div>`:""}
-  ${F.restored?`<div class="${F.draftOld?"warnbox":"infobox"} d-flex flex-wrap align-items-center gap-2 mb-3 small" id="draftBanner"><i class="fa-solid fa-floppy-disk"></i><span class="flex-grow-1">${F.draftOld?t("draft_old",{date:fmtDT(F.draftAt)}):t("draft_restored")}</span><button type="button" class="btn btn-sm btn-soft" id="resumeDraft">${t("draft_resume")}</button><button type="button" class="btn btn-sm btn-soft" id="clearDraft">${t("draft_new")}</button></div>`:""}
-  <div class="reqbox mb-3">
-    <div class="fw-semibold mb-2"><i class="fa-solid fa-list-check me-2"></i>${t("req_box_title")}</div>
-    <ul class="small mb-2 ps-3">${L(ty.docs).map(d=>`<li>${d}</li>`).join("")}</ul>
-    <div class="small"><i class="fa-solid fa-paperclip me-1"></i>${t("file_rule")}</div>
-    <div class="small muted mt-1">${t("legend")}</div>
-  </div>
-  <form id="letterForm" novalidate>
-    <div class="card-x p-3 p-md-4 mb-3">
-      <div class="d-flex justify-content-between flex-wrap gap-2 mb-3"><h3 class="section-title">${t("identity")}</h3><span class="small text-success"><i class="fa-solid fa-lock me-1"></i>${t("identity_note")}</span></div>
+  <a href="${rl?"#/letters/"+rl.id:"#/apply"}" class="small fw-semibold"><i class="fa-solid fa-arrow-left me-1" aria-hidden="true"></i>${rl?t("back_letters"):t("back_apply")}</a>
+  <h1 class="h1 mt-2">${L(ty.name)}</h1>
+  ${formSteps(1)}
+  ${rl?`<div class="alert-line mb-3"><b>${t("resubmit_banner",{no:rl.no})}</b><div class="mt-1"><b>${t("reason_title")}:</b> ${esc(rl.reason)}</div></div>`:""}
+  ${F.restored?`<div class="${F.draftOld?"warn-line":"info-line"} d-flex flex-wrap align-items-center gap-2 mb-3 small" id="draftBanner"><i class="fa-solid fa-floppy-disk"></i><span class="flex-grow-1">${F.draftOld?t("draft_old",{date:fmtDT(F.draftAt)}):t("draft_restored")}</span><button type="button" class="btn-line btn-sm" id="resumeDraft">${t("draft_resume")}</button><button type="button" class="btn-line btn-sm" id="clearDraft">${t("draft_new")}</button></div>`:""}
+  <form id="letterForm" class="panel mb-3" novalidate>
+    <div class="fsec prep">
+      <div class="side"><h2 class="h3">${t("prep_title")}</h2><p>${t("prep_note")}</p></div>
+      <div>${docs.map((d,i)=>`<div class="form-check"><input class="form-check-input" type="checkbox" id="prep${i}" data-prep="${i}" ${F.prep[i]?"checked":""}><label class="form-check-label" for="prep${i}">${d}</label></div>`).join("")}</div>
+    </div>
+    <div class="fsec">
+      <div class="side"><h2 class="h3">${t("identity")}</h2><p>${t("identity_note")}</p></div>
       <div class="row g-3">
-        <div class="col-md-6 col-xl-3"><label class="form-label fw-semibold">${t("f_name")}</label><input class="form-control ro" value="${esc(STUDENT.name)}" readonly></div>
-        <div class="col-md-6 col-xl-3"><label class="form-label fw-semibold">${t("f_nim")}</label><input class="form-control ro" value="${STUDENT.nim}" readonly></div>
-        <div class="col-md-6 col-xl-3"><label class="form-label fw-semibold">${t("f_prodi")}</label><input class="form-control ro" value="${esc(L(STUDENT.prodi))}" readonly></div>
-        <div class="col-md-6 col-xl-3"><label class="form-label fw-semibold">${t("f_faculty")}</label><input class="form-control ro" value="${esc(L(STUDENT.faculty))}" readonly></div>
+        <div class="col-md-6"><label class="form-label" for="id_name">${t("f_name")}</label><input id="id_name" class="form-control ro" value="${esc(STUDENT.name)}" readonly></div>
+        <div class="col-md-6"><label class="form-label" for="id_nim">${t("f_nim")}</label><input id="id_nim" class="form-control ro num" value="${STUDENT.nim}" readonly></div>
+        <div class="col-md-6"><label class="form-label" for="id_prodi">${t("f_prodi")}</label><input id="id_prodi" class="form-control ro" value="${esc(L(STUDENT.prodi))}" readonly></div>
+        <div class="col-md-6"><label class="form-label" for="id_fac">${t("f_faculty")}</label><input id="id_fac" class="form-control ro" value="${esc(L(STUDENT.faculty))}" readonly></div>
       </div>
     </div>
-    <div class="card-x p-3 p-md-4 mb-3">
-      <h3 class="section-title mb-3">${t("details")}</h3>
+    <div class="fsec">
+      <div class="side"><h2 class="h3">${t("details")}</h2><p>${t("details_note")} ${t("legend")}</p></div>
       <div class="row g-3" id="fieldsGrid">${ty.fields.map(f=>fieldHTML(ty,f[0],!!f[1])).join("")}</div>
     </div>
-    ${ty.team?`<div class="card-x p-3 p-md-4 mb-3">
-      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1"><h3 class="section-title">${t("team_title")} <span class="opt">(${t("optional")})</span></h3><button type="button" class="btn btn-soft" id="addMember"><i class="fa-solid fa-user-plus me-2"></i>${t("add_member")}</button></div>
-      <div class="small muted mb-3">${t("team_note")}</div>
-      <div class="member-row mb-2 small"><div><span class="pill st-approved">${t("leader")}</span> ${STUDENT.nim}</div><div>${esc(STUDENT.name)}</div><div></div></div>
-      <div id="membersBox">${membersHTML()}</div>
+    ${ty.team?`<div class="fsec">
+      <div class="side"><h2 class="h3">${t("team_title")} <span class="opt">(${t("optional")})</span></h2><p>${t("team_note")}</p></div>
+      <div><p class="small mb-2"><b>${esc(STUDENT.name)}</b>, <span class="num">${STUDENT.nim}</span> <span class="pill st-approved ms-1">${t("leader")}</span></p><div id="membersBox">${membersHTML()}</div>
+      <button type="button" class="btn-line btn-sm mt-2" id="addMember"><i class="fa-solid fa-user-plus" aria-hidden="true"></i>${t("add_member")}</button></div>
     </div>`:""}
-    <div id="etaBox" class="mb-3">${etaBoxHTML(ty)}</div>
-    <div class="d-flex flex-wrap gap-2 justify-content-end">
-      <a href="${rl?"#/letters/"+rl.id:"#/apply"}" class="btn btn-soft px-4">${t("btn_cancel")}</a>
-      <button type="button" class="btn btn-soft px-4" id="saveDraftBtn"><i class="fa-regular fa-floppy-disk me-1"></i>${t("draft_save")}</button>
-      <button type="submit" class="btn btn-red px-4">${t("btn_review")} <i class="fa-solid fa-arrow-right ms-1"></i></button>
+    <div class="fsec">
+      <div class="side"><h2 class="h3">${t("eta_title")}</h2><p>${t("hours_text")}</p></div>
+      <div id="etaBox">${etaHTML(ty)}</div>
+    </div>
+    <div class="fsec" style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap">
+      <a href="${rl?"#/letters/"+rl.id:"#/apply"}" class="btn-line">${t("btn_cancel")}</a>
+      <button type="button" class="btn-line" id="saveDraftBtn"><i class="fa-regular fa-floppy-disk"></i>${t("draft_save")}</button>
+      <button type="submit" class="btn-main">${t("btn_review")} <i class="fa-solid fa-arrow-right"></i></button>
     </div>
   </form>`);
   const form=document.getElementById("letterForm");
@@ -1250,16 +1315,15 @@ function renderFill(ty,rl){
     const el=e.target;
     if(el.dataset.k&&el.type!=="file"){F.values[el.dataset.k]=el.value;clearErr(el,el.dataset.k);}
     if(el.dataset.m!==undefined){F.members[+el.dataset.m][el.dataset.mf]=el.value;el.classList.remove("is-invalid");}
+    if(el.dataset.prep!==undefined){F.prep[el.dataset.prep]=el.checked;return;}
     saveDraft();
-    if(["startDate","deadline","compDate"].includes(el.dataset.k))document.getElementById("etaBox").innerHTML=etaBoxHTML(ty);
+    if(["startDate","deadline","compDate"].includes(el.dataset.k))document.getElementById("etaBox").innerHTML=etaHTML(ty);
   });
   form.addEventListener("change",e=>{
     const el=e.target;
     if(el.type==="file"){
-      const k=el.dataset.k,fd=FIELDS[k],file=el.files&&el.files[0];
-      if(!file){return;}
-      const ext=(file.name.split(".").pop()||"").toLowerCase();
-      let er="";
+      const k=el.dataset.k,fd=FIELDS[k],file=el.files&&el.files[0];if(!file)return;
+      const ext=(file.name.split(".").pop()||"").toLowerCase();let er="";
       if(!(fd.exts||["pdf","jpg","jpeg"]).includes(ext))er=t("err_file_type");else if(file.size>5*1048576)er=t("err_file_size");
       const info=document.getElementById("fileInfo_"+k);
       const setF=v=>{if(k==="evidence")F.file=v;else F.values[k]=v;};
@@ -1277,6 +1341,7 @@ function renderFill(ty,rl){
         const cur=document.getElementById("f_"+el.dataset.k);if(cur)cur.focus();
       }
     }
+    if(el.dataset.prep!==undefined)F.prep[el.dataset.prep]=el.checked;
   });
   const am=document.getElementById("addMember");
   if(am)am.onclick=()=>{if(F.members.length>=10)return;F.members.push({nim:"",name:""});saveDraft();document.getElementById("membersBox").innerHTML=membersHTML();const ins=document.querySelectorAll("#membersBox [data-mf='nim']");if(ins.length)ins[ins.length-1].focus();};
@@ -1284,14 +1349,13 @@ function renderFill(ty,rl){
   if(mb)mb.addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;F.members.splice(+b.dataset.rm,1);F.errors={};saveDraft();mb.innerHTML=membersHTML();});
   form.onsubmit=e=>{
     e.preventDefault();
-    const errs=validate(ty);const n=Object.keys(errs).length;
-    F.errors=errs;
+    const errs=validate(ty);const n=Object.keys(errs).length;F.errors=errs;
     if(n){renderFill(ty,rl);initTips();toast(t("err_fix",{n}),"fa-circle-exclamation");const first=document.querySelector(".is-invalid");if(first){first.scrollIntoView({behavior:"smooth",block:"center"});first.focus({preventScroll:true});}return;}
     F.step=2;F.restored=false;saveDraft();renderReview(ty,rl);window.scrollTo(0,0);
   };
 }
-function setErr(el,key,msg){el.classList.add("is-invalid");const e=document.getElementById("err_"+key);if(e){e.textContent=msg;e.classList.add("d-block");}F.errors[key]=msg;}
-function clearErr(el,key){el.classList.remove("is-invalid");const e=document.getElementById("err_"+key);if(e){e.textContent="";e.classList.remove("d-block");}delete F.errors[key];}
+function setErr(el,key,msg){el.classList.add("is-invalid");el.setAttribute("aria-invalid","true");const e=document.getElementById("err_"+key);if(e){e.textContent=msg;e.classList.add("d-block");}F.errors[key]=msg;}
+function clearErr(el,key){el.classList.remove("is-invalid");el.removeAttribute("aria-invalid");const e=document.getElementById("err_"+key);if(e){e.textContent="";e.classList.remove("d-block");}delete F.errors[key];}
 
 function validate(ty){
   const er={};
@@ -1307,48 +1371,49 @@ function validate(ty){
   const seen=new Set([STUDENT.nim]);
   F.members.forEach((m,i)=>{
     const nim=String(m.nim||"").trim();
-    if(!/^\d{8,12}$/.test(nim))er["m"+i+"nim"]=t("err_nim");
-    else if(seen.has(nim))er["m"+i+"nim"]=t("err_dup_member");
+    if(!/^\d{8,12}$/.test(nim))er["m"+i+"nim"]=t("err_nim");else if(seen.has(nim))er["m"+i+"nim"]=t("err_dup_member");
     seen.add(nim);
     if(!String(m.name||"").trim())er["m"+i+"name"]=t("err_member_name");
   });
   return er;
 }
-
 function displayValue(k,v,vals){
-  const f=FIELDS[k];if(v===undefined||v===null||v==="")return t("none");
+  const f=FIELDS[k];if(v===undefined||v===null||v==="")return `<span class="muted">${t("none")}</span>`;
   if(f.type==="select"){const o=f.options.find(x=>x.v===v);const ol=k==="course"&&vals?(vals.docLang==="en"?"en":"id"):undefined;return o?esc(L(o,ol)):esc(v);}
   if(f.type==="date")return fmtDate(v+"T00:00",true);
   if(f.type==="url")return `<a href="${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a>`;
   return esc(v);
 }
 function dataRows(ty,values,file){
-  return ty.fields.filter(([k])=>isFieldVisible(ty,k,values)).map(([k])=>`<tr><th class="fw-semibold muted small" style="width:38%">${fieldLabel(ty,k,values)}</th><td>${FIELDS[k].type==="file"?(fileOf(k,values,file)?`<i class="fa-solid fa-paperclip me-1"></i>${esc(fileOf(k,values,file).name)}`:t("none")):displayValue(k,values[k],values)}</td></tr>`).join("");
+  return ty.fields.filter(([k])=>isFieldVisible(ty,k,values)).map(([k])=>`<tr><th scope="row">${fieldLabel(ty,k,values)}</th><td>${FIELDS[k].type==="file"?(fileOf(k,values,file)?`<i class="fa-solid fa-paperclip me-1"></i>${esc(fileOf(k,values,file).name)}`:`<span class="muted">${t("none")}</span>`):displayValue(k,values[k],values)}</td></tr>`).join("");
 }
 function membersList(members){
   if(!members.length)return "";
-  return `<div class="mt-3"><div class="fw-semibold small mb-2">${t("members")} (${members.length+1})</div><ol class="small mb-0 ps-3"><li>${esc(STUDENT.name)} – ${STUDENT.nim} <span class="pill st-approved ms-1">${t("leader")}</span></li>${members.map(m=>`<li>${esc(m.name)} – ${esc(m.nim)}</li>`).join("")}</ol></div>`;
+  return `<h3 class="h3 mt-4 mb-2">${t("members")} (${members.length+1})</h3><ol class="small mb-0 ps-3"><li>${esc(STUDENT.name)}, <span class="num">${STUDENT.nim}</span> <span class="pill st-approved ms-1">${t("leader")}</span></li>${members.map(m=>`<li>${esc(m.name)}, <span class="num">${esc(m.nim)}</span></li>`).join("")}</ol>`;
 }
 
 function renderReview(ty,rl){
   setView(L(ty.name),`
-  <h2 class="h4 mb-3">${L(ty.name)}</h2>
-  ${formStepper(2)}
-  <div class="card-x p-3 p-md-4 mb-3">
-    <h3 class="section-title mb-1">${t("review_title")}</h3>
-    <p class="small muted">${t("review_note")}</p>
-    <table class="table table-sm mb-0"><tbody>
-      <tr><th class="fw-semibold muted small" style="width:38%">${t("f_name")}</th><td>${esc(STUDENT.name)}</td></tr>
-      <tr><th class="fw-semibold muted small">${t("f_nim")}</th><td>${STUDENT.nim}</td></tr>
-      <tr><th class="fw-semibold muted small">${t("f_prodi")}</th><td>${esc(L(STUDENT.prodi))} · ${esc(L(STUDENT.faculty))}</td></tr>
-      ${dataRows(ty,F.values,F.file)}
-    </tbody></table>
-    ${membersList(F.members)}
-  </div>
-  <div class="mb-3">${etaBoxHTML(ty)}</div>
-  <div class="d-flex flex-wrap gap-2 justify-content-end">
-    <button class="btn btn-soft px-4" id="btnBack"><i class="fa-solid fa-arrow-left me-1"></i>${t("btn_back_edit")}</button>
-    <button class="btn btn-red px-4" id="btnSubmit"><i class="fa-solid fa-paper-plane me-2"></i>${t("btn_submit")}</button>
+  <h1 class="h1">${L(ty.name)}</h1>
+  ${formSteps(2)}
+  <div class="panel mb-3">
+    <div class="fsec">
+      <div class="side"><h2 class="h3">${t("review_title")}</h2><p>${t("review_note")}</p></div>
+      <div><table class="kv"><tbody>
+        <tr><th scope="row">${t("f_name")}</th><td>${esc(STUDENT.name)}</td></tr>
+        <tr><th scope="row">${t("f_nim")}</th><td class="num">${STUDENT.nim}</td></tr>
+        <tr><th scope="row">${t("f_prodi")}</th><td>${esc(L(STUDENT.prodi))} · ${esc(L(STUDENT.faculty))}</td></tr>
+        ${dataRows(ty,F.values,F.file)}
+      </tbody></table>${membersList(F.members)}</div>
+    </div>
+    <div class="fsec">
+      <div class="side"><h2 class="h3">${t("eta_title")}</h2></div>
+      <div>${etaHTML(ty)}</div>
+    </div>
+    <div class="fsec" style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap">
+      <button class="btn-line" id="btnBack"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>${t("btn_back_edit")}</button>
+      <button class="btn-main" id="btnSubmit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i>${t("btn_submit")}</button>
+    </div>
   </div>`);
   document.getElementById("btnBack").onclick=()=>{F.step=1;renderFill(ty,rl);initTips();window.scrollTo(0,0);};
   document.getElementById("btnSubmit").onclick=()=>doSubmit(ty,rl);
@@ -1356,30 +1421,20 @@ function renderReview(ty,rl){
 
 function doSubmit(ty,rl){
   const sig=JSON.stringify({k:F.key,idemp:F.submitKey||"",v:F.values,m:F.members,f:F.file});
-  if(submitting||(sig===lastSubmitSig&&Date.now()-lastSubmitAt<10000)){
-    toast(t("already_sent"),"fa-circle-exclamation");
-    return;
-  }
+  if(submitting||(sig===lastSubmitSig&&Date.now()-lastSubmitAt<10000)){toast(t("already_sent"),"fa-circle-exclamation");return;}
   submitting=true;lastSubmitSig=sig;lastSubmitAt=Date.now();
   const b=document.getElementById("btnSubmit"),bb=document.getElementById("btnBack");
-  if(b){b.disabled=true;b.innerHTML=`<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>${t("sending")}`;}
+  if(b){b.disabled=true;b.innerHTML=`<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>${t("sending")}`;}
   if(bb)bb.disabled=true;
   const ov=document.createElement("div");
-  ov.id="submitOverlay";
-  ov.setAttribute("role","status");ov.setAttribute("aria-live","assertive");
+  ov.id="submitOverlay";ov.setAttribute("role","status");ov.setAttribute("aria-live","assertive");
   ov.style.cssText="position:fixed;inset:0;background:rgba(255,255,255,.72);z-index:1900;display:flex;align-items:center;justify-content:center;";
-  ov.innerHTML=`<div class="card-x px-4 py-3 shadow d-flex align-items-center gap-3"><span class="spinner-border text-danger" aria-hidden="true"></span><span class="fw-semibold">${t("sending")}</span></div>`;
+  ov.innerHTML=`<div class="panel px-4 py-3 shadow d-flex align-items-center gap-3"><span class="spinner-border text-danger" aria-hidden="true"></span><span class="fw-semibold">${t("sending")}</span></div>`;
   document.body.appendChild(ov);
   setTimeout(()=>{
     const now=new Date().toISOString();let l;
-    if(rl){
-      l=rl;l.values=JSON.parse(JSON.stringify(F.values));l.members=F.members.map(m=>Object.assign({},m));l.file=F.file;
-      l.status="process";l.stage=1;l.baseAt=now;l.reason="";l.rejectReasons=[];l.history.push({at:now,k:"resubmitted"});
-      save();notify(l,"resubmitted");
-    }else{
-      l={id:uid(),no:newNo(),type:ty.id,values:JSON.parse(JSON.stringify(F.values)),members:F.members.map(m=>Object.assign({},m)),file:F.file,createdAt:now,baseAt:now,stage:1,status:"process",reason:"",rejectReasons:[],downloads:0,history:[{at:now,k:"submitted"}]};
-      state.letters.unshift(l);save();notify(l,"submitted");
-    }
+    if(rl){l=rl;l.values=JSON.parse(JSON.stringify(F.values));l.members=F.members.map(m=>Object.assign({},m));l.file=F.file;l.status="process";l.stage=1;l.baseAt=now;l.reason="";l.rejectReasons=[];l.history.push({at:now,k:"resubmitted"});save();notify(l,"resubmitted");}
+    else{l={id:uid(),no:newNo(),type:ty.id,values:JSON.parse(JSON.stringify(F.values)),members:F.members.map(m=>Object.assign({},m)),file:F.file,createdAt:now,baseAt:now,stage:1,status:"process",reason:"",rejectReasons:[],downloads:0,history:[{at:now,k:"submitted"}]};state.letters.unshift(l);save();notify(l,"submitted");}
     delete state.drafts[F.key];save();
     const curOv=document.getElementById("submitOverlay");if(curOv)curOv.remove();
     F=null;submitting=false;
@@ -1389,97 +1444,85 @@ function doSubmit(ty,rl){
 }
 
 function showSuccess(l){
-  const body=document.getElementById("successBody");
-  body.innerHTML=`<div class="modal-body text-center p-4">
-    <div class="mx-auto mb-3" style="width:64px;height:64px;border-radius:50%;background:#dcf5e3;color:#16703a;display:grid;place-items:center;font-size:28px"><i class="fa-solid fa-check"></i></div>
-    <h2 class="h5">${t("success_title")}</h2>
+  document.getElementById("successBody").innerHTML=`<div class="modal-body p-4">
+    <h2 class="h2 mb-3"><i class="fa-solid fa-circle-check me-2" style="color:var(--ok-solid)"></i>${t("success_title")}</h2>
     <div class="small muted">${t("success_no")}</div>
-    <div class="d-flex justify-content-center align-items-center gap-2 my-2"><code class="fs-5 text-dark" id="ticketNo">${l.no}</code><button class="btn btn-soft btn-sm" id="copyNo"><i class="fa-regular fa-copy me-1"></i>${t("copy")}</button></div>
-    <div class="small mb-1">${t("success_eta",{date:fmtDate(etaOf(l),true)})}</div>
-    <p class="small muted">${t("success_text")}</p>
-    <div class="d-flex flex-wrap gap-2 justify-content-center"><button class="btn btn-soft" data-bs-dismiss="modal" id="goHome">${t("btn_home")}</button><button class="btn btn-red" data-bs-dismiss="modal">${t("btn_track")}</button></div>
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-3"><span class="num" style="font-size:1.35rem;font-weight:700">${l.no}</span><button class="btn-line btn-sm" id="copyNo">${t("copy")}</button></div>
+    <p class="mb-1">${t("success_eta",{date:fmtDate(etaOf(l),true)})}</p>
+    <p class="muted small">${t("success_text")}</p>
+    <div class="d-flex flex-wrap gap-2 justify-content-end"><button class="btn-line" data-bs-dismiss="modal" id="goHome">${t("btn_home")}</button><button class="btn-main" data-bs-dismiss="modal">${t("btn_track")}</button></div>
   </div>`;
-  const m=bootstrap.Modal.getOrCreateInstance(document.getElementById("successModal"));m.show();
+  bootstrap.Modal.getOrCreateInstance(document.getElementById("successModal")).show();
   document.getElementById("copyNo").onclick=()=>{try{navigator.clipboard.writeText(l.no).then(()=>toast(t("copied"),"fa-copy")).catch(()=>{});}catch(e){}};
   document.getElementById("goHome").onclick=()=>{location.hash="#/home";};
 }
 
-function stepperHTML(l){
-  const s=stepsOf(l);const n=s.length;
-  return `<div class="stepper vert-sm">${s.map((k,i)=>{
-    let cls="",sub=t("pending"),dot=i+1;
-    if(l.status==="approved"||i<l.stage){cls="done";dot='<i class="fa-solid fa-check"></i>';const h=l.history.find(x=>(x.k==="stage"&&x.stage===k)||(k==="submitted"&&x.k==="submitted")||(k==="issued"&&x.k==="issued"));sub=h?fmtDT(h.at):"✓";}
-    else if(i===l.stage){if(l.status==="rejected"){cls="fail";dot='<i class="fa-solid fa-xmark"></i>';sub=t("needs_fix");}else{cls="cur";sub=t("in_progress_now");}}
-    return `<div class="stp ${cls}"><div class="dot">${dot}</div><div><div class="lbl">${t("step_"+k)}</div><div class="sub">${sub}</div></div></div>`;}).join("")}</div>`;
+function histFor(l,k){return l.history.find(x=>(k==="submitted"&&x.k==="submitted")||(k==="issued"&&x.k==="issued")||(x.k==="stage"&&x.stage===k));}
+function routeHTML(l){
+  const s=stepsOf(l);const eff=l.status==="approved"?s.length-1:l.stage;
+  return `<ol class="route" style="--n:${s.length}">${s.map((k,i)=>{
+    let st="todo",nt=t("pending");
+    if(l.status==="approved"||i<l.stage){st="done";const h=histFor(l,k);nt=h?fmtDT(h.at):"";}
+    else if(i===l.stage){if(l.status==="rejected"){st="fail";nt=t("returned_here");}else{st="cur";nt=t("here");}}
+    return `<li class="stn ${st} ${i<=eff?"lin":""} ${i<eff?"rin":""}" ${st==="cur"?'aria-current="step"':""}><span class="pin" aria-hidden="true">${st==="done"?'<i class="fa-solid fa-check"></i>':st==="fail"?'<i class="fa-solid fa-xmark"></i>':""}</span><span class="nm">${t("step_"+k)}</span><span class="nt">${nt}</span></li>`;}).join("")}</ol>`;
 }
+function stampHTML(d,cls){return `<div class="stamp ${cls||""}" aria-hidden="true"><div>${t("stamp")}<small>${new Date(d).toLocaleDateString(loc(),{day:"numeric",month:"short",year:"numeric"})}</small><small>TOSS</small></div></div>`;}
 
 function viewDetail(id){
   const l=state.letters.find(x=>x.id===id);
-  if(!l){setView(t("detail_title"),`<div class="card-x p-5 text-center muted">${t("not_found")}<div class="mt-3"><a href="#/letters" class="btn btn-soft">${t("nav_letters")}</a></div></div>`);return;}
+  if(!l){setView(t("nav_letters"),`<a href="#/letters" class="small fw-semibold"><i class="fa-solid fa-arrow-left me-1"></i>${t("back_letters")}</a><p class="mt-3">${t("not_found")}</p>`);return;}
   const ty=typeOf(l.type);const s=stepsOf(l);
   const signSteps=s.filter(x=>x.startsWith("sign"));
   const signsDone=l.status==="approved"?signSteps.length:signSteps.filter(x=>s.indexOf(x)<l.stage).length;
-  const eta=etaOf(l);
-  const base=new Date(l.baseAt||l.createdAt);
-  setView(t("detail_title"),`
-  <a href="#/letters" class="small fw-semibold d-inline-block mb-2"><i class="fa-solid fa-arrow-left me-1"></i>${t("nav_letters")}</a>
-  <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
-    <div><h2 class="h4 mb-1">${L(ty.name)}</h2><div class="muted small">${t("col_no")}: <b class="text-dark">${l.no}</b> · ${fmtDT(l.createdAt)}</div></div>
-    ${statusPill(l)}
+  const eta=etaOf(l);const base=new Date(l.baseAt||l.createdAt);
+  setView(L(ty.name),`
+  <a href="#/letters" class="small fw-semibold"><i class="fa-solid fa-arrow-left me-1" aria-hidden="true"></i>${t("back_letters")}</a>
+  <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mt-2 mb-4">
+    <div><h1 class="h1">${L(ty.name)}</h1><div class="muted num mt-1">${l.no}, ${t("submitted_on",{date:fmtDate(l.createdAt,true)})}</div></div>
+    ${statusHTML(l)}
   </div>
-  ${l.status==="rejected"?`<div class="warnbox mb-3"><div class="fw-semibold mb-1"><i class="fa-solid fa-circle-exclamation me-2"></i>${t("reason_title")}</div>${l.rejectReasons&&l.rejectReasons.length?`<ul class="small mb-2 ps-3">${l.rejectReasons.map(rid=>{const rr=REJECT_REASONS.find(x=>x.id===rid);return `<li>${esc(rr?L(rr.label):rid)}</li>`;}).join("")}</ul>`:""}${l.reason?`<div class="mb-2">${esc(l.reason)}</div>`:""}<div class="small mb-3">${t("revise_steps")}</div><a href="#/apply/${l.type}/rev/${l.id}" class="btn btn-red"><i class="fa-solid fa-pen-to-square me-2"></i>${t("btn_revise")}</a></div>`:""}
-  ${l.status==="approved"?`<div class="card-x p-3 p-md-4 mb-3" style="border-color:#bfe8cc">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2"><h3 class="section-title"><i class="fa-solid fa-circle-check text-success me-2"></i>${t("download_title")}</h3><span class="small muted">${t("downloaded_n",{n:l.downloads||0})}</span></div>
-    <div class="d-flex flex-wrap gap-2 mb-3"><button class="btn btn-red" data-dl="${l.id}"><i class="fa-solid fa-file-arrow-down me-2"></i>${t("btn_download")}</button><button class="btn btn-soft" data-view="${l.id}"><i class="fa-regular fa-eye me-2"></i>${t("btn_preview_letter")}</button></div>
-    <div class="small text-success mb-3"><i class="fa-solid fa-shield-halved me-1"></i>${t("download_safe")}</div>
-    <div class="infobox small"><div class="fw-semibold mb-1"><i class="fa-solid fa-signs-post me-2"></i>${t("next_steps")}</div>${L(ty.next)}</div>
-  </div>`:""}
-  <div class="card-x p-3 p-md-4 mb-3">
-    <div class="d-flex flex-wrap justify-content-between gap-2 mb-3"><h3 class="section-title">${t("progress")}</h3><div class="small muted">${t("stage_of",{i:Math.min(l.stage+1,s.length),n:s.length})} · ${t("signs",{d:signsDone,n:signSteps.length})}</div></div>
-    ${stepperHTML(l)}
-    ${l.status!=="rejected"?`<div class="infobox mt-3 small"><i class="fa-regular fa-calendar-check me-2"></i>${l.status==="approved"?t("eta_done"):t("eta_label")}: <b>${fmtDate(eta,true)}</b>${l.status==="approved"?"":` (${slaText(ty)})`}${outsideHours(base)&&l.status!=="approved"?`<div class="mt-1"><i class="fa-regular fa-moon me-2"></i>${t("eta_note_weekend")}</div>`:""}</div>`:""}
+  ${l.status==="rejected"?`<section class="alert-line mb-4"><h2 class="h3" style="color:inherit">${t("reason_title")}</h2>${l.rejectReasons&&l.rejectReasons.length?`<ul class="small mt-1 mb-2 ps-3">${l.rejectReasons.map(rid=>{const rr=REJECT_REASONS.find(x=>x.id===rid);return rr?`<li>${esc(L(rr.label))}</li>`:"";}).join("")}</ul>`:""}<p class="mt-1 mb-2">${esc(l.reason)}</p><p class="small mb-3">${t("revise_steps")}</p><a href="#/apply/${l.type}/rev/${l.id}" class="btn-main">${t("btn_revise")}</a></section>`:""}
+  ${l.status==="approved"?`<section class="panel mb-4"><div class="d-flex flex-wrap gap-4 p-4">
+    <div class="doc" aria-hidden="true"><div class="ln"></div><div class="ln s"></div><div class="ln"></div><div class="ln"></div><div class="ln s"></div><div class="ln"></div>${stampHTML(l.issuedAt)}</div>
+    <div style="flex:1;min-width:240px">
+      <h2 class="h2">${t("download_title")}</h2>
+      <p class="muted small mb-3">${t("issued_on")}: ${fmtDate(l.issuedAt,true)}. ${t("downloaded_n",{n:l.downloads||0})}.</p>
+      <div class="d-flex flex-wrap gap-2 mb-3"><button class="btn-main" data-dl="${l.id}"><i class="fa-solid fa-download" aria-hidden="true"></i>${t("btn_download")}</button><button class="btn-line" data-view="${l.id}">${t("btn_preview_letter")}</button></div>
+      <p class="small mb-3">${t("download_safe")}</p>
+      <div class="note"><b>${t("next_steps")}.</b> ${L(ty.next)}</div>
+    </div>
+  </div></section>`:""}
+  <section class="panel mb-4">
+    <div class="phead"><h2 class="h2">${t("route_title")}</h2><span class="small muted">${t("signs",{d:signsDone,n:signSteps.length})}</span></div>
+    <div class="pbody">${routeHTML(l)}
+      ${l.status==="process"?`<div class="eta mt-4">${t("eta_label")}: <b>${fmtDate(eta,true)}</b> (${slaText(ty)}).${outsideHours(base)?`<div class="small muted mt-1">${t("eta_note_weekend")}</div>`:""}</div>`:""}
+    </div>
+  </section>
+  <div class="row g-4">
+    <div class="col-lg-7"><section class="panel h-100"><div class="phead"><h2 class="h2">${t("submitted_data")}</h2></div><div class="pbody"><table class="kv"><tbody>${dataRows(ty,l.values,l.file)}</tbody></table>${membersList(l.members)}</div></section></div>
+    <div class="col-lg-5"><section class="panel h-100"><div class="phead"><h2 class="h2">${t("history")}</h2></div><div class="pbody"><ul class="tl">${l.history.slice().reverse().map(h=>`<li class="${h.k==="rejected"?"r":""}"><div class="tm">${fmtDT(h.at)}</div><div>${h.k==="stage"?t("hist_stage",{stage:t("step_"+h.stage)}):h.k==="rejected"?t("hist_rejected",{reason:esc(h.reason)}):t("hist_"+h.k)}</div></li>`).join("")}</ul></div></section></div>
   </div>
-  <div class="row g-3">
-    <div class="col-lg-7"><div class="card-x p-3 p-md-4 h-100">
-      <h3 class="section-title mb-3">${t("submitted_data")}</h3>
-      <table class="table table-sm mb-0"><tbody>${dataRows(ty,l.values,l.file)}</tbody></table>
-      ${membersList(l.members)}
-    </div></div>
-    <div class="col-lg-5"><div class="card-x p-3 p-md-4 h-100">
-      <h3 class="section-title mb-3">${t("history")}</h3>
-      <ul class="tl">${l.history.slice().reverse().map(h=>`<li class="${h.k==="rejected"?"r":""}"><span class="b"></span><div>${h.k==="stage"?t("hist_stage",{stage:t("step_"+h.stage)}):h.k==="rejected"?t("hist_rejected",{reason:esc(h.reason)}):t("hist_"+h.k)}</div><div class="tm">${fmtDT(h.at)}</div></li>`).join("")}</ul>
-    </div></div>
-  </div>
-  ${l.status==="process"?`<div class="card-x p-3 p-md-4 mt-3" style="border-style:dashed">
-    <h3 class="section-title mb-1"><i class="fa-solid fa-user-gear me-2 muted"></i>${t("admin_sim")}</h3>
-    <p class="small muted">${t("admin_sim_note")}</p>
-    <div class="d-flex flex-wrap gap-2 mb-3"><button class="btn btn-soft" id="simApprove"><i class="fa-solid fa-check text-success me-2"></i>${t("btn_approve_stage",{stage:t("step_"+s[l.stage])})}</button></div>
-    <div class="fw-semibold small mb-2">${t("reject_reasons_title")}</div>
-    <div class="row g-1 mb-2" id="simReasonChecks">${REJECT_REASONS.map(rr=>`<div class="col-md-6"><div class="form-check"><input class="form-check-input" type="checkbox" value="${rr.id}" id="rr_${rr.id}"><label class="form-check-label small" for="rr_${rr.id}">${esc(L(rr.label))}</label></div></div>`).join("")}</div>
-    <div class="invalid-feedback mb-2" id="simRejectErr">${t("reject_pick_one")}</div>
-    <div class="d-flex flex-wrap gap-2"><input class="form-control" style="flex:1;min-width:220px" id="simReason" placeholder="${esc(t("reject_note_opt"))}"><button class="btn btn-soft text-danger" id="simReject"><i class="fa-solid fa-xmark me-2"></i>${t("btn_reject")}</button></div>
-  </div>`:""}`);
+  ${l.status==="process"?`<section class="demo mt-4">
+    <h2 class="h3">${t("admin_sim")}</h2><p class="small muted mb-3">${t("admin_sim_note")}</p>
+    <div class="d-flex flex-wrap gap-2 mb-3"><button class="btn-line" id="simApprove"><i class="fa-solid fa-check text-success"></i>${t("btn_approve_stage",{stage:t("step_"+s[l.stage])})}</button></div>
+    <div class="small fw-semibold mb-2">${t("reject_reasons_title")}</div>
+    <div class="row g-1 mb-2">${REJECT_REASONS.map(rr=>`<div class="col-md-6"><div class="form-check"><input class="form-check-input" type="checkbox" id="rr_${rr.id}" data-rr="${rr.id}"><label class="form-check-label small" for="rr_${rr.id}">${esc(L(rr.label))}</label></div></div>`).join("")}</div>
+    <div id="rrErr" class="small text-danger mb-2" style="display:none">${t("reject_pick_one")}</div>
+    <div class="d-flex flex-wrap gap-2"><label for="simReason" class="visually-hidden">${t("reason_ph")}</label><input class="form-control" style="flex:1;min-width:220px" id="simReason" placeholder="${esc(t("reason_ph"))}"><button class="btn-line text-danger" id="simReject">${t("btn_reject")}</button></div>
+  </section>`:""}`);
   bindLetterButtons();
   const sa=document.getElementById("simApprove");
-  if(sa)sa.onclick=()=>{approveStage(l);viewDetail(id);initTips();};
+  if(sa)sa.onclick=()=>{approveStage(l);viewDetail(id);};
   const sr=document.getElementById("simReject");
   if(sr)sr.onclick=()=>{
-    const checked=[...document.querySelectorAll("#simReasonChecks input:checked")].map(x=>x.value);
+    const picked=[...document.querySelectorAll("[data-rr]:checked")].map(x=>x.dataset.rr);
     const note=document.getElementById("simReason").value.trim();
-    const errEl=document.getElementById("simRejectErr");
-    if(!checked.length&&!note){
-      if(errEl)errEl.classList.add("d-block");
-      toast(t("reject_pick_one"),"fa-circle-exclamation");
-      return;
-    }
-    if(errEl)errEl.classList.remove("d-block");
-    const labels=checked.map(rid=>{const rr=REJECT_REASONS.find(x=>x.id===rid);return rr?L(rr.label):rid;});
-    const combined=note?(labels.length?labels.join("; ")+". "+note:note):labels.join("; ");
-    rejectLetter(l,combined,checked);
-    viewDetail(id);
+    if(!picked.length&&!note){document.getElementById("rrErr").style.display="block";return;}
+    const labels=picked.map(rid=>L(REJECT_REASONS.find(x=>x.id===rid).label));
+    const fullReason=note?(labels.length?labels.join("; ")+". "+note:note):labels.join("; ");
+    rejectLetter(l,fullReason,picked);viewDetail(id);
   };
 }
-
 function bindLetterButtons(){
   document.querySelectorAll("[data-dl]").forEach(b=>b.onclick=()=>downloadPdf(state.letters.find(x=>x.id===b.dataset.dl)));
   document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>openLetter(state.letters.find(x=>x.id===b.dataset.view)));
@@ -1495,8 +1538,8 @@ function letterContent(l){
 }
 function openLetter(l){
   const c=letterContent(l);
-  document.getElementById("letterBody").innerHTML=`<div class="modal-header"><h2 class="modal-title h6">${L(typeOf(l.type).name)} · ${l.no}</h2><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
-  <div class="modal-body bg-light"><div id="printArea"><div class="letter-paper"><div class="wm">PROTOTIPE</div>
+  document.getElementById("letterBody").innerHTML=`<div class="modal-header"><h2 class="modal-title h3">${L(typeOf(l.type).name)} · <span class="num">${l.no}</span></h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+  <div class="modal-body" style="background:var(--bg)"><div id="printArea"><div class="letter-paper"><div class="wm">PROTOTIPE</div>
     <div class="text-center mb-3"><div class="d-flex justify-content-center mb-1">${tossLogoSvg(false,28)}</div><div class="small">${c.T("pdf_head")}</div><hr></div>
     <div class="text-center mb-3"><b style="text-decoration:underline">${esc(c.title)}</b><div class="small">${c.T("pdf_no")}: ${l.no}</div></div>
     <p>${c.T("pdf_intro")}</p>
@@ -1505,21 +1548,20 @@ function openLetter(l){
     <table class="mb-3">${c.det.map(r=>`<tr><td style="width:170px">${esc(r[0])}</td><td>: ${esc(r[1])}</td></tr>`).join("")}</table>
     ${l.members.length?`<p class="mb-1">${c.T("pdf_members")}</p><ol>${l.members.map(m=>`<li>${esc(m.name)} (${esc(m.nim)})</li>`).join("")}</ol>`:""}
     <p>${c.T("pdf_close")}</p>
-    <div class="text-end mt-4"><div>${c.T("pdf_date")}: ${c.date}</div><div class="mt-2 small"><i>${c.T("pdf_sign")}</i></div><div class="mt-4 small">${c.T("pdf_note")}</div></div>
+    <div class="sig">${stampHTML(l.issuedAt||Date.now())}<div>${c.T("pdf_date")}: ${c.date}</div><div class="mt-2"><i>${c.T("pdf_sign")}</i></div><div class="mt-5 small">${c.T("pdf_note")}</div></div>
   </div></div></div>
-  <div class="modal-footer"><button class="btn btn-soft" id="printBtn"><i class="fa-solid fa-print me-2"></i>${t("btn_print")}</button><button class="btn btn-red" id="mDl"><i class="fa-solid fa-file-arrow-down me-2"></i>${t("btn_download")}</button></div>`;
+  <div class="modal-footer"><button class="btn-line" id="printBtn"><i class="fa-solid fa-print"></i>${t("btn_print")}</button><button class="btn-main" id="mDl"><i class="fa-solid fa-download"></i>${t("btn_download")}</button></div>`;
   bootstrap.Modal.getOrCreateInstance(document.getElementById("letterModal")).show();
   document.getElementById("printBtn").onclick=()=>window.print();
   document.getElementById("mDl").onclick=()=>downloadPdf(l);
 }
-
 function downloadPdf(l){
   if(!l)return;
   try{
     const c=letterContent(l);
     const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:"mm",format:"a4"});
     let y=20;
-    doc.setTextColor(226,0,26);doc.setFont("helvetica","bold");doc.setFontSize(48);doc.setTextColor(250,215,220);doc.text("PROTOTIPE",105,160,{align:"center",angle:30});
+    doc.setFont("helvetica","bold");doc.setFontSize(48);doc.setTextColor(250,215,220);doc.text("PROTOTIPE",105,160,{align:"center",angle:30});
     doc.setTextColor(20,20,20);doc.setFont("times","bold");doc.setFontSize(16);doc.text("TOSS",105,y,{align:"center"});y+=6;
     doc.setFont("times","normal");doc.setFontSize(10);doc.text(c.T("pdf_head"),105,y,{align:"center"});y+=4;doc.line(20,y,190,y);y+=10;
     doc.setFont("times","bold");doc.setFontSize(12);doc.text(c.title,105,y,{align:"center"});y+=5;
@@ -1529,9 +1571,14 @@ function downloadPdf(l){
     const tbl=rows=>{rows.forEach(r=>{const v=doc.splitTextToSize(": "+r[1],120);doc.text(r[0],20,y);doc.text(v,65,y);y+=Math.max(1,v.length)*5.5;});y+=3;};
     para(c.T("pdf_intro"));tbl(c.rows);para(c.T("pdf_details"));tbl(c.det);
     if(l.members.length){para(c.T("pdf_members"));l.members.forEach((m,i)=>{doc.text((i+1)+". "+m.name+" ("+m.nim+")",25,y);y+=5.5;});y+=3;}
-    para(c.T("pdf_close"));y+=8;
+    para(c.T("pdf_close"));y+=10;
+    const sx=125,sy=y+4;
+    doc.setDrawColor(34,51,107);doc.setLineWidth(.8);doc.circle(sx,sy,15);doc.setLineWidth(.3);doc.circle(sx,sy,13);
+    doc.setTextColor(34,51,107);doc.setFont("helvetica","bold");doc.setFontSize(9);doc.text(c.T("stamp").toUpperCase(),sx,sy,{align:"center"});
+    doc.setFont("helvetica","normal");doc.setFontSize(6.5);doc.text(c.date,sx,sy+4,{align:"center"});
+    doc.setTextColor(20,20,20);doc.setFont("times","normal");doc.setFontSize(11);
     doc.text(c.T("pdf_date")+": "+c.date,190,y,{align:"right"});y+=7;
-    doc.setFont("times","italic");doc.text(c.T("pdf_sign"),190,y,{align:"right"});y+=14;
+    doc.setFont("times","italic");doc.text(c.T("pdf_sign"),190,y,{align:"right"});y+=22;
     doc.setFont("times","normal");doc.setFontSize(9);doc.text(c.T("pdf_note"),190,y,{align:"right"});
     doc.save(l.no+".pdf");
     l.downloads=(l.downloads||0)+1;save();toast(t("downloaded_ok"),"fa-file-arrow-down");
@@ -1551,10 +1598,8 @@ function exportLettersCsv(rows){
     lines.push([l.no,fmtDate(l.createdAt),L(ty.name),purp,st,stageText(l),eta].map(q).join(","));
   });
   const blob=new Blob(["\uFEFF"+lines.join("\r\n")],{type:"text/csv;charset=utf-8;"});
-  const a=document.createElement("a");
-  const d=new Date();
-  a.href=URL.createObjectURL(blob);
-  a.download=`toss-riwayat-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}.csv`;
+  const a=document.createElement("a");const d=new Date();
+  a.href=URL.createObjectURL(blob);a.download=`toss-riwayat-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}.csv`;
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   toast(t("csv_ok"),"fa-file-csv");
@@ -1562,27 +1607,26 @@ function exportLettersCsv(rows){
 
 function viewLetters(){
   setView(t("nav_letters"),`
-  <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
-    <div><h2 class="h4 mb-1">${t("nav_letters")}</h2><p class="muted mb-0">${t("letters_sub")}</p></div>
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div><h1 class="h1">${t("nav_letters")}</h1><p class="lead-t">${t("letters_sub")}</p></div>
     <div class="d-flex flex-wrap gap-2">
-      <button type="button" class="btn btn-soft" id="exportCsv"><i class="fa-solid fa-file-csv me-2"></i>${t("csv_btn")}</button>
-      <a href="#/apply" class="btn btn-red"><i class="fa-solid fa-plus me-2"></i>${t("btn_new")}</a>
+      <button type="button" class="btn-line" id="exportCsv"><i class="fa-solid fa-file-csv"></i>${t("csv_btn")}</button>
+      <a href="#/apply" class="btn-main"><i class="fa-solid fa-plus" aria-hidden="true"></i>${t("btn_new")}</a>
     </div>
   </div>
-  <div class="card-x p-3 p-md-4">
-    <div class="d-flex flex-wrap gap-2 mb-3" id="chips">${[["all",t("all")],["process",t("stat_process")],["approved",t("stat_approved")],["rejected",t("stat_rejected")]].map(([k,v])=>`<button class="chip ${LF.status===k?"on":""}" data-st="${k}">${v} <span class="opacity-75">(${k==="all"?state.letters.length:state.letters.filter(l=>l.status===k).length})</span></button>`).join("")}</div>
-    <div class="row g-2 mb-3">
-      <div class="col-md-7"><div class="input-group"><span class="input-group-text bg-white"><i class="fa-solid fa-magnifying-glass muted"></i></span><input class="form-control" id="lq" value="${esc(LF.q)}" placeholder="${esc(t("search_req"))}" aria-label="${esc(t("search_req"))}"></div></div>
-      <div class="col-md-5"><select class="form-select" id="lt" aria-label="${esc(t("all_types"))}"><option value="">${t("all_types")}</option>${TYPES.map(ty=>`<option value="${ty.id}" ${LF.type===ty.id?"selected":""}>${L(ty.name)}</option>`).join("")}</select></div>
+  <section class="panel">
+    <div class="row g-2 px-3 px-md-4 pt-3 pt-md-4 pb-3">
+      <div class="col-md-7"><label for="lq" class="visually-hidden">${t("search_req")}</label><input class="form-control" id="lq" value="${esc(LF.q)}" placeholder="${esc(t("search_req"))}"></div>
+      <div class="col-md-5"><label for="lt" class="visually-hidden">${t("all_types")}</label><select class="form-select" id="lt"><option value="">${t("all_types")}</option>${TYPES.map(ty=>`<option value="${ty.id}" ${LF.type===ty.id?"selected":""}>${L(ty.name)}</option>`).join("")}</select></div>
     </div>
+    <div class="ftabs">${filterTabs(LF.status,"data-st")}</div>
     <div id="lrows"></div>
-  </div>`);
-  const getRows=()=>{const q=LF.q.toLowerCase();return state.letters.filter(l=>(LF.status==="all"||l.status===LF.status)&&(!LF.type||l.type===LF.type)&&(!q||(l.no+" "+L(typeOf(l.type).name)+" "+Object.values(l.values).join(" ")).toLowerCase().includes(q)));};
-  const draw=()=>{const rows=getRows();
-    document.getElementById("lrows").innerHTML=rows.length||!state.letters.length?lettersTable(rows,false):`<div class="text-center py-4 muted">${t("no_result")}</div>`;};
+  </section>`);
+  const getRows=()=>{const q=LF.q.toLowerCase();return state.letters.filter(l=>(LF.status==="all"||l.status===LF.status)&&(!LF.type||l.type===LF.type)&&(!q||(l.no+" "+L(typeOf(l.type).name)+" "+Object.values(l.values).join(" ")).toLowerCase().includes(q))).sort((a,b)=>order(a)-order(b)||new Date(b.createdAt)-new Date(a.createdAt));};
+  const draw=()=>{const rows=getRows();document.getElementById("lrows").innerHTML=rows.length?rows.map(letterRow).join(""):`<div class="empty">${state.letters.length?t("empty_filter"):t("empty_letters")}</div>`;};
   draw();
   document.getElementById("exportCsv").onclick=()=>exportLettersCsv(getRows());
-  document.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{LF.status=b.dataset.st;document.querySelectorAll("[data-st]").forEach(x=>x.classList.toggle("on",x===b));draw();});
+  document.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{LF.status=b.dataset.st;document.querySelectorAll("[data-st]").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b);});draw();});
   document.getElementById("lq").oninput=e=>{LF.q=e.target.value;draw();};
   document.getElementById("lt").onchange=e=>{LF.type=e.target.value;draw();};
 }
@@ -1590,32 +1634,29 @@ function viewLetters(){
 function viewArchive(){
   const rows=state.letters.filter(l=>l.status==="approved").sort((a,b)=>new Date(b.issuedAt)-new Date(a.issuedAt));
   setView(t("nav_archive"),`
-  <div class="mb-3"><h2 class="h4 mb-1">${t("nav_archive")}</h2><p class="muted mb-0">${t("archive_sub")}</p></div>
-  ${rows.length?`<div class="row g-3">${rows.map(l=>{const ty=typeOf(l.type);return `<div class="col-md-6 col-xl-4"><div class="card-x p-3 h-100 d-flex flex-column gap-2">
-    <div class="d-flex gap-3"><div class="svc p-0" style="height:auto"><div class="ic"><i class="fa-solid ${ty.icon}"></i></div></div><div><div class="fw-semibold">${L(ty.name)}</div><div class="small muted">${l.no}</div></div></div>
-    <div class="small"><i class="fa-regular fa-calendar me-1 muted"></i>${t("issued_on")}: ${fmtDate(l.issuedAt,true)}</div>
-    <div class="small muted">${t("downloaded_n",{n:l.downloads||0})}</div>
-    <div class="d-flex flex-wrap gap-2 mt-auto"><button class="btn btn-red btn-sm" data-dl="${l.id}"><i class="fa-solid fa-file-arrow-down me-1"></i>${t("btn_download")}</button><button class="btn btn-soft btn-sm" data-view="${l.id}"><i class="fa-regular fa-eye me-1"></i>${t("btn_preview_letter")}</button><a class="btn btn-soft btn-sm" href="#/letters/${l.id}">${t("btn_detail")}</a></div>
-  </div></div>`;}).join("")}</div>`:`<div class="card-x p-5 text-center muted"><i class="fa-solid fa-box-archive fa-2x mb-2 d-block"></i>${t("archive_empty")}</div>`}`);
+  <h1 class="h1">${t("nav_archive")}</h1><p class="lead-t mb-4">${t("archive_sub")}</p>
+  <section class="panel">${rows.length?rows.map((l,idx)=>{const ty=typeOf(l.type);return `<div class="d-flex flex-wrap align-items-center gap-3 px-3 px-md-4 py-3 ${idx?"border-top":""}" style="border-color:var(--line-2)!important">
+    <div style="flex:1;min-width:220px"><a href="#/letters/${l.id}" class="fw-semibold text-decoration-none" style="color:var(--ink)">${L(ty.name)}</a><div class="small muted num">${l.no}. ${t("issued_on")}: ${fmtDate(l.issuedAt,true)}. ${t("downloaded_n",{n:l.downloads||0})}.</div></div>
+    <div class="d-flex gap-2"><button class="btn-line btn-sm" data-view="${l.id}">${t("btn_preview_letter")}</button><button class="btn-main btn-sm" data-dl="${l.id}"><i class="fa-solid fa-download" aria-hidden="true"></i>${t("btn_download")}</button></div>
+  </div>`;}).join(""):`<div class="p-4 muted">${t("archive_empty")}</div>`}</section>`);
   bindLetterButtons();
 }
 
 function viewNotifs(){
   const isAction=n=>n.k==="rejected";
-  const cntAll=state.notifs.length;
-  const cntUnread=state.notifs.filter(n=>!n.read).length;
-  const cntAction=state.notifs.filter(isAction).length;
+  const cntAll=state.notifs.length,cntUnread=state.notifs.filter(n=>!n.read).length,cntAction=state.notifs.filter(isAction).length;
   const filtered=state.notifs.filter(n=>NF==="unread"?!n.read:NF==="action"?isAction(n):true);
   setView(t("nav_notif"),`
-  <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3"><h2 class="h4 mb-0">${t("nav_notif")}</h2><button class="btn btn-soft btn-sm" id="markAll"><i class="fa-solid fa-check-double me-1"></i>${t("mark_read")}</button></div>
-  <div class="card-x p-3 mb-3"><div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" id="emailSw" ${state.email?"checked":""}><label class="form-check-label" for="emailSw"><i class="fa-regular fa-envelope me-2"></i>${t("email_toggle",{email:STUDENT.email})}</label></div></div>
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3"><h1 class="h1">${t("nav_notif")}</h1><button class="btn-line btn-sm" id="markAll">${t("mark_read")}</button></div>
+  <div class="form-check form-switch mb-3"><input class="form-check-input" type="checkbox" id="emailSw" ${state.email?"checked":""}><label class="form-check-label small" for="emailSw">${t("email_toggle",{email:STUDENT.email})}</label></div>
   <div class="d-flex flex-wrap gap-2 mb-3" role="tablist" aria-label="${esc(t("nav_notif"))}">
-    <button type="button" class="chip ${NF==="all"?"on":""}" data-nf="all" role="tab" aria-selected="${NF==="all"}">${t("nf_all")} <span class="opacity-75">(${cntAll})</span></button>
-    <button type="button" class="chip ${NF==="unread"?"on":""}" data-nf="unread" role="tab" aria-selected="${NF==="unread"}">${t("nf_unread")} <span class="opacity-75">(${cntUnread})</span></button>
-    <button type="button" class="chip ${NF==="action"?"on":""}" data-nf="action" role="tab" aria-selected="${NF==="action"}">${t("nf_action")} <span class="opacity-75">(${cntAction})</span></button>
+    <button type="button" class="ftab ${NF==="all"?"on":""}" data-nf="all" role="tab" aria-selected="${NF==="all"}">${t("nf_all")}<span class="n">${cntAll}</span></button>
+    <button type="button" class="ftab ${NF==="unread"?"on":""}" data-nf="unread" role="tab" aria-selected="${NF==="unread"}">${t("nf_unread")}<span class="n">${cntUnread}</span></button>
+    <button type="button" class="ftab ${NF==="action"?"on":""}" data-nf="action" role="tab" aria-selected="${NF==="action"}">${t("nf_action")}<span class="n">${cntAction}</span></button>
   </div>
-  <div class="card-x overflow-hidden" id="nlist">${filtered.length?filtered.map(nItem).join(""):`<div class="p-5 text-center muted">${t("notif_empty")}</div>`}</div>`);
-  bindNItems(document.getElementById("nlist"));
+  <section class="panel overflow-hidden" id="nlist">${filtered.length?filtered.map(nItem).join(""):`<div class="p-4 muted">${t("notif_empty")}</div>`}</section>`);
+  const nl=document.getElementById("nlist");const first=nl.querySelector(".nitem");if(first)first.style.borderTop="0";
+  bindNItems(nl);
   document.querySelectorAll("[data-nf]").forEach(b=>b.onclick=()=>{NF=b.dataset.nf;viewNotifs();});
   document.getElementById("markAll").onclick=()=>{markAllNotifsRead();viewNotifs();};
   document.getElementById("emailSw").onchange=e=>{state.email=e.target.checked;save();};
@@ -1623,64 +1664,64 @@ function viewNotifs(){
 
 function viewGuide(){
   const fieldKeys=["purpose","externalUrl","topic","institution","division","recipient","institutionAddress","docLang","evidence"];
+  const secs=[["g-steps","g_steps"],["g-types","g_types"],["g-fields","g_fields"],["g-faq","g_faq"],["g-contact","g_contact"]];
   setView(t("guide_title"),`
-  <div class="mb-3"><h2 class="h4 mb-1">${t("guide_title")}</h2><p class="muted mb-0">${t("guide_sub")}</p></div>
-  <div class="row g-3">
-    <div class="col-lg-3"><div class="card-x p-3 toc" style="position:sticky;top:84px">
-      <div class="fw-semibold mb-2">${t("toc")}</div>
-      ${[["g-steps","g_steps"],["g-types","g_types"],["g-fields","g_fields"],["g-faq","g_faq"],["g-contact","g_contact"]].map(([a,k],i)=>`<button data-goto="${a}">${i+1}. ${t(k)}</button>`).join("")}
+  <h1 class="h1">${t("guide_title")}</h1><p class="lead-t mb-4">${t("guide_sub")}</p>
+  <div class="row g-4">
+    <div class="col-lg-3 d-none d-lg-block"><nav class="toc" aria-label="${esc(t("toc"))}"><div class="small fw-bold muted mb-1 px-2">${t("toc")}</div>${secs.map(([a,k])=>`<a href="#/guide" data-goto="${a}">${t(k)}</a>`).join("")}</nav></div>
+    <div class="col-lg-9"><div class="panel">
+      <section id="g-steps" class="gsec"><h2 class="h2">${t("g_steps")}</h2>
+        <ol class="steps">${[1,2,3,4,5,6].map(i=>`<li><div><b>${t("gs"+i)}</b><span>${t("gs"+i+"d")}</span></div></li>`).join("")}</ol>
+      </section>
+      <section id="g-types" class="gsec"><h2 class="h2 mb-3">${t("g_types")}</h2>
+        <div class="table-responsive"><table class="tbl"><thead><tr><th>${t("col_type")}</th><th>${t("prepare")}</th><th>${t("col_eta")}</th></tr></thead><tbody>
+        ${TYPES.map(ty=>`<tr><td style="min-width:200px"><a href="#/apply/${ty.id}" class="fw-semibold">${L(ty.name)}</a><div class="small muted">${L(ty.desc)}</div></td><td class="small" style="min-width:200px"><ul>${L(ty.docs).map(d=>`<li>${d}</li>`).join("")}</ul></td><td class="small text-nowrap">${slaText(ty)}</td></tr>`).join("")}
+        </tbody></table></div>
+      </section>
+      <section id="g-fields" class="gsec"><h2 class="h2 mb-3">${t("g_fields")}</h2>
+        <div class="table-responsive"><table class="tbl"><thead><tr><th>${t("field_col")}</th><th>${t("meaning_col")}</th></tr></thead><tbody>
+        ${fieldKeys.map(k=>`<tr><td class="fw-semibold" style="min-width:150px">${L(FIELDS[k].label)}</td><td>${L(FIELDS[k].help)}${FIELDS[k].ph?`<div class="small muted">${L(FIELDS[k].ph)}</div>`:""}</td></tr>`).join("")}
+        </tbody></table></div>
+      </section>
+      <section id="g-faq" class="gsec"><h2 class="h2 mb-3">${t("g_faq")}</h2>
+        <div class="accordion" id="faqAcc">${FAQ.map((f,i)=>`<div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fq${i}" aria-expanded="false" aria-controls="fq${i}">${L(f.q)}</button></h3><div id="fq${i}" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body small">${L(f.a)}</div></div></div>`).join("")}</div>
+      </section>
+      <section id="g-contact" class="gsec"><h2 class="h2">${t("g_contact")}</h2><p class="mt-2">${t("contact_text")}</p><p class="small muted">${t("hours_text")}</p><button class="btn-main" id="guideHelp">${t("help_ask")}</button></section>
     </div></div>
-    <div class="col-lg-9">
-      <section id="g-steps" class="card-x p-3 p-md-4 mb-3"><h3 class="section-title mb-3">1. ${t("g_steps")}</h3>
-        ${[1,2,3,4,5,6].map(i=>`<div class="gstep mb-3"><div class="num">${i}</div><div><div class="fw-semibold">${t("gs"+i)}</div><div class="small muted">${t("gs"+i+"d")}</div></div></div>`).join("")}
-      </section>
-      <section id="g-types" class="card-x p-3 p-md-4 mb-3"><h3 class="section-title mb-3">2. ${t("g_types")}</h3>
-        <div class="table-responsive"><table class="table table-x"><thead><tr><th>${t("col_type")}</th><th>${t("docs_needed")}</th><th>${t("col_eta")}</th></tr></thead><tbody>
-        ${TYPES.map(ty=>`<tr><td><a href="#/apply/${ty.id}" class="fw-semibold">${L(ty.name)}</a><div class="small muted">${L(ty.desc)}</div></td><td class="small"><ul class="mb-0 ps-3">${L(ty.docs).map(d=>`<li>${d}</li>`).join("")}</ul></td><td class="small text-nowrap">${slaText(ty)}</td></tr>`).join("")}
-        </tbody></table></div>
-      </section>
-      <section id="g-fields" class="card-x p-3 p-md-4 mb-3"><h3 class="section-title mb-3">3. ${t("g_fields")}</h3>
-        <div class="table-responsive"><table class="table table-x"><thead><tr><th>${t("field_col")}</th><th>${t("meaning_col")}</th></tr></thead><tbody>
-        ${fieldKeys.map(k=>`<tr><td class="fw-semibold small text-nowrap">${L(FIELDS[k].label)}</td><td class="small">${L(FIELDS[k].help)}${FIELDS[k].ph?`<div class="muted">${L(FIELDS[k].ph)}</div>`:""}</td></tr>`).join("")}
-        </tbody></table></div>
-      </section>
-      <section id="g-faq" class="card-x p-3 p-md-4 mb-3"><h3 class="section-title mb-3">4. ${t("g_faq")}</h3>
-        <div class="accordion" id="faqAcc">${FAQ.map((f,i)=>`<div class="accordion-item"><h4 class="accordion-header"><button class="accordion-button ${i?"collapsed":""}" type="button" data-bs-toggle="collapse" data-bs-target="#fq${i}">${L(f.q)}</button></h4><div id="fq${i}" class="accordion-collapse collapse ${i?"":"show"}" data-bs-parent="#faqAcc"><div class="accordion-body small">${L(f.a)}</div></div></div>`).join("")}</div>
-      </section>
-      <section id="g-contact" class="card-x p-3 p-md-4"><h3 class="section-title mb-2">5. ${t("g_contact")}</h3><p class="small mb-3">${t("contact_text")}</p><div class="infobox small mb-3"><i class="fa-regular fa-clock me-2"></i>${t("hours_text")}</div><button class="btn btn-red" id="guideHelp"><i class="fa-solid fa-headset me-2"></i>${t("help_ask")}</button></section>
-    </div>
   </div>`);
-  document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>document.getElementById(b.dataset.goto).scrollIntoView({behavior:"smooth",block:"start"}));
+  document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=e=>{e.preventDefault();document.getElementById(b.dataset.goto).scrollIntoView({behavior:"smooth",block:"start"});});
   document.getElementById("guideHelp").onclick=openHelp;
 }
 
 function viewAbout(){
   setView(t("about_title"),`
-  <div class="mb-3"><h2 class="h4 mb-1">${t("about_title")}</h2><p class="muted mb-0">${t("about_sub")}</p></div>
-  <div class="card-x p-3 p-md-4 mb-3"><h3 class="section-title mb-3">${t("prio_title")}</h3><ol class="small mb-0">${PRIO.map(p=>`<li class="mb-1">${p}</li>`).join("")}</ol></div>
-  <div class="card-x p-3 p-md-4 mb-3"><h3 class="section-title mb-3">${t("map_title")}</h3>
-    <div class="table-responsive"><table class="table table-x"><thead><tr><th>${t("map_feat")}</th><th>${t("map_src")}</th><th>${t("map_where")}</th></tr></thead><tbody>
-    ${MAP.map(r=>`<tr><td class="small">${r[0]}</td><td class="small text-nowrap">${r[1]}</td><td class="small">${r[2]}</td></tr>`).join("")}
-    </tbody></table></div>
-  </div>
-  <div class="card-x p-3 p-md-4 mb-3"><h3 class="section-title mb-3">${t("roadmap_title")}</h3>
-    <div class="table-responsive"><table class="table table-x"><thead><tr><th>${t("road_phase")}</th><th>${t("road_scope")}</th><th>${t("road_us")}</th><th>${t("road_status")}</th></tr></thead><tbody>
-      <tr><td class="fw-semibold small text-nowrap">${t("road_phase")} 1</td><td class="small">${t("road_p1")}</td><td class="small text-nowrap">US-01–04, US-06–14, US-16–25</td><td><span class="pill st-approved">${t("road_done")}</span></td></tr>
-      <tr><td class="fw-semibold small text-nowrap">${t("road_phase")} 2</td><td class="small">${t("road_p2")}</td><td class="small text-nowrap">US-05, US-26</td><td><span class="pill st-process">${t("road_wait")}</span></td></tr>
-      <tr><td class="fw-semibold small text-nowrap">${t("road_phase")} 3</td><td class="small">${t("road_p3")}</td><td class="small text-nowrap">US-15, US-27</td><td><span class="pill pill-grey">${t("road_plan")}</span></td></tr>
-    </tbody></table></div>
-    <div class="infobox small mt-3"><i class="fa-solid fa-circle-info me-2"></i>${t("road_note")}</div>
-  </div>
-  <div class="card-x p-3 p-md-4"><h3 class="section-title mb-3">${t("demo_title")}</h3>
-    <div class="form-check form-switch mb-3"><input class="form-check-input" type="checkbox" id="autoSw" ${state.auto?"checked":""}><label class="form-check-label small" for="autoSw">${t("demo_auto")}</label></div>
-    <div class="d-flex flex-wrap gap-2">
-      <button class="btn btn-soft" id="resetDemo"><i class="fa-solid fa-rotate-left me-2"></i>${t("reset_demo")}</button>
-      <button class="btn btn-soft" id="simSessWarn"><i class="fa-regular fa-clock me-2"></i>${t("demo_warn")}</button>
-      <button class="btn btn-soft text-danger" id="simSessExp"><i class="fa-solid fa-right-from-bracket me-2"></i>${t("demo_expire")}</button>
-    </div>
+  <h1 class="h1">${t("about_title")}</h1><p class="lead-t mb-4">${t("about_sub")}</p>
+  <div class="panel">
+    <section class="gsec"><h2 class="h2 mb-2">${t("prio_title")}</h2><ol class="small mb-0">${PRIO.map(p=>`<li class="mb-1">${p}</li>`).join("")}</ol></section>
+    <section class="gsec"><h2 class="h2 mb-3">${t("map_title")}</h2>
+      <div class="table-responsive"><table class="tbl"><thead><tr><th>${t("map_feat")}</th><th>${t("map_src")}</th><th>${t("map_where")}</th></tr></thead><tbody>
+      ${MAP.map(r=>`<tr><td style="min-width:240px">${r[0]}</td><td class="text-nowrap small">${r[1]}</td><td class="small" style="min-width:140px">${r[2]}</td></tr>`).join("")}
+      </tbody></table></div>
+    </section>
+    <section class="gsec"><h2 class="h2 mb-3">${t("roadmap_title")}</h2>
+      <div class="table-responsive"><table class="tbl"><thead><tr><th>${t("road_phase")}</th><th>${t("road_scope")}</th><th>${t("road_us")}</th><th>${t("road_status")}</th></tr></thead><tbody>
+        <tr><td class="fw-semibold text-nowrap">${t("road_phase")} 1</td><td>${t("road_p1")}</td><td class="text-nowrap">US-01–04, US-06–14, US-16–25</td><td><span class="pill st-approved">${t("road_done")}</span></td></tr>
+        <tr><td class="fw-semibold text-nowrap">${t("road_phase")} 2</td><td>${t("road_p2")}</td><td class="text-nowrap">US-05, US-26</td><td><span class="pill st-process">${t("road_wait")}</span></td></tr>
+        <tr><td class="fw-semibold text-nowrap">${t("road_phase")} 3</td><td>${t("road_p3")}</td><td class="text-nowrap">US-15, US-27</td><td><span class="pill pill-grey">${t("road_plan")}</span></td></tr>
+      </tbody></table></div>
+      <div class="info-line small mt-3"><i class="fa-solid fa-circle-info me-2"></i>${t("road_note")}</div>
+    </section>
+    <section class="gsec"><h2 class="h2 mb-3">${t("demo_title")}</h2>
+      <div class="form-check form-switch mb-3"><input class="form-check-input" type="checkbox" id="autoSw" ${state.auto?"checked":""}><label class="form-check-label small" for="autoSw">${t("demo_auto")}</label></div>
+      <div class="d-flex flex-wrap gap-2">
+        <button class="btn-line btn-sm" id="resetDemo"><i class="fa-solid fa-rotate-left"></i>${t("reset_demo")}</button>
+        <button class="btn-line btn-sm" id="simSessWarn"><i class="fa-regular fa-clock"></i>${t("demo_warn")}</button>
+        <button class="btn-line btn-sm text-danger" id="simSessExp"><i class="fa-solid fa-right-from-bracket"></i>${t("demo_expire")}</button>
+      </div>
+    </section>
   </div>`);
   document.getElementById("autoSw").onchange=e=>{state.auto=e.target.checked;save();startAuto();};
-  document.getElementById("resetDemo").onclick=()=>{const lang=state.lang;state=JSON.parse(JSON.stringify(DEFAULT_STATE));state.lang=lang;state.sessionExpiresAt=Date.now()+30*60*1000;seed();F=null;LF={status:"all",q:"",type:""};NF="all";toast(t("reset_done"),"fa-rotate-left");renderShell();route();startSessionTimer();};
+  document.getElementById("resetDemo").onclick=()=>{const lang=state.lang;state=JSON.parse(JSON.stringify(DEFAULT_STATE));state.lang=lang;state.sessionExpiresAt=Date.now()+30*60*1000;seed();F=null;LF={status:"all",q:"",type:""};HF="all";NF="all";toast(t("reset_done"),"fa-rotate-left");renderShell();route();startSessionTimer();};
   document.getElementById("simSessWarn").onclick=()=>{state.sessionExpiresAt=Date.now()+4*60*1000;save();updateSessionBanner();};
   document.getElementById("simSessExp").onclick=()=>{triggerSessionExpired();};
 }
@@ -1688,29 +1729,29 @@ function viewAbout(){
 function openHelp(){
   const topics=t("help_topics");
   document.getElementById("helpBody").innerHTML=`
-  <div class="offcanvas-header border-bottom"><h2 class="offcanvas-title h5"><i class="fa-solid fa-headset me-2" style="color:var(--red)"></i>${t("help_title")}</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button></div>
+  <div class="offcanvas-header border-bottom"><h2 class="offcanvas-title h2"><i class="fa-solid fa-headset me-2" style="color:var(--red)"></i>${t("help_title")}</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup"></button></div>
   <div class="offcanvas-body">
     <p class="small muted">${t("help_sub")}</p>
-    <a href="#/guide" class="btn btn-soft w-100 mb-3 text-start" data-bs-dismiss="offcanvas"><i class="fa-solid fa-book-open me-2"></i>${t("help_faq")}</a>
-    <div class="fw-semibold mb-2">${t("help_ask")}</div>
     <form id="helpForm" novalidate>
-      <label class="form-label small fw-semibold" for="hTopic">${t("help_topic")}</label>
-      <select class="form-select mb-2" id="hTopic">${topics.map(x=>`<option>${x}</option>`).join("")}</select>
-      <label class="form-label small fw-semibold" for="hMsg">${t("help_msg")}</label>
-      <textarea class="form-control mb-1" id="hMsg" rows="4" placeholder="${esc(t("help_msg_ph"))}"></textarea>
+      <label class="form-label" for="hTopic">${t("help_topic")}</label>
+      <select class="form-select mb-3" id="hTopic">${topics.map(x=>`<option>${x}</option>`).join("")}</select>
+      <label class="form-label" for="hMsg">${t("help_msg")}</label>
+      <textarea class="form-control" id="hMsg" rows="4" placeholder="${esc(t("help_msg_ph"))}" aria-describedby="hErr"></textarea>
       <div class="invalid-feedback" id="hErr">${t("err_required")}</div>
-      <button class="btn btn-red w-100 mt-2" type="submit"><i class="fa-solid fa-paper-plane me-2"></i>${t("help_send")}</button>
+      <button class="btn-main w-100 mt-3" type="submit"><i class="fa-solid fa-paper-plane"></i>${t("help_send")}</button>
     </form>
-    <div id="helpDone" class="mt-3"></div>
-    <hr>
-    <div class="small"><div class="fw-semibold mb-1">${t("help_channels")}</div><div class="muted mb-2"><i class="fa-regular fa-envelope me-2"></i>${t("help_email")}</div><div class="muted"><i class="fa-regular fa-clock me-2"></i>${t("hours_text")}</div></div>
+    <div id="helpDone" class="mt-3" role="status"></div>
+    <hr class="my-4">
+    <p class="mb-2"><a href="#/guide" data-bs-dismiss="offcanvas">${t("help_faq")}</a></p>
+    <p class="small muted mb-1">${t("help_email")}</p>
+    <p class="small muted">${t("hours_text")}</p>
   </div>`;
-  const oc=bootstrap.Offcanvas.getOrCreateInstance(document.getElementById("helpPanel"));oc.show();
+  bootstrap.Offcanvas.getOrCreateInstance(document.getElementById("helpPanel")).show();
   document.getElementById("helpForm").onsubmit=e=>{
     e.preventDefault();const m=document.getElementById("hMsg");
-    if(!m.value.trim()){m.classList.add("is-invalid");document.getElementById("hErr").classList.add("d-block");return;}
+    if(!m.value.trim()){m.classList.add("is-invalid");document.getElementById("hErr").classList.add("d-block");m.focus();return;}
     const no="CS-"+(10000+Math.floor(Math.random()*90000));m.value="";m.classList.remove("is-invalid");document.getElementById("hErr").classList.remove("d-block");
-    document.getElementById("helpDone").innerHTML=`<div class="infobox small"><i class="fa-solid fa-circle-check text-success me-2"></i>${t("help_sent",{no})}</div>`;
+    document.getElementById("helpDone").innerHTML=`<div class="note">${t("help_sent",{no})}</div>`;
     notify(null,"cs",{no});
   };
 }
