@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TOSS – Prototipe Redesain</title>
+<title>TOSS – Layanan Surat Mahasiswa</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='9' y='12' width='6' height='15' rx='3' fill='%23e21b22'/%3E%3Crect x='16.5' y='8.5' width='6' height='18.5' rx='3' fill='%23d3171f'/%3E%3Crect x='24' y='5' width='6' height='22' rx='3' fill='%23bc131b'/%3E%3Crect x='31.5' y='9' width='6' height='18' rx='3' fill='%23a81018'/%3E%3Cpath d='M12 30.5 A11.5 11.5 0 0 0 34.5 31.5 L38.5 28.5' fill='none' stroke='%236b7076' stroke-width='4.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -412,10 +412,10 @@ id:{
   session_end_title:"Sesi berakhir",
   session_end_body:"Draf pengajuanmu tersimpan. Silakan masuk kembali untuk melanjutkan.",
   session_end_btn:"Masuk lagi",
-  demo_logout:"Keluar dari sesi (demo)",
+  demo_logout:"Keluar",
   demo_expire:"Simulasi sesi berakhir",
   demo_warn:"Simulasi sesi hampir habis",
-  login_acc_other:"Akun lain (simulasi)",
+  login_acc_other:"Akun lain",
   already_sent:"Pengajuan sudah terkirim. Tunggu sebentar sebelum mencoba lagi.",
   session_warn:"Sesi berakhir dalam {n} menit",
   session_extend:"Perpanjang",
@@ -582,10 +582,10 @@ en:{
   session_end_title:"Session expired",
   session_end_body:"Your draft is saved. Please sign in again to continue.",
   session_end_btn:"Sign in again",
-  demo_logout:"Sign out of session (demo)",
+  demo_logout:"Sign out",
   demo_expire:"Simulate session expired",
   demo_warn:"Simulate session expiring soon",
-  login_acc_other:"Other account (simulated)",
+  login_acc_other:"Other account",
   already_sent:"Request already sent. Please wait a moment before retrying.",
   session_warn:"Session ends in {n} min",
   session_extend:"Extend",
@@ -846,7 +846,7 @@ const NotifAPI={
   readAll(studentId){return Promise.resolve({ok:true,endpoint:"POST "+this.baseUrl+"/read-all",payload:{studentId:studentId||STUDENT.nim}});}
 };
 
-function load(){try{const s=JSON.parse(localStorage.getItem(LS_KEY)||"null");if(s){state=Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)),s);if(!s.autoDemoInit){state.auto=true;state.autoDemoInit=true;save();}}}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(LS_KEY)||"null");if(s){state=Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)),s);let dirty=false;if(!s.autoDemoInit){state.auto=true;state.autoDemoInit=true;dirty=true;}if(!s.rejectedDummyInit){const now=new Date(),day=864e5;const c4=new Date(now.getTime()-2*day);c4.setHours(11,15,0,0);while(isWeekend(c4))c4.setDate(c4.getDate()-1);const iso=d=>d.toISOString();const plus=(d,h)=>iso(new Date(d.getTime()+h*3600e3));const l4={id:uid(),no:newNo(c4),type:"dispensasi",values:{docLangId:"id",purpose:"Mengikuti kegiatan Hackathon Nasional 2026 di Jakarta",startDate:addDaysISO(now,4),endDate:addDaysISO(now,6),externalUrl:""},members:[],file:{name:"undangan-buram.jpg",size:410000},createdAt:iso(c4),baseAt:iso(c4),stage:1,status:"rejected",reason:"Berkas undangan kegiatan kurang jelas terbaca dan tanggal kegiatan pada formulir belum sesuai dengan surat undangan. Unggah ulang bukti pendukung yang jelas serta sesuaikan tanggal mulai dan selesai.",rejectReasons:["doc_blur","date_invalid"],downloads:0,history:[{at:iso(c4),k:"submitted"},{at:plus(c4,3),k:"rejected",reason:"Berkas lampiran tidak terbaca dan tanggal tidak sesuai undangan"}]};state.letters.unshift(l4);state.notifs.unshift({id:uid(),at:plus(c4,3),k:"rejected",letterId:l4.id,read:false,email:true});state.rejectedDummyInit=true;dirty=true;}if(dirty)save();}}catch(e){}}
 function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){}}
 function t(k,p){let s=I18N[state.lang][k];if(s===undefined)s=I18N.id[k];if(s===undefined)s=k;if(p&&typeof s==="string")for(const x in p)s=s.split("{"+x+"}").join(p[x]);return s;}
 function L(o,lang){if(!o)return"";const g=lang||state.lang;return o[g]!==undefined?o[g]:o.id;}
@@ -876,7 +876,7 @@ function addDaysISO(d,n){const x=new Date(d.getTime()+n*864e5);return x.getFullY
 function seed(){
   const now=new Date(),day=864e5;
   const at=(daysAgo,h,m)=>{const d=new Date(now.getTime()-daysAgo*day);d.setHours(h,m,0,0);while(isWeekend(d))d.setDate(d.getDate()-1);return d;};
-  const c1=at(7,9,20),c2=at(1,13,40),c3=at(3,10,5);
+  const c1=at(7,9,20),c2=at(1,13,40),c3=at(3,10,5),c4=at(2,11,15);
   const iso=d=>d.toISOString();
   const plus=(d,h)=>iso(new Date(d.getTime()+h*3600e3));
   const l1={id:uid(),no:newNo(c1),type:"aktif",values:{activePurpose:"par",parentName:"Budi Santoso",parentOccupation:"Karyawan Swasta",parentIdNumber:"",docLang:"id"},members:[],file:null,createdAt:iso(c1),baseAt:iso(c1),stage:3,status:"approved",reason:"",downloads:1,
@@ -886,13 +886,17 @@ function seed(){
   const l3={id:uid(),no:newNo(c3),type:"magang",values:{institution:"PT Contoh Digital",institutionAddress:"",recipient:"Tim HR",topic:"Product Design",division:"",startDate:addDaysISO(now,20),endDate:addDaysISO(now,110),docLang:"id"},members:[],file:null,createdAt:iso(c3),baseAt:iso(c3),stage:1,status:"rejected",
     reason:"Alamat instansi tujuan belum diisi dan penerima surat terlalu umum. Lengkapi alamat kantor dan tulis jabatan penerima, misalnya \"HR Manager\".",rejectReasons:["addr_incomplete"],downloads:0,
     history:[{at:iso(c3),k:"submitted"},{at:plus(c3,4),k:"rejected",reason:"Alamat instansi belum diisi"}]};
-  state.letters=[l2,l3,l1];
+  const l4={id:uid(),no:newNo(c4),type:"dispensasi",values:{docLangId:"id",purpose:"Mengikuti kegiatan Hackathon Nasional 2026 di Jakarta",startDate:addDaysISO(now,4),endDate:addDaysISO(now,6),externalUrl:""},members:[],file:{name:"undangan-buram.jpg",size:410000},createdAt:iso(c4),baseAt:iso(c4),stage:1,status:"rejected",
+    reason:"Berkas undangan kegiatan kurang jelas terbaca dan tanggal kegiatan pada formulir belum sesuai dengan surat undangan. Unggah ulang bukti pendukung yang jelas serta sesuaikan tanggal mulai dan selesai.",rejectReasons:["doc_blur","date_invalid"],downloads:0,
+    history:[{at:iso(c4),k:"submitted"},{at:plus(c4,3),k:"rejected",reason:"Berkas lampiran tidak terbaca dan tanggal tidak sesuai undangan"}]};
+  state.letters=[l4,l2,l3,l1];
   state.notifs=[
+    {id:uid(),at:plus(c4,3),k:"rejected",letterId:l4.id,read:false,email:true},
     {id:uid(),at:plus(c2,2),k:"stage",letterId:l2.id,stage:"sign1",read:false,email:true},
     {id:uid(),at:plus(c3,4),k:"rejected",letterId:l3.id,read:false,email:true},
     {id:uid(),at:plus(c1,24.2),k:"approved",letterId:l1.id,read:true,email:true}
   ];
-  state.seeded=true;save();
+  state.seeded=true;state.rejectedDummyInit=true;save();
 }
 
 function notify(l,k,extra){
@@ -1016,9 +1020,8 @@ function viewLogin(){
             <label class="form-check-label small" for="loginRem">${t("login_remember")}</label>
           </div>
           <button type="submit" class="btn-main w-100 mb-3"><i class="fa-solid fa-right-to-bracket"></i>${t("login_btn")}</button>
-          <div class="text-center mb-3"><button type="button" class="linkbtn small" id="loginForgot">${t("login_forgot")}</button></div>
+          <div class="text-center"><button type="button" class="linkbtn small" id="loginForgot">${t("login_forgot")}</button></div>
         </form>
-        <div class="info-line small"><i class="fa-solid fa-circle-info me-2"></i>${t("login_sim_note")}</div>
       </div>
     </div>
   </div>`;
@@ -1055,7 +1058,6 @@ function renderShell(){
           <li class="px-3 py-2"><b>${esc(STUDENT.name)}</b><div class="small muted">${STUDENT.nim}<br>${esc(L(STUDENT.prodi))}</div></li>
           <li><hr class="dropdown-divider"></li>
           <li><a class="dropdown-item" href="#/notifications"><i class="fa-regular fa-bell me-2"></i>${t("nav_notif")}</a></li>
-          <li><a class="dropdown-item" href="#/about"><i class="fa-solid fa-circle-info me-2"></i>${t("nav_about")}</a></li>
           <li><hr class="dropdown-divider"></li>
           <li><button type="button" class="dropdown-item text-danger" id="btnDemoLogout"><i class="fa-solid fa-right-from-bracket me-2"></i>${t("demo_logout")}</button></li>
         </ul>
@@ -1119,7 +1121,6 @@ function route(){
   else if(p0==="archive")viewArchive();
   else if(p0==="notifications")viewNotifs();
   else if(p0==="guide")viewGuide();
-  else if(p0==="about")viewAbout();
   else{setActive("home");viewHome();}
   initTips();updateBadges();updateSessionBanner();
 }
@@ -1501,27 +1502,8 @@ function viewDetail(id){
   <div class="row g-4">
     <div class="col-lg-7"><section class="panel h-100"><div class="phead"><h2 class="h2">${t("submitted_data")}</h2></div><div class="pbody"><table class="kv"><tbody>${dataRows(ty,l.values,l.file)}</tbody></table>${membersList(l.members)}</div></section></div>
     <div class="col-lg-5"><section class="panel h-100"><div class="phead"><h2 class="h2">${t("history")}</h2></div><div class="pbody"><ul class="tl">${l.history.slice().reverse().map(h=>`<li class="${h.k==="rejected"?"r":""}"><div class="tm">${fmtDT(h.at)}</div><div>${h.k==="stage"?t("hist_stage",{stage:t("step_"+h.stage)}):h.k==="rejected"?t("hist_rejected",{reason:esc(h.reason)}):t("hist_"+h.k)}</div></li>`).join("")}</ul></div></section></div>
-  </div>
-  ${l.status==="process"?`<section class="demo mt-4">
-    <h2 class="h3">${t("admin_sim")}</h2><p class="small muted mb-3">${t("admin_sim_note")}</p>
-    <div class="d-flex flex-wrap gap-2 mb-3"><button class="btn-line" id="simApprove"><i class="fa-solid fa-check text-success"></i>${t("btn_approve_stage",{stage:t("step_"+s[l.stage])})}</button></div>
-    <div class="small fw-semibold mb-2">${t("reject_reasons_title")}</div>
-    <div class="row g-1 mb-2">${REJECT_REASONS.map(rr=>`<div class="col-md-6"><div class="form-check"><input class="form-check-input" type="checkbox" id="rr_${rr.id}" data-rr="${rr.id}"><label class="form-check-label small" for="rr_${rr.id}">${esc(L(rr.label))}</label></div></div>`).join("")}</div>
-    <div id="rrErr" class="small text-danger mb-2" style="display:none">${t("reject_pick_one")}</div>
-    <div class="d-flex flex-wrap gap-2"><label for="simReason" class="visually-hidden">${t("reason_ph")}</label><input class="form-control" style="flex:1;min-width:220px" id="simReason" placeholder="${esc(t("reason_ph"))}"><button class="btn-line text-danger" id="simReject">${t("btn_reject")}</button></div>
-  </section>`:""}`);
+  </div>`);
   bindLetterButtons();
-  const sa=document.getElementById("simApprove");
-  if(sa)sa.onclick=()=>{approveStage(l);viewDetail(id);};
-  const sr=document.getElementById("simReject");
-  if(sr)sr.onclick=()=>{
-    const picked=[...document.querySelectorAll("[data-rr]:checked")].map(x=>x.dataset.rr);
-    const note=document.getElementById("simReason").value.trim();
-    if(!picked.length&&!note){document.getElementById("rrErr").style.display="block";return;}
-    const labels=picked.map(rid=>L(REJECT_REASONS.find(x=>x.id===rid).label));
-    const fullReason=note?(labels.length?labels.join("; ")+". "+note:note):labels.join("; ");
-    rejectLetter(l,fullReason,picked);viewDetail(id);
-  };
 }
 function bindLetterButtons(){
   document.querySelectorAll("[data-dl]").forEach(b=>b.onclick=()=>downloadPdf(state.letters.find(x=>x.id===b.dataset.dl)));
@@ -1691,39 +1673,6 @@ function viewGuide(){
   </div>`);
   document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=e=>{e.preventDefault();document.getElementById(b.dataset.goto).scrollIntoView({behavior:"smooth",block:"start"});});
   document.getElementById("guideHelp").onclick=openHelp;
-}
-
-function viewAbout(){
-  setView(t("about_title"),`
-  <h1 class="h1">${t("about_title")}</h1><p class="lead-t mb-4">${t("about_sub")}</p>
-  <div class="panel">
-    <section class="gsec"><h2 class="h2 mb-2">${t("prio_title")}</h2><ol class="small mb-0">${PRIO.map(p=>`<li class="mb-1">${p}</li>`).join("")}</ol></section>
-    <section class="gsec"><h2 class="h2 mb-3">${t("map_title")}</h2>
-      <div class="table-responsive"><table class="tbl"><thead><tr><th>${t("map_feat")}</th><th>${t("map_src")}</th><th>${t("map_where")}</th></tr></thead><tbody>
-      ${MAP.map(r=>`<tr><td style="min-width:240px">${r[0]}</td><td class="text-nowrap small">${r[1]}</td><td class="small" style="min-width:140px">${r[2]}</td></tr>`).join("")}
-      </tbody></table></div>
-    </section>
-    <section class="gsec"><h2 class="h2 mb-3">${t("roadmap_title")}</h2>
-      <div class="table-responsive"><table class="tbl"><thead><tr><th>${t("road_phase")}</th><th>${t("road_scope")}</th><th>${t("road_us")}</th><th>${t("road_status")}</th></tr></thead><tbody>
-        <tr><td class="fw-semibold text-nowrap">${t("road_phase")} 1</td><td>${t("road_p1")}</td><td class="text-nowrap">US-01–04, US-06–14, US-16–25</td><td><span class="pill st-approved">${t("road_done")}</span></td></tr>
-        <tr><td class="fw-semibold text-nowrap">${t("road_phase")} 2</td><td>${t("road_p2")}</td><td class="text-nowrap">US-05, US-26</td><td><span class="pill st-process">${t("road_wait")}</span></td></tr>
-        <tr><td class="fw-semibold text-nowrap">${t("road_phase")} 3</td><td>${t("road_p3")}</td><td class="text-nowrap">US-15, US-27</td><td><span class="pill pill-grey">${t("road_plan")}</span></td></tr>
-      </tbody></table></div>
-      <div class="info-line small mt-3"><i class="fa-solid fa-circle-info me-2"></i>${t("road_note")}</div>
-    </section>
-    <section class="gsec"><h2 class="h2 mb-3">${t("demo_title")}</h2>
-      <div class="form-check form-switch mb-3"><input class="form-check-input" type="checkbox" id="autoSw" ${state.auto?"checked":""}><label class="form-check-label small" for="autoSw">${t("demo_auto")}</label></div>
-      <div class="d-flex flex-wrap gap-2">
-        <button class="btn-line btn-sm" id="resetDemo"><i class="fa-solid fa-rotate-left"></i>${t("reset_demo")}</button>
-        <button class="btn-line btn-sm" id="simSessWarn"><i class="fa-regular fa-clock"></i>${t("demo_warn")}</button>
-        <button class="btn-line btn-sm text-danger" id="simSessExp"><i class="fa-solid fa-right-from-bracket"></i>${t("demo_expire")}</button>
-      </div>
-    </section>
-  </div>`);
-  document.getElementById("autoSw").onchange=e=>{state.auto=e.target.checked;save();startAuto();};
-  document.getElementById("resetDemo").onclick=()=>{const lang=state.lang;state=JSON.parse(JSON.stringify(DEFAULT_STATE));state.lang=lang;state.sessionExpiresAt=Date.now()+30*60*1000;seed();F=null;LF={status:"all",q:"",type:""};HF="all";NF="all";toast(t("reset_done"),"fa-rotate-left");renderShell();route();startSessionTimer();};
-  document.getElementById("simSessWarn").onclick=()=>{state.sessionExpiresAt=Date.now()+4*60*1000;save();updateSessionBanner();};
-  document.getElementById("simSessExp").onclick=()=>{triggerSessionExpired();};
 }
 
 function openHelp(){
