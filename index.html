@@ -392,7 +392,7 @@ id:{
   map_title:"Peta user story ke fitur",map_feat:"Fitur",map_src:"Dasar temuan",map_where:"Lokasi",
   demo_title:"Pengaturan demo",demo_auto:"Proses otomatis: admin menyetujui satu tahap setiap 15 detik (untuk mencoba notifikasi)",
   reset_demo:"Reset data demo",reset_done:"Data demo dikembalikan.",
-  footer_left:"© 2026 TOSS · Prototipe redesain untuk tugas besar",footer_help:"Butuh bantuan?",
+  footer_left:"© 2026 TOSS · Telkom University",footer_help:"Butuh bantuan?",
   pdf_head:"CONTOH SURAT – PROTOTIPE",pdf_intro:"Yang bertanda tangan di bawah ini menerangkan bahwa mahasiswa berikut:",
   pdf_details:"telah mengajukan surat dengan rincian sebagai berikut:",pdf_members:"Anggota tim:",
   pdf_close:"Demikian surat ini dibuat untuk dipergunakan sebagaimana mestinya.",
@@ -562,7 +562,7 @@ en:{
   map_title:"User story to feature map",map_feat:"Feature",map_src:"Source",map_where:"Where",
   demo_title:"Demo settings",demo_auto:"Auto-process: the admin approves one stage every 15 seconds (to try notifications)",
   reset_demo:"Reset demo data",reset_done:"Demo data restored.",
-  footer_left:"© 2026 TOSS · Redesign prototype for a course project",footer_help:"Need help?",
+  footer_left:"© 2026 TOSS · Telkom University",footer_help:"Need help?",
   pdf_head:"SAMPLE LETTER – PROTOTYPE",pdf_intro:"The undersigned hereby certifies that the following student:",
   pdf_details:"has requested a letter with the following details:",pdf_members:"Team members:",
   pdf_close:"This letter is issued to be used as appropriate.",
@@ -836,7 +836,7 @@ Object.assign(I18N.en,{
 
 const OPEN_H=8,CLOSE_H=16;
 const LS_KEY="toss_proto_v2";
-const DEFAULT_STATE={lang:"id",letters:[],notifs:[],drafts:{},email:true,auto:false,seeded:false,lastRoute:"#/home",loggedIn:true,sessionExpiresAt:null,rememberMe:true,account:"primary"};
+const DEFAULT_STATE={lang:"id",letters:[],notifs:[],drafts:{},email:true,auto:true,autoDemoInit:true,seeded:false,lastRoute:"#/home",loggedIn:true,sessionExpiresAt:null,rememberMe:true,account:"primary"};
 let state=JSON.parse(JSON.stringify(DEFAULT_STATE));
 let F=null,LF={status:"all",q:"",type:""},HF="all",NF="all",submitting=false,autoTimer=null,sessionTimer=null,lastSubmitSig="",lastSubmitAt=0;
 
@@ -846,7 +846,7 @@ const NotifAPI={
   readAll(studentId){return Promise.resolve({ok:true,endpoint:"POST "+this.baseUrl+"/read-all",payload:{studentId:studentId||STUDENT.nim}});}
 };
 
-function load(){try{const s=JSON.parse(localStorage.getItem(LS_KEY)||"null");if(s)state=Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)),s);}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(LS_KEY)||"null");if(s){state=Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)),s);if(!s.autoDemoInit){state.auto=true;state.autoDemoInit=true;save();}}}catch(e){}}
 function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){}}
 function t(k,p){let s=I18N[state.lang][k];if(s===undefined)s=I18N.id[k];if(s===undefined)s=k;if(p&&typeof s==="string")for(const x in p)s=s.split("{"+x+"}").join(p[x]);return s;}
 function L(o,lang){if(!o)return"";const g=lang||state.lang;return o[g]!==undefined?o[g]:o.id;}
@@ -1064,7 +1064,7 @@ function renderShell(){
   </div></header>
   <div class="notif-panel" id="notifPanel" role="dialog" aria-label="${esc(t("nav_notif"))}"></div>
   <main><div class="wrap" id="view"></div></main>
-  <footer class="foot"><div class="wrap">${t("footer")} <a href="#/about">${t("nav_about")}</a></div></footer>
+  <footer class="foot"><div class="wrap">${t("footer_left")}</div></footer>
   <nav class="bottom-tabs" aria-label="Menu">${NAV.map(([k,ic,lb,sh])=>`<a href="#/${k}" data-nav="${k}"><i class="fa-solid ${ic}"></i>${t(sh)}${k==="letters"?`<span class="count" data-cnt="proc"></span>`:""}</a>`).join("")}</nav>`;
   bindLang();
   document.getElementById("bellBtn").onclick=e=>{e.stopPropagation();toggleNotifPanel();};
