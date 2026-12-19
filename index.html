@@ -400,14 +400,21 @@ id:{
   pdf_no:"Nomor",pdf_date:"Tanggal",
   stage_label:"Tahap",
   login_title:"Masuk ke TOSS",
-  login_sub:"Gunakan akun SSO Telkom University.",
-  login_account:"Akun",
+  login_sub:"Gunakan akun SSO Telkom University (sama dengan akun iGracias).",
+  login_account:"Akun SSO",
+  login_saved_acc:"Akun tersimpan di perangkat ini",
+  login_switch_acc:"Ganti akun",
+  login_use_saved:"Gunakan akun tersimpan",
+  login_user:"Username atau Email SSO",
+  login_user_ph:"Contoh: mahasiswa atau nama@student.telkomuniversity.ac.id",
+  login_user_help:"Gunakan username atau email yang sama dengan akun iGracias.",
   login_password:"Kata sandi",
+  login_pwd_ph:"Masukkan kata sandi SSO",
   login_show_pwd:"Tampilkan kata sandi",
   login_hide_pwd:"Sembunyikan kata sandi",
   login_remember:"Ingat saya di perangkat ini",
   login_btn:"Masuk dengan SSO",
-  login_forgot:"Lupa akun? Hubungi Helpdesk",
+  login_forgot:"Lupa kata sandi atau akun? Hubungi Helpdesk",
   login_sim_note:"Prototipe: SSO disimulasikan, bukan koneksi nyata.",
   session_end_title:"Sesi berakhir",
   session_end_body:"Draf pengajuanmu tersimpan. Silakan masuk kembali untuk melanjutkan.",
@@ -570,14 +577,21 @@ en:{
   pdf_no:"Number",pdf_date:"Date",
   stage_label:"Stage",
   login_title:"Sign in to TOSS",
-  login_sub:"Use your Telkom University SSO account.",
-  login_account:"Account",
+  login_sub:"Use your Telkom University SSO account (the same as iGracias).",
+  login_account:"SSO Account",
+  login_saved_acc:"Saved account on this device",
+  login_switch_acc:"Switch account",
+  login_use_saved:"Use saved account",
+  login_user:"SSO Username or Email",
+  login_user_ph:"e.g. student or name@student.telkomuniversity.ac.id",
+  login_user_help:"Use the same username or email as your iGracias account.",
   login_password:"Password",
+  login_pwd_ph:"Enter your SSO password",
   login_show_pwd:"Show password",
   login_hide_pwd:"Hide password",
   login_remember:"Remember me on this device",
   login_btn:"Sign in with SSO",
-  login_forgot:"Forgot account? Contact Helpdesk",
+  login_forgot:"Forgot password or account? Contact Helpdesk",
   login_sim_note:"Prototype: SSO is simulated, not a real connection.",
   session_end_title:"Session expired",
   session_end_body:"Your draft is saved. Please sign in again to continue.",
@@ -990,6 +1004,8 @@ function tossLogoSvg(onDark,h){
 function viewLogin(){
   disposeTips();
   document.title=t("login_title")+" | TOSS";
+  const isOther=state.account==="other";
+  const initials=STUDENT.name.split(" ").map(x=>x[0]).slice(0,2).join("");
   document.getElementById("app").innerHTML=`
   <div class="min-vh-100 d-flex flex-column justify-content-center align-items-center p-3">
     <div class="w-100" style="max-width:440px">
@@ -999,23 +1015,40 @@ function viewLogin(){
       </div>
       <div class="panel p-4 shadow-sm">
         <h1 class="h2 mb-1">${t("login_title")}</h1>
-        <p class="small muted mb-3">${t("login_sub")}</p>
+        <p class="small muted mb-4">${t("login_sub")}</p>
         <form id="loginForm" novalidate>
+          ${!isOther?`
           <div class="mb-3">
-            <label class="form-label" for="loginAcc">${t("login_account")}</label>
-            <select class="form-select" id="loginAcc">
-              <option value="primary" ${state.account==="primary"?"selected":""}>${esc(STUDENT.name)} (${esc(STUDENT.email)})</option>
-              <option value="other" ${state.account==="other"?"selected":""}>${t("login_acc_other")}</option>
-            </select>
-          </div>
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="form-label mb-0">${t("login_saved_acc")}</span>
+              <button type="button" class="linkbtn small" id="switchAccBtn">${t("login_switch_acc")}</button>
+            </div>
+            <div class="d-flex align-items-center gap-3 p-3 rounded-3 border" style="background:var(--bg)">
+              <span class="av" style="width:40px;height:40px;border-radius:50%;background:var(--red-l);color:var(--red);display:grid;place-items:center;font-weight:700;flex:none">${esc(initials)}</span>
+              <div class="min-w-0 flex-grow-1">
+                <div class="fw-semibold text-truncate">${esc(STUDENT.name)}</div>
+                <div class="small muted text-truncate">${esc(STUDENT.email)}</div>
+              </div>
+            </div>
+          </div>`:`
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label class="form-label mb-0" for="loginUser">${t("login_user")}</label>
+              <button type="button" class="linkbtn small" id="useSavedBtn">${t("login_use_saved")}</button>
+            </div>
+            <input type="text" class="form-control" id="loginUser" placeholder="${esc(t("login_user_ph"))}" autocomplete="username" required>
+            <div class="invalid-feedback" id="loginUserErr">${t("err_required")}</div>
+            <div class="form-text">${t("login_user_help")}</div>
+          </div>`}
           <div class="mb-3">
             <label class="form-label" for="loginPwd">${t("login_password")}</label>
             <div class="input-group">
-              <input type="password" class="form-control" id="loginPwd" value="••••••••" autocomplete="current-password" required>
-              <button type="button" class="btn-line" id="togglePwd" aria-label="${esc(t("login_show_pwd"))}" title="${esc(t("login_show_pwd"))}"><i class="fa-regular fa-eye"></i></button>
+              <input type="password" class="form-control" id="loginPwd" value="${isOther?"":"telkom2026"}" placeholder="${esc(t("login_pwd_ph"))}" autocomplete="current-password" required>
+              <button type="button" class="btn-line" id="togglePwd" style="border-top-left-radius:0;border-bottom-left-radius:0" aria-label="${esc(t("login_show_pwd"))}" title="${esc(t("login_show_pwd"))}"><i class="fa-regular fa-eye"></i></button>
             </div>
+            <div class="invalid-feedback" id="loginPwdErr">${t("err_required")}</div>
           </div>
-          <div class="form-check mb-3">
+          <div class="form-check mb-4">
             <input class="form-check-input" type="checkbox" id="loginRem" ${state.rememberMe?"checked":""}>
             <label class="form-check-label small" for="loginRem">${t("login_remember")}</label>
           </div>
@@ -1026,12 +1059,22 @@ function viewLogin(){
     </div>
   </div>`;
   bindLang();
+  const sw=document.getElementById("switchAccBtn");
+  if(sw)sw.onclick=()=>{state.account="other";save();viewLogin();const u=document.getElementById("loginUser");if(u)u.focus();};
+  const us=document.getElementById("useSavedBtn");
+  if(us)us.onclick=()=>{state.account="primary";save();viewLogin();};
+  const usr=document.getElementById("loginUser");
+  if(usr)usr.oninput=()=>{usr.classList.remove("is-invalid");document.getElementById("loginUserErr").classList.remove("d-block");};
   const pwd=document.getElementById("loginPwd"),tog=document.getElementById("togglePwd");
+  pwd.oninput=()=>{pwd.classList.remove("is-invalid");document.getElementById("loginPwdErr").classList.remove("d-block");};
   tog.onclick=()=>{const show=pwd.type==="password";pwd.type=show?"text":"password";tog.innerHTML=`<i class="fa-regular ${show?"fa-eye-slash":"fa-eye"}"></i>`;const lbl=show?t("login_hide_pwd"):t("login_show_pwd");tog.setAttribute("aria-label",lbl);tog.setAttribute("title",lbl);};
   document.getElementById("loginForgot").onclick=openHelp;
   document.getElementById("loginForm").onsubmit=e=>{
     e.preventDefault();
-    state.account=document.getElementById("loginAcc").value;
+    let ok=true;
+    if(isOther&&usr&&!usr.value.trim()){usr.classList.add("is-invalid");document.getElementById("loginUserErr").classList.add("d-block");usr.focus();ok=false;}
+    if(!pwd.value.trim()){pwd.classList.add("is-invalid");document.getElementById("loginPwdErr").classList.add("d-block");if(ok)pwd.focus();ok=false;}
+    if(!ok)return;
     state.rememberMe=document.getElementById("loginRem").checked;
     state.loggedIn=true;state.sessionExpiresAt=Date.now()+30*60*1000;save();
     const target=state.lastRoute&&state.lastRoute!=="#/login"?state.lastRoute:"#/home";
