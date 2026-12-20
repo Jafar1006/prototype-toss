@@ -40,6 +40,17 @@ h1,h2,h3,h4{color:var(--ink);font-weight:700;letter-spacing:-.01em;margin:0;}
 .tabs a{display:flex;align-items:center;gap:7px;padding:0 12px;color:var(--ink-2);text-decoration:none;font-weight:600;font-size:.9rem;border-bottom:3px solid transparent;white-space:nowrap;}
 .tabs a:hover{color:var(--red-d);background:var(--red-l);}
 .tabs a.on{color:var(--red-d);border-bottom-color:var(--red);}
+.tabs .navdd{position:relative;display:flex;}
+.tabs .navdd>a .fa-chevron-down{font-size:.7rem;transition:transform .15s;}
+.tabs .navdd:hover>a .fa-chevron-down,.tabs .navdd:focus-within>a .fa-chevron-down{transform:rotate(180deg);}
+.dd-menu{position:absolute;top:100%;left:0;min-width:320px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.12);padding:8px;display:none;z-index:1040;}
+.navdd:hover .dd-menu,.navdd:focus-within .dd-menu{display:block;}
+.navdd.shut .dd-menu{display:none!important;}
+.tabs .dd-menu a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:9px 12px;border-radius:8px;border-bottom:0;color:var(--ink);font-weight:500;font-size:.88rem;white-space:nowrap;}
+.tabs .dd-menu a:hover,.tabs .dd-menu a:focus-visible{background:var(--red-l);color:var(--red-d);}
+.tabs .dd-menu a span{color:var(--muted);font-size:.78rem;font-weight:400;}
+.dd-sec{font-size:.75rem;color:var(--muted);font-weight:600;padding:8px 12px 4px;}
+.tabs .dd-menu a.dd-all{justify-content:flex-start;border-top:1px solid var(--line-2);border-radius:0 0 8px 8px;margin-top:6px;padding-top:11px;color:var(--red-d);font-weight:600;}
 .count{background:var(--red);color:#fff;font-size:.7rem;font-weight:700;border-radius:20px;padding:0 6px;line-height:1.6;min-width:18px;text-align:center;}
 .tools{margin-left:auto;display:flex;align-items:center;gap:8px;}
 .ibtn{border:none;background:var(--bg);height:40px;min-width:40px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 11px;color:var(--ink);font-weight:600;font-size:.86rem;position:relative;}
@@ -83,6 +94,11 @@ main{padding:32px 0 72px;min-height:calc(100vh - 64px);}
 .pbody{padding:0 22px 22px;}
 .note{border-left:3px solid var(--red);padding:4px 0 4px 14px;font-size:.88rem;color:var(--ink-2);}
 .note b{color:var(--ink);}
+.warnbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff1f2;border:1px solid #fecdd3;border-radius:12px;padding:14px 18px;color:#9f1239;margin-bottom:24px;}
+.warnbar .tx{flex:1;min-width:200px;}
+.warnbar b{color:#9f1239;}
+.btn-warn{background:var(--red);color:#fff;border:0;border-radius:10px;font-weight:700;padding:.55rem 1.3rem;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;}
+.btn-warn:hover,.btn-warn:focus{background:var(--red-d);color:#fff;}
 .alert-line{background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;border-radius:12px;padding:14px 16px;}
 .info-line{background:#eef4ff;border:1px solid #cfe0ff;color:var(--ink);border-radius:12px;padding:14px 16px;}
 .warn-line{background:var(--amber-bg);border:1px solid #f6dd9c;color:var(--amber);border-radius:12px;padding:14px 16px;}
@@ -118,14 +134,19 @@ main{padding:32px 0 72px;min-height:calc(100vh - 64px);}
 .ftab.on{background:var(--red);border-color:var(--red);color:#fff;font-weight:600;}
 .ftab .n{opacity:.8;margin-left:4px;font-variant-numeric:tabular-nums;}
 
-.lrow{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:16px 22px;border-top:1px solid var(--line-2);text-decoration:none;color:inherit;}
-.lrow:hover{background:#fafbfc;color:inherit;}
+.lrow{position:relative;display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:16px 22px;border-top:1px solid var(--line-2);color:inherit;}
+.lrow:hover{background:#fafbfc;}
+.lrow .t a{color:inherit;text-decoration:none;}
+.lrow .t a::after{content:"";position:absolute;inset:0;}
+.lrow .t a:focus-visible{outline:none;}
+.lrow:focus-within{outline:2px solid var(--red);outline-offset:-2px;}
+.acts{position:relative;z-index:1;display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;}
 .lrow.attn{box-shadow:inset 3px 0 0 var(--red);}
 .lrow .t{font-weight:600;color:var(--ink);}
 .lrow .meta{color:var(--muted);font-size:.84rem;}
 .lrow .where{font-size:.86rem;color:var(--ink-2);}
 .lrow .right{text-align:right;}
-@media (max-width:640px){.lrow{grid-template-columns:1fr;gap:4px;padding:15px 16px;}.lrow .right{text-align:left;}.lrow .right:empty{display:none;}.mroute{max-width:none;}}
+@media (max-width:640px){.lrow{grid-template-columns:1fr;gap:4px;padding:15px 16px;}.lrow .right{text-align:left;}.lrow .right:empty{display:none;}.mroute{max-width:none;}.acts{justify-content:flex-start;margin-top:6px;}}
 .mroute{grid-column:1/-1;display:flex;gap:4px;margin:9px 0 7px;max-width:420px;}
 .mroute i{height:5px;flex:1;border-radius:3px;background:#e9ebf1;}
 .mroute i.done{background:var(--ok-solid);}
@@ -883,7 +904,7 @@ function ago(d){const m=Math.floor((Date.now()-new Date(d))/60000);if(m<1)return
 function slaText(ty){return ty.sla[0]===ty.sla[1]?t("sla_one",{max:ty.sla[1]}):t("sla",{min:ty.sla[0],max:ty.sla[1]});}
 function statusHTML(l){return `<span class="status s-${l.status}">${t("st_"+l.status)}</span>`;}
 function stageText(l){const s=stepsOf(l);if(l.status==="approved")return t("step_issued");return t("step_"+s[l.stage]);}
-function whereText(l){const s=stepsOf(l);if(l.status==="approved")return t("ready");if(l.status==="rejected")return t("returned");return t("now_at",{stage:t("step_"+s[l.stage])});}
+function whereText(l){const s=stepsOf(l);if(l.status==="approved")return l.issuedAt?t("issued_on")+" "+fmtDate(l.issuedAt):t("ready");if(l.status==="rejected")return t("returned");return t("now_at",{stage:t("step_"+s[l.stage])});}
 function order(l){return l.status==="rejected"?0:l.status==="process"?1:2;}
 function addDaysISO(d,n){const x=new Date(d.getTime()+n*864e5);return x.getFullYear()+"-"+pad(x.getMonth()+1)+"-"+pad(x.getDate());}
 
@@ -1083,13 +1104,22 @@ function viewLogin(){
 }
 
 const NAV=[["home","fa-house","nav_home","nav_home"],["apply","fa-file-pen","nav_apply","nav_apply_s"],["letters","fa-folder-open","nav_letters","nav_letters_s"],["archive","fa-box-archive","nav_archive","nav_archive_s"],["guide","fa-book-open","nav_guide","nav_guide_s"]];
+function applyNavHTML(lb){
+  const item=ty=>`<a href="#/apply/${ty.id}" role="menuitem">${L(ty.name)}<span>${slaText(ty)}</span></a>`;
+  return `<div class="navdd" id="applyDD"><a href="#/apply" data-nav="apply" aria-haspopup="true">${t(lb)}<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a>
+    <div class="dd-menu" role="menu" aria-label="${esc(t(lb))}">
+      <div class="dd-sec">${t("grp_popular")}</div>${TYPES.filter(x=>x.popular).map(item).join("")}
+      <div class="dd-sec">${t("grp_other")}</div>${TYPES.filter(x=>!x.popular).map(item).join("")}
+      <a href="#/apply" class="dd-all" role="menuitem">${t("all_types_link")}</a>
+    </div></div>`;
+}
 function renderShell(){
   disposeTips();
   const initials=STUDENT.name.split(" ").map(x=>x[0]).slice(0,2).join("");
   document.getElementById("app").innerHTML=`
   <header class="bar"><div class="wrap">
     <a class="wordmark" href="#/home" aria-label="TOSS, ${esc(t("nav_home"))}">${tossLogoSvg(false,28)}</a>
-    <nav class="tabs" aria-label="Menu">${NAV.map(([k,ic,lb])=>`<a href="#/${k}" data-nav="${k}">${t(lb)}${k==="letters"?`<span class="count" data-cnt="proc"></span>`:""}</a>`).join("")}</nav>
+    <nav class="tabs" aria-label="Menu">${NAV.map(([k,ic,lb])=>k==="apply"?applyNavHTML(lb):`<a href="#/${k}" data-nav="${k}">${t(lb)}${k==="letters"?`<span class="count" data-cnt="proc"></span>`:""}</a>`).join("")}</nav>
     <div class="tools">
       <span class="pill st-process d-none d-md-inline-flex" id="sessionWarn" style="display:none!important"></span>
       ${langSwitch()}
@@ -1115,6 +1145,8 @@ function renderShell(){
   document.getElementById("bellBtn").onclick=e=>{e.stopPropagation();toggleNotifPanel();};
   document.getElementById("helpBtn").onclick=openHelp;
   document.getElementById("btnDemoLogout").onclick=demoLogout;
+  const dd=document.getElementById("applyDD");
+  if(dd){dd.addEventListener("click",e=>{if(e.target.closest("a")){dd.classList.add("shut");if(document.activeElement)document.activeElement.blur();}});dd.addEventListener("mouseleave",()=>dd.classList.remove("shut"));dd.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.activeElement)document.activeElement.blur();});}
   updateBadges();updateSessionBanner();
 }
 
@@ -1174,13 +1206,16 @@ function miniRoute(l){
 }
 function letterRow(l){
   const ty=typeOf(l.type);
-  const right=l.status==="rejected"?`<span class="fakebtn">${t("btn_fix")}</span>`:l.status==="process"?`<span class="small muted">${t("eta_short",{date:fmtDate(etaOf(l))})}</span>`:"";
-  return `<a class="lrow ${l.status==="rejected"?"attn":""}" href="#/letters/${l.id}">
-    <div><div class="t">${L(ty.name)}</div><div class="meta num">${l.no}, ${t("submitted_on",{date:fmtDate(l.createdAt)})}</div></div>
+  const name=esc(L(ty.name));
+  const right=l.status==="rejected"?`<div class="acts"><a class="btn-main btn-sm" href="#/apply/${l.type}/rev/${l.id}" aria-label="${esc(t("btn_fix"))} ${name}">${t("btn_fix")}</a></div>`
+    :l.status==="approved"?`<div class="acts"><button type="button" class="btn-line btn-sm" data-view="${l.id}" aria-label="${esc(t("btn_preview_letter"))} ${name}"><i class="fa-regular fa-eye" aria-hidden="true"></i>${t("btn_preview_letter")}</button><button type="button" class="btn-main btn-sm" data-dl="${l.id}" aria-label="${esc(t("btn_download"))} ${name}"><i class="fa-solid fa-download" aria-hidden="true"></i>${t("btn_download")}</button></div>`
+    :`<span class="small muted">${t("eta_short",{date:fmtDate(etaOf(l))})}</span>`;
+  return `<div class="lrow ${l.status==="rejected"?"attn":""}">
+    <div><div class="t"><a href="#/letters/${l.id}">${name}</a></div><div class="meta num">${l.no}, ${t("submitted_on",{date:fmtDate(l.createdAt)})}</div></div>
     <div class="right">${statusHTML(l)}</div>
     ${miniRoute(l)}
     <div class="where">${whereText(l)}</div><div class="right">${right}</div>
-  </a>`;
+  </div>`;
 }
 function filterTabs(cur,attr){
   const c=k=>k==="all"?state.letters.length:state.letters.filter(l=>l.status===k).length;
@@ -1189,7 +1224,9 @@ function filterTabs(cur,attr){
 
 function viewHome(){
   const pop=TYPES.filter(x=>x.popular);
+  const nRej=state.letters.filter(l=>l.status==="rejected").length;
   setView(t("nav_home"),`
+  ${nRej?`<div class="warnbar" role="status"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><div class="tx"><b>${t("action_needed")}:</b> ${t("action_needed_text",{n:nRej})}</div><a href="#/letters" class="btn-warn" id="warnView">${t("btn_view")}</a></div>`:""}
   <h1 class="h1 mb-3">${t("home_h1")}</h1>
   <div class="searchrow mb-4">
     <div class="search">
@@ -1228,8 +1265,9 @@ function viewHome(){
     </div>
   </div>`);
   const draw=()=>{const rows=state.letters.filter(l=>HF==="all"||l.status===HF).sort((a,b)=>order(a)-order(b)||new Date(b.createdAt)-new Date(a.createdAt)).slice(0,5);
-    document.getElementById("homeRows").innerHTML=rows.length?rows.map(letterRow).join(""):`<div class="empty">${state.letters.length?t("empty_filter"):t("empty_letters")}</div>`;};
+    document.getElementById("homeRows").innerHTML=rows.length?rows.map(letterRow).join(""):`<div class="empty">${state.letters.length?t("empty_filter"):t("empty_letters")}</div>`;bindLetterButtons();};
   draw();
+  const wv=document.getElementById("warnView");if(wv)wv.onclick=()=>{LF.status="rejected";};
   document.querySelectorAll("[data-hf]").forEach(b=>b.onclick=()=>{HF=b.dataset.hf;document.querySelectorAll("[data-hf]").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b);});draw();});
   const inp=document.getElementById("typeSearch"),pop2=document.getElementById("searchPop");
   const run=()=>{const q=inp.value.trim().toLowerCase();if(!q){pop2.style.display="none";inp.setAttribute("aria-expanded","false");return;}
@@ -1648,7 +1686,7 @@ function viewLetters(){
     <div id="lrows"></div>
   </section>`);
   const getRows=()=>{const q=LF.q.toLowerCase();return state.letters.filter(l=>(LF.status==="all"||l.status===LF.status)&&(!LF.type||l.type===LF.type)&&(!q||(l.no+" "+L(typeOf(l.type).name)+" "+Object.values(l.values).join(" ")).toLowerCase().includes(q))).sort((a,b)=>order(a)-order(b)||new Date(b.createdAt)-new Date(a.createdAt));};
-  const draw=()=>{const rows=getRows();document.getElementById("lrows").innerHTML=rows.length?rows.map(letterRow).join(""):`<div class="empty">${state.letters.length?t("empty_filter"):t("empty_letters")}</div>`;};
+  const draw=()=>{const rows=getRows();document.getElementById("lrows").innerHTML=rows.length?rows.map(letterRow).join(""):`<div class="empty">${state.letters.length?t("empty_filter"):t("empty_letters")}</div>`;bindLetterButtons();};
   draw();
   document.getElementById("exportCsv").onclick=()=>exportLettersCsv(getRows());
   document.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{LF.status=b.dataset.st;document.querySelectorAll("[data-st]").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b);});draw();});
