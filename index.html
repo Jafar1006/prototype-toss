@@ -150,7 +150,7 @@ main{padding:32px 0 72px;min-height:calc(100vh - 64px);}
 .mroute{grid-column:1/-1;display:flex;gap:4px;margin:9px 0 7px;max-width:420px;}
 .mroute i{height:5px;flex:1;border-radius:3px;background:#e9ebf1;}
 .mroute i.done{background:var(--ok-solid);}
-.mroute i.cur{background:var(--red);}
+.mroute i.cur{background:#d97706;}
 .mroute i.fail{background:var(--rej);}
 .fakebtn{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:.82rem;border-radius:8px;padding:4px 12px;}
 .empty{padding:34px 22px;border-top:1px solid var(--line-2);color:var(--muted);}
@@ -273,10 +273,12 @@ main{padding:32px 0 72px;min-height:calc(100vh - 64px);}
 
 .letter-paper{background:#fff;padding:44px 48px;border:1px solid var(--line);font-family:'Times New Roman',Times,serif;color:#111;line-height:1.65;position:relative;overflow:hidden;}
 .letter-paper .wm{position:absolute;inset:0;display:grid;place-items:center;font-size:56px;font-weight:700;color:rgba(226,0,26,.06);transform:rotate(-25deg);pointer-events:none;font-family:Poppins,sans-serif;}
-.letter-paper table td{padding:2px 10px 2px 0;vertical-align:top;}
+.letter-paper table{width:100%;}
+.letter-paper table td{padding:2px 10px 2px 0;vertical-align:top;overflow-wrap:anywhere;}
+.letter-paper .lp-k{width:170px;}
 .letter-paper .sig{position:relative;text-align:right;margin-top:28px;}
 .letter-paper .stamp{position:absolute;right:150px;top:-14px;width:104px;height:104px;font-family:'Poppins',sans-serif;font-size:.76rem;}
-@media (max-width:640px){.letter-paper{padding:24px 18px;}.letter-paper .stamp{right:95px;width:82px;height:82px;font-size:.64rem;}}
+@media (max-width:640px){.letter-paper{padding:22px 16px;font-size:14px;}.letter-paper table{table-layout:fixed;}.letter-paper .lp-k{width:115px;}.letter-paper .stamp{position:static;margin:10px 0 10px auto;width:78px;height:78px;font-size:.62rem;}}
 
 .toast{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;}
 .modal-content,.offcanvas{border:0;border-radius:14px;}
@@ -663,7 +665,7 @@ const FAQ=[
  {q:{id:"Berapa lama surat diproses?",en:"How long does processing take?"},a:{id:"Umumnya 1–3 hari kerja, tergantung jenis surat dan jumlah tanda tangan yang dibutuhkan. Perkiraan tanggal selesai tampil di formulir sebelum kamu mengirim dan di halaman detail pengajuan.",en:"Usually 1–3 working days, depending on the letter type and number of signatures needed. The estimated date appears on the form before you submit and on the request details page."}},
  {q:{id:"Kenapa pengajuan hari Jumat sore baru selesai Senin?",en:"Why does a Friday afternoon request only finish on Monday?"},a:{id:"Admin dan penandatangan bekerja Senin–Jumat pukul 08.00–16.00 WIB. Untuk kebutuhan mendesak, ajukan lebih awal di hari kerja.",en:"Admins and signatories work Monday–Friday, 08:00–16:00 WIB. For urgent needs, submit earlier on a working day."}},
  {q:{id:"Pengajuanku ditolak. Apa yang harus dilakukan?",en:"My request was rejected. What should I do?"},a:{id:"Buka detail pengajuan, baca alasan dari admin, lalu klik \"Perbaiki & Ajukan Ulang\". Data lama sudah terisi, jadi kamu cukup memperbaiki bagian yang salah.",en:"Open the request details, read the admin's reason, then click \"Fix & Resubmit\". Your previous data is filled in, so you only fix what's wrong."}},
- {q:{id:"Bisakah satu pengajuan untuk satu tim?",en:"Can one request cover a whole team?"},a:{id:"Bisa, untuk Surat Dispensasi, Surat Tugas Kompetisi, dan Surat Pengantar Mata Kuliah. Gunakan tombol \"Tambah Anggota\" di formulir.",en:"Yes, for Dispensation Letters, Competition Assignment Letters and Course Cover Letters. Use the \"Add Member\" button on the form."}},
+ {q:{id:"Bisakah satu pengajuan untuk satu tim?",en:"Can one request cover a whole team?"},a:{id:"Bisa, untuk Surat Pengantar Magang, Surat Pengantar Penelitian, dan Surat Pengantar Mata Kuliah. Gunakan tombol \"Tambah Anggota\" di formulir.",en:"Yes, for Internship Cover Letters, Research Cover Letters and Course Cover Letters. Use the \"Add Member\" button on the form."}},
  {q:{id:"Apakah surat bisa hilang setelah diunduh?",en:"Can a letter disappear after downloading it?"},a:{id:"Tidak. Mengunduh tidak menghapus surat. Semua surat yang terbit tersimpan permanen di menu Arsip Surat.",en:"No. Downloading never deletes a letter. Every issued letter stays in the Letter Archive."}},
  {q:{id:"Setelah surat terbit, apakah perlu dicetak atau distempel?",en:"After the letter is issued, do I need to print or stamp it?"},a:{id:"Lihat bagian \"Langkah selanjutnya\" di setiap surat yang terbit. Di sana dijelaskan surat perlu dikirim ke siapa dan apakah perlu dicetak.",en:"Check the \"Next steps\" section on each issued letter. It explains who to send it to and whether it needs printing."}}
 ];
@@ -671,10 +673,10 @@ const FAQ=[
 const MAP=[
  ["Dashboard sebagai pusat informasi: tombol Ajukan Surat Baru, layanan populer, tabel pengajuan terkini","US-01, US-22, US-25 · UK-02","Beranda"],
  ["Panduan bertahap dengan daftar isi, deskripsi tiap jenis surat","US-02, US-04 · UK-01","Panduan & FAQ, Ajukan Surat"],
- ["Menu sidebar berlabel teks, bahasa ID/EN konsisten termasuk status","US-03 · UK-10","Sidebar, tombol ID/EN"],
+ ["Menu navigasi berlabel teks (topbar & bottom nav), bahasa ID/EN konsisten termasuk status","US-03 · UK-10","Topbar, bottom nav, tombol ID/EN"],
  ["Penjelasan dan contoh isian tiap kolom, penanda wajib/opsional, daftar berkas di awal","US-06, US-09, US-16 · UK-01","Formulir"],
  ["Perkiraan selesai dalam hari kerja dan jam layanan, peringatan bila mepet tanggal kegiatan","US-07, US-10 · UK-04","Formulir, Detail"],
- ["Pengajuan untuk anggota tim sekaligus","US-08 · UK-11","Dispensasi, Tugas Kompetisi, Pengantar Mata Kuliah"],
+ ["Pengajuan untuk anggota tim sekaligus","US-08 · UK-11","Pengantar Magang, Pengantar Penelitian, Pengantar Mata Kuliah"],
  ["Notifikasi otomatis di lonceng dan email (simulasi)","US-11 · UK-03","Lonceng, Notifikasi"],
  ["Stepper tahap persetujuan dan jumlah tanda tangan","US-12 · UK-04","Detail pengajuan"],
  ["Unduh PDF tanpa menghapus surat dan info langkah selanjutnya","US-13 · UK-08","Detail, Arsip"],
@@ -1606,9 +1608,9 @@ function openLetter(l){
     <div class="text-center mb-3"><div class="d-flex justify-content-center mb-1">${tossLogoSvg(false,28)}</div><div class="small">${c.T("pdf_head")}</div><hr></div>
     <div class="text-center mb-3"><b style="text-decoration:underline">${esc(c.title)}</b><div class="small">${c.T("pdf_no")}: ${l.no}</div></div>
     <p>${c.T("pdf_intro")}</p>
-    <table class="mb-3">${c.rows.map(r=>`<tr><td style="width:170px">${esc(r[0])}</td><td>: ${esc(r[1])}</td></tr>`).join("")}</table>
+    <table class="mb-3">${c.rows.map(r=>`<tr><td class="lp-k">${esc(r[0])}</td><td>: ${esc(r[1])}</td></tr>`).join("")}</table>
     <p>${c.T("pdf_details")}</p>
-    <table class="mb-3">${c.det.map(r=>`<tr><td style="width:170px">${esc(r[0])}</td><td>: ${esc(r[1])}</td></tr>`).join("")}</table>
+    <table class="mb-3">${c.det.map(r=>`<tr><td class="lp-k">${esc(r[0])}</td><td>: ${esc(r[1])}</td></tr>`).join("")}</table>
     ${l.members.length?`<p class="mb-1">${c.T("pdf_members")}</p><ol>${l.members.map(m=>`<li>${esc(m.name)} (${esc(m.nim)})</li>`).join("")}</ol>`:""}
     <p>${c.T("pdf_close")}</p>
     <div class="sig">${stampHTML(l.issuedAt||Date.now())}<div>${c.T("pdf_date")}: ${c.date}</div><div class="mt-2"><i>${c.T("pdf_sign")}</i></div><div class="mt-5 small">${c.T("pdf_note")}</div></div>
