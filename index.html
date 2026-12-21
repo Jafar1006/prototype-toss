@@ -835,7 +835,7 @@ function fieldLabel(ty,k,vals,lang){
 
 // Tambahan teks untuk tata letak gaya indextype2
 Object.assign(I18N.id,{
-  nav_apply_s:"Ajukan",nav_letters_s:"Suratku",nav_archive_s:"Arsip",nav_guide_s:"Panduan",
+  nav_apply_s:"Ajukan",nav_letters_s:"Suratku",nav_archive_s:"Arsip",nav_guide_s:"Panduan",help:"Bantuan",
   home_h1:"Surat apa yang kamu perlukan?",
   my_letters:"Suratku",see_all:"Lihat semua",new_letter:"Buat surat baru",all_types_link:"Lihat semua jenis surat",
   first_time:"Baru pertama kali mengajukan surat?",guide_link:"Baca panduan singkat",
@@ -852,7 +852,7 @@ Object.assign(I18N.id,{
   fstep1:"Isi data",fstep2:"Periksa",fstep3:"Terkirim"
 });
 Object.assign(I18N.en,{
-  nav_apply_s:"Request",nav_letters_s:"My letters",nav_archive_s:"Archive",nav_guide_s:"Guide",
+  nav_apply_s:"Request",nav_letters_s:"My letters",nav_archive_s:"Archive",nav_guide_s:"Guide",help:"Help",
   home_h1:"Which letter do you need?",
   my_letters:"My letters",see_all:"See all",new_letter:"Start a new letter",all_types_link:"See all letter types",
   first_time:"First time requesting a letter?",guide_link:"Read the short guide",
@@ -976,15 +976,15 @@ function ensureSessionExpiry(){if(!state.sessionExpiresAt||state.sessionExpiresA
 function extendSession(){state.sessionExpiresAt=Date.now()+30*60*1000;save();updateSessionBanner();toast(t("session_extended"),"fa-clock");}
 function updateSessionBanner(){
   const el=document.getElementById("sessionWarn");if(!el)return;
-  if(!state.loggedIn||!state.sessionExpiresAt){el.style.display="none";return;}
+  if(!state.loggedIn||!state.sessionExpiresAt){el.classList.add("d-none");return;}
   const rem=state.sessionExpiresAt-Date.now();
-  if(rem<=0){el.style.display="none";triggerSessionExpired();return;}
+  if(rem<=0){el.classList.add("d-none");triggerSessionExpired();return;}
   if(rem<=5*60*1000){
     const mins=Math.max(1,Math.ceil(rem/60000));
     el.innerHTML=`<i class="fa-regular fa-clock"></i><span>${t("session_warn",{n:mins})}</span><button type="button" class="btn btn-link btn-sm p-0 ms-1 fw-semibold" id="btnExtendSess" style="font-size:12px">${t("session_extend")}</button>`;
-    el.style.display="inline-flex";
+    el.classList.remove("d-none");
     const btn=document.getElementById("btnExtendSess");if(btn)btn.onclick=extendSession;
-  }else el.style.display="none";
+  }else el.classList.add("d-none");
 }
 function triggerSessionExpired(){
   if(!state.loggedIn)return;
@@ -1121,7 +1121,7 @@ function renderShell(){
     <a class="wordmark" href="#/home" aria-label="TOSS, ${esc(t("nav_home"))}">${tossLogoSvg(false,28)}</a>
     <nav class="tabs" aria-label="Menu">${NAV.map(([k,ic,lb])=>k==="apply"?applyNavHTML(lb):`<a href="#/${k}" data-nav="${k}">${t(lb)}${k==="letters"?`<span class="count" data-cnt="proc"></span>`:""}</a>`).join("")}</nav>
     <div class="tools">
-      <span class="pill st-process d-none d-md-inline-flex" id="sessionWarn" style="display:none!important"></span>
+      <span class="pill st-process d-none" id="sessionWarn"></span>
       ${langSwitch()}
       <button class="ibtn" id="bellBtn" aria-label="${esc(t("nav_notif"))}"><i class="fa-regular fa-bell"></i><span class="count" data-cnt="notif"></span></button>
       <button class="ibtn" id="helpBtn" aria-label="${esc(t("help"))}"><i class="fa-regular fa-circle-question"></i><span class="help-label">${t("help")}</span></button>
